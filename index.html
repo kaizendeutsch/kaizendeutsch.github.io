@@ -223,6 +223,22 @@ html[data-theme="dark"] .logo-static{mix-blend-mode:normal;background:#ffffff;bo
  .choices{top:180px}
  .teil2-text{top:180px}
 }
+
+/* Exam rules section */
+.rules-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:16px 0}
+.rule-card{background:#fff;border:1px solid #c9dcf5;border-radius:16px;padding:22px;box-shadow:0 4px 18px rgba(21,101,216,.10);line-height:1.9}
+.rule-card h3{margin:0 0 10px;color:var(--dark);font-size:21px}
+.rule-card ul{margin:8px 0;padding-inline-start:22px}
+.rule-card li{margin:5px 0}
+.rule-table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 4px 18px rgba(21,101,216,.10)}
+.rule-table th,.rule-table td{border:1px solid #c9dcf5;padding:12px;text-align:start;line-height:1.7}
+.rule-table th{background:var(--blue);color:#fff}
+.rule-note{background:var(--soft);border:2px solid var(--blue);border-radius:14px;padding:18px;line-height:1.9;margin:16px 0}
+.rules details{background:#fff;border:1px solid #c9dcf5;border-radius:12px;padding:14px 18px;margin:10px 0;line-height:1.9}
+.rules summary{cursor:pointer;font-weight:900;color:var(--dark)}
+html[data-theme="dark"] .rule-card,html[data-theme="dark"] .rules details,html[data-theme="dark"] .rule-table{background:#0d2447;border-color:#274b73;color:#e6edf7}
+html[data-theme="dark"] .rule-table th,html[data-theme="dark"] .rule-table td{border-color:#274b73}
+html[data-theme="dark"] .rule-note{background:#16345c;color:#e6edf7}
 </style></head><body>
 <div class="flag-banner" dir="ltr"><span class="ecl-badge"><span class="ecl">ECL</span><span class="prep">Prüfungsvorbereitung</span></span></div>
 <header><div class="brand"><button class="theme-toggle" id="theme-toggle" type="button" aria-label="تبديل الوضع الليلي والنهاري">🌙 ليلي</button><div class="brand-text"><h1>KAIZEN <span>DEUTSCH</span></h1><p>تحضير امتحان ECL — تعلّم وتدرّب بنفس قوانين الامتحان</p></div><span class="logo-static" role="img" aria-label="Kaizen Deutsch logo"><img src="logo.webp" alt=""></span></div></header>
@@ -257,10 +273,79 @@ html[data-theme="dark"] .logo-static{mix-blend-mode:normal;background:#ffffff;bo
    <span class="badge">ادخل إلى Lesen ←</span>
   </div>
   <div class="level big" id="enter-hoeren" role="button" tabindex="0"><div class="icon" style="font-size:44px">🎧</div><h3>Hören — الاستماع</h3><p>10 امتحانات كاملة · Teil 1 + Teil 2<br>صوت ألماني · يُسمع مرتين · تصحيح فوري</p><span class="badge">ادخل إلى Hören ←</span></div>
+  <div class="level big" id="enter-regeln" role="button" tabindex="0"><div class="icon" style="font-size:44px">📋</div><h3>قوانين الامتحان</h3><p>شرح مبسط وشامل: الأقسام، الوقت، النقط، التصحيح والنصائح</p><span class="badge">ادخل إلى قوانين الامتحان ←</span></div>
   <div class="level disabled section-card"><div class="icon">✍️</div><h3>Schreiben — الكتابة</h3><p>قريبًا</p><span class="badge soon">قريبًا</span></div>
   <div class="level disabled section-card"><div class="icon">🗣️</div><h3>Sprechen — التحدث</h3><p>قريبًا</p><span class="badge soon">قريبًا</span></div>
  </div>
  <button class="ghost" data-go="home">← رجوع للرئيسية</button>
+</section>
+
+
+<!-- EXAM RULES -->
+<section id="view-regeln" class="rules" hidden>
+ <nav class="crumb"><button data-go="home">الرئيسية</button><span class="sep">›</span><button data-go="b1">B1</button><span class="sep">›</span><span class="here">قوانين الامتحان</span></nav>
+ <div class="card hero"><h2>قوانين امتحان ECL B1</h2><p>شرح مبسط من الصفر: شنو هو الامتحان، شنو فيه، كيفاش كيتحسبو النقط، وكيفاش كيتصحح كل قسم.</p></div>
+
+ <div class="rule-note"><strong>الفكرة ببساطة:</strong> امتحان ECL B1 كيقيس واش تقدر تستعمل الألمانية في الحياة اليومية: تفهم نص، تفهم كلام، تكتب رسالة أو نص قصير، وتهضر مع شخص آخر. ماشي امتحان حفظ قواعد فقط.</div>
+
+ <h2>الأقسام الأربعة</h2>
+ <table class="rule-table"><tr><th>القسم</th><th>الوقت التقريبي</th><th>شنو غادي تدير؟</th><th>النقط</th></tr>
+ <tr><td><strong>📖 Lesen</strong> القراءة</td><td>35 دقيقة</td><td>Teil 1: نص فيه 10 فراغات وكلمات للاختيار. Teil 2: نص و10 أسئلة بجواب قصير.</td><td>25</td></tr>
+ <tr><td><strong>🎧 Hören</strong> الاستماع</td><td>25 دقيقة</td><td>Teil 1: حوار واختيار A/B/C. Teil 2: إعلانات ومعلومات وأسئلة بجواب قصير. كل جزء كيتسمع مرتين.</td><td>25</td></tr>
+ <tr><td><strong>✍️ Schreiben</strong> الكتابة</td><td>حسب تعليمات المركز</td><td>كتابة نصوص قصيرة أو رسائل، مع احترام النقاط المطلوبة والشكل المناسب.</td><td>25</td></tr>
+ <tr><td><strong>🗣️ Sprechen</strong> التحدث</td><td>حسب تعليمات المركز</td><td>تعريف بالنفس، حوار موجه مع شريك، وكلام منظم حول صورة أو موضوع.</td><td>25</td></tr></table>
+ <p class="rule-note">الأوقات والتنظيم العملي يمكن يتبدلو شوية حسب المركز والدورة، لذلك التعليمات اللي يعطيك مركز الامتحان نهار الامتحان هي المرجع الأخير.</p>
+
+ <h2>كل قسم بالتفصيل</h2>
+ <div class="rules-grid">
+  <div class="rule-card"><h3>📖 Lesen — 35 دقيقة</h3><ul><li><strong>Teil 1:</strong> قرا النص كامل أولًا، ثم عمر 10 فراغات. كاينين كلمات زائدة ما كتصلحش.</li><li>شوف المعنى والقواعد: الفعل، الحرف، والكلمة اللي قبل وبعد الفراغ.</li><li><strong>Teil 2:</strong> جاوب قصير ومباشر، بكلمات مفتاحية. الجملة الكاملة ماشي ضرورية.</li><li>ما تبقاش واقف في سؤال واحد؛ كمل ورجع ليه إلا بقى الوقت.</li></ul></div>
+  <div class="rule-card"><h3>🎧 Hören — 25 دقيقة</h3><ul><li>عندك وقت قصير تقرا الأسئلة قبل ما يبدا الصوت.</li><li><strong>Teil 1:</strong> حوار بين شخصين، وكل سؤال عندو A/B/C.</li><li><strong>Teil 2:</strong> إعلانات ومعلومات، والجواب يكون قصير: اسم، وقت، مكان، سبب...</li><li>الصوت كيتعاود مرة ثانية: الأولى للفهم العام، والثانية للتأكد من التفاصيل.</li><li>انتبه لكلمات النفي والتغيير بحال: aber, leider, nicht, kein, geändert.</li></ul></div>
+  <div class="rule-card"><h3>✍️ Schreiben — الكتابة</h3><ul><li>قرا المهمة مزيان وحدد: لمن كتكتب؟ علاش؟ وشنو النقاط المطلوبة؟</li><li>جاوب على جميع النقاط، وما تخرجش على الموضوع.</li><li>استعمل بداية ونهاية مناسبين للرسالة الرسمية أو غير الرسمية.</li><li>قسم النص لفقرات، واستعمل روابط بسيطة: zuerst, dann, weil, aber, deshalb.</li><li>خلي وقت في الأخير لمراجعة الأفعال، الحروف الكبيرة، وعلامات الترقيم.</li></ul></div>
+  <div class="rule-card"><h3>🗣️ Sprechen — التحدث</h3><ul><li>البداية تعريف بسيط بالنفس باش تدخل في الجو.</li><li>في الحوار: سول وجاوب، وما تخليش الشريك يهضر بوحدو.</li><li>في الصورة أو الموضوع: وصف، مقارنة، رأي، وسبب.</li><li>إلا نسيتي كلمة، شرحها بكلمات أخرى وما تسكتش طويلًا.</li><li>الطلاقة والتواصل مهمين، ماشي غير القواعد المثالية.</li></ul></div>
+ </div>
+
+ <h2>كيفاش كيتحسبو النقط؟</h2>
+ <div class="rule-note"><strong>كل قسم فيه 25 نقطة، والمجموع 100.</strong> النجاح كيحتاج <strong>60% على الأقل</strong> — يعني 15 من 25 في القسم الواحد. إلا رسبتي في قسم، في العادة كتعاود غير داك القسم، ماشي الامتحان كامل، حسب قواعد المركز والمدة المسموح بها.</div>
+ <table class="rule-table"><tr><th>القسم</th><th>المجموع</th><th>حد النجاح 60%</th></tr>
+ <tr><td>Lesen</td><td>25</td><td>15</td></tr><tr><td>Hören</td><td>25</td><td>15</td></tr>
+ <tr><td>Schreiben</td><td>25</td><td>15</td></tr><tr><td>Sprechen</td><td>25</td><td>15</td></tr>
+ <tr><td><strong>المجموع</strong></td><td><strong>100</strong></td><td><strong>60</strong></td></tr></table>
+ <p class="rule-note"><strong>ملاحظة على هاد الموقع:</strong> امتحانات التدريب هنا كتعطيك 20 نقطة باش تتبع تقدمك بسرعة. في الامتحان الحقيقي التوزيع هو 25 لكل قسم.</p>
+
+ <h2>كيفاش كيتصحح كل قسم؟</h2>
+ <div class="rules-grid">
+  <div class="rule-card"><h3>Lesen وHören</h3><p>التصحيح موضوعي: كل جواب صحيح عندو نقطتو. في الأسئلة القصيرة، المهم هو المعلومة الصحيحة، ماشي جملة طويلة. الخطأ الإملائي البسيط اللي ما كيبدلش المعنى غالبًا ما كيضيعش الجواب، ولكن كلمة أخرى بمعنى آخر كتضيعو.</p></div>
+  <div class="rule-card"><h3>Schreiben</h3><p>المصحح كيشوف: واش جاوبتي على النقاط المطلوبة، تنظيم النص، المفردات، القواعد، الإملاء، والشكل المناسب للرسالة. نص قصير وواضح وصحيح أفضل من نص طويل عامر أخطاء وخارج الموضوع.</p></div>
+  <div class="rule-card"><h3>Sprechen</h3><p>المصحح كيشوف: واش كتواصل وتفهم، الطلاقة، المفردات، القواعد، النطق، والتفاعل مع الشريك. ما تخافش من خطأ صغير؛ كمل الكلام وصحح راسك بهدوء إلا لاحظتيه.</p></div>
+  <div class="rule-card"><h3>شنو كيضيع النقط؟</h3><ul><li>جواب فارغ أو خارج الموضوع.</li><li>نسيان نقطة مطلوبة في الكتابة.</li><li>كلام قليل بزاف في Sprechen.</li><li>نسخ النص في Lesen بلا فهم السؤال.</li><li>التسرع وعدم مراجعة الأجوبة.</li></ul></div>
+ </div>
+
+ <h2>نصائح القواعد وبناء الجمل</h2>
+ <div class="rules-grid">
+  <div class="rule-card"><h3>جمل صحيحة وبسيطة</h3><ul><li>الفعل المصرف كيكون غالبًا في المرتبة الثانية: <span dir="ltr">Heute lerne ich Deutsch.</span></li><li>مع <span dir="ltr">weil/dass/wenn</span> الفعل كيمشي لآخر الجملة.</li><li>مع <span dir="ltr">können/müssen/wollen</span> الفعل الثاني كيبقى في المصدر في الأخير.</li><li>الأسماء كتبدا بحرف كبير: <span dir="ltr">der Termin, die Arbeit, das Zimmer</span>.</li></ul></div>
+  <div class="rule-card"><h3>روابط ترفع المستوى</h3><p dir="ltr">zuerst · dann · danach · weil · aber · deshalb · zum Beispiel · meiner Meinung nach</p><p>استعملها باش يبان النص منظم، بلا ما تعقد الجمل.</p></div>
+  <div class="rule-card"><h3>رسالة غير رسمية</h3><p dir="ltr">Liebe Anna, / Lieber Tom,<br>...<br>Viele Grüße<br>Nabil</p></div>
+  <div class="rule-card"><h3>رسالة رسمية</h3><p dir="ltr">Sehr geehrte Damen und Herren,<br>...<br>Mit freundlichen Grüßen<br>Nabil Berray</p></div>
+ </div>
+
+ <h2>نهار الامتحان: خطوة بخطوة</h2>
+ <div class="rule-card"><ul>
+  <li>وصل بكري وخد معاك بطاقة الهوية ووثائق التسجيل اللي طلبها المركز.</li>
+  <li>سمع التعليمات مزيان قبل كل قسم، وشوف عدد الأسئلة والوقت.</li>
+  <li>بدا بالأسئلة السهلة، وعلم على الصعبة ورجع ليها.</li>
+  <li>ما تخلي حتى جواب فارغ: التخمين المدروس أفضل من الفراغ.</li>
+  <li>راجع الاسم ورقم المرشح وورقة الأجوبة قبل التسليم.</li>
+  <li>في Hören ركز من أول ثانية، حيث الصوت ما كيوقفش على حسابك.</li>
+ </ul></div>
+
+ <h2>أسئلة شائعة</h2>
+ <details><summary>واش خاصني ننجح في كل قسم بوحدو؟</summary><p>نعم، خاص كل قسم يوصل لحد 60% على الأقل، ماشي غير المجموع العام.</p></details>
+ <details><summary>إلا رسبت في قسم واحد، واش نعاود كلشي؟</summary><p>في العادة كتعاود غير القسم اللي رسبتي فيه، داخل المدة والشروط اللي كيحددها المركز.</p></details>
+ <details><summary>واش الجواب القصير مقبول في Lesen وHören؟</summary><p>نعم، بل هو المطلوب: معلومة قصيرة وصحيحة، بحال اسم أو وقت أو سبب.</p></details>
+ <details><summary>واش القواعد بوحدها كافية؟</summary><p>لا. الامتحان كيقيس الاستعمال: الفهم، التواصل، الكتابة، والتحدث في مواقف يومية.</p></details>
+ <details><summary>شنو أفضل طريقة للتحضير؟</summary><p>تدرب بامتحانات كاملة بالوقت، صحح أخطاءك، وركز أكثر على القسم الأضعف عندك بلا ما تهمل الباقي.</p></details>
+
+ <button class="ghost" data-go="b1">← رجوع إلى B1</button>
 </section>
 
 <!-- LESEN LIST -->
@@ -352,7 +437,7 @@ const EXAMS=[{"title": "Modelltest 1", "topic": "Einkaufen und Konsum", "teil1":
 
 let cur=0,placed={},sel=null,timer=null,seconds=2100,done=false;
 const $=id=>document.getElementById(id);
-const VIEWS=['home','b1','lesen','exam','hoeren','hexam'];
+const VIEWS=['home','b1','lesen','exam','hoeren','hexam','regeln'];
 function show(v){
   if(v!=='exam'){clearInterval(timer);timer=null;} if(v!=='hexam'&&typeof stopSpeech==='function'){stopSpeech();clearInterval(htimerInt);}
   VIEWS.forEach(x=>$('view-'+x).hidden=x!==v);
@@ -362,7 +447,8 @@ document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.g
 $('enter-b1').onclick=()=>show('b1');
 $('enter-lesen').onclick=()=>show('lesen');
 $('enter-hoeren').onclick=()=>show('hoeren');
-[$('enter-b1'),$('enter-lesen'),$('enter-hoeren')].forEach(el=>el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el.click();}});
+$('enter-regeln').onclick=()=>show('regeln');
+[$('enter-b1'),$('enter-lesen'),$('enter-hoeren'),$('enter-regeln')].forEach(el=>el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el.click();}});
 
 EXAMS.forEach((e,i)=>{
   const d=document.createElement('div');d.className='card test-card';
