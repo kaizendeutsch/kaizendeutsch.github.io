@@ -327,18 +327,10 @@ html[data-theme="dark"] #plive-transcript{background:#071426;color:#dbeafe}
 @media(prefers-reduced-motion:reduce){.examiner.idle .examiner-avatar video,.examiner.listening .examiner-avatar video,.examiner.speaking .mouth-eq span{animation:none}.examiner.speaking .examiner-avatar::after,.examiner.speaking .examiner-avatar video,.examiner.speaking .eq span,.rec-btn.recording{animation:none}}
 
 
-.examiner-avatar img.mascot{object-fit:contain;background:#fff;border-radius:28px}
-.examiner.idle .examiner-avatar img.mascot{animation:mascotBounce 2.2s ease-in-out infinite}
-.examiner.speaking .examiner-avatar img.mascot{animation:mascotWiggle .45s ease-in-out infinite alternate}
-.examiner.listening .examiner-avatar img.mascot{animation:mascotTilt 1.5s ease-in-out infinite}
-.examiner.happy .examiner-avatar img.mascot{animation:mascotJump .65s ease-in-out 3}
-@keyframes mascotBounce{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-9px) scale(1.02)}}
-@keyframes mascotWiggle{from{transform:rotate(-3deg) scale(1.04)}to{transform:rotate(3deg) scale(1.08)}}
-@keyframes mascotTilt{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg) translateY(-4px)}}
-@keyframes mascotJump{0%,100%{transform:translateY(0)}40%{transform:translateY(-26px) rotate(-4deg)}70%{transform:translateY(-8px) rotate(4deg)}}
-.blink{position:absolute;top:24%;width:17%;height:0;background:#fff;border-radius:50%;z-index:3;animation:blink 4.4s infinite;pointer-events:none}
-.blink.l{left:37%}.blink.r{left:59%}
-@keyframes blink{0%,92%,100%{height:0}95%{height:7%}}
+.examiner.writing .examiner-avatar video{animation:examBob .8s ease-in-out infinite alternate;filter:brightness(1.05)}
+.examiner.happy .examiner-avatar video{animation:examBob .4s ease-in-out 4 alternate}
+#whisper-progress{height:12px;background:#e3edf9;border-radius:999px;overflow:hidden;margin:8px 0}
+#whisper-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#1565d8,#22c55e);transition:width .3s}
 #pfeedback{margin:14px 0;padding:16px;border-radius:16px;background:#ecfdf5;border:2px solid #22c55e;line-height:1.9;font-weight:700}
 #pfeedback.warn{background:#fff7ed;border-color:#f59e0b}
 #plive-transcript{min-height:54px;font-size:23px}
@@ -596,7 +588,7 @@ html[data-theme="dark"] #plive-transcript{background:#071426;color:#dbeafe}
 
  <div class="examiner idle" id="examiner">
   <div class="examiner-avatar">
-   <img id="examiner-video" class="mascot" src="examiner-mascot.webp" alt="KAIZEN Prüfer"><span class="blink l"></span><span class="blink r"></span><div class="eye-glow"></div><div class="mouth-eq" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><audio id="examiner-audio" preload="auto" hidden></audio>
+   <video id="examiner-video" src="crow-idle.mp4" poster="examiner-crow.webp" autoplay muted loop playsinline aria-label="KAIZEN Prüfer"></video><div class="eye-glow"></div><div class="mouth-eq" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><audio id="examiner-audio" preload="auto" hidden></audio>
   </div>
   <div style="flex:1;min-width:240px">
    <h3>KAIZEN — Ihr Prüfer 🎓</h3>
@@ -621,18 +613,17 @@ html[data-theme="dark"] #plive-transcript{background:#071426;color:#dbeafe}
   <div id="pleit" class="leit-box" dir="ltr" lang="de" hidden></div>
   <p id="phint"></p>
   <div class="rec-row">
-   <button class="mic-test" id="pmictest" type="button">🎤 اختبار الميكروفون أولًا</button><button class="rec-btn" id="prec" type="button">🎙️ ابدأ التسجيل</button>
-   <button class="ghost" id="pstop" type="button" disabled>⏹️ إيقاف</button>
+   <button class="rec-btn" id="prec" type="button">▶️ ابدأ المحاكاة — من بعد كلشي أوتوماتيك</button>
    <audio id="pplay" controls hidden></audio>
   </div>
   <div class="rec-status" id="prec-status" hidden><span id="prec-seconds">🔴 0 ثانية</span><span class="rec-level"><i id="prec-level"></i></span></div>
-  <p id="prec-note" style="font-weight:700"></p><div id="plive-transcript" lang="de" aria-live="polite"></div>
+  <p id="prec-note" style="font-weight:700"></p><div id="whisper-progress" hidden><i></i></div><div id="plive-transcript" lang="de" aria-live="polite"></div>
   <label for="ptext" style="font-weight:900;color:var(--dark)">نص جوابك (يُكتب تلقائيًا من صوتك إذا أمكن، ويمكنك تصحيحه)</label>
   <div class="word-count" id="pword-count">0 كلمة</div>
   <textarea id="ptext" dir="ltr" lang="de" placeholder="Ich heiße ... und ich komme aus ..."></textarea>
   <div class="finish-wrap">
-   <button class="ghost" id="pprev" type="button">← السؤال السابق</button>
-   <button id="pnext" type="button">السؤال التالي ←</button>
+   <button class="ghost" id="pprev" type="button" hidden>←</button>
+   <button id="pnext" type="button" hidden>التالي</button>
   </div>
  </div>
  <div id="pfeedback" hidden></div><div class="card" id="presult" hidden></div>
@@ -1243,6 +1234,8 @@ function checkSprechen(t1,t2main,t2follow,t3,task){
 let pcur=0,psteps=[],pstep=0,panswers=[],pdone=false;
 let pStream=null,pRecorder=null,pChunks=[],pRecStart=0,pRecognition=null,pRecognizing=false,pBaseText='',pFinalText='',pRecording=false,pRequesting=false,pRecInt=null,pAudioCtx=null,pAnalyser=null,pRecStep=0;
 let ptimerInt=null,pseconds=0,pprepInt=null,pSilenceInt=null,pAdvanceInt=null,pLastResult=0,pAdvancing=false,pAutoFlow=true;
+let pWhisper=null,pWhisperLoading=null,pBlobResolve=null,pLastVoice=0,pHeardVoice=false,pCrowState='idle';
+function pSetCrow(state){const v=$('examiner-video');if(!v)return;const map={idle:'crow-idle.mp4',speaking:'crow-idle.mp4',happy:'crow-idle.mp4',listening:'crow-listening.mp4',writing:'crow-writing.mp4'};const src=map[state]||map.idle;if(pCrowState!==state){pCrowState=state;if(!v.src.endsWith(src)){v.src=src;}}const pr=v.play();if(pr&&pr.catch)pr.catch(()=>{});const ex=$('examiner');ex.classList.remove('idle','speaking','listening','writing','happy');ex.classList.add(state);}
 function pSceneSVG(type){
   const sky='<rect width="800" height="420" fill="#dbeafe"/><circle cx="690" cy="70" r="42" fill="#fbbf24"/>';
   const ground='<rect y="320" width="800" height="100" fill="#bbf7d0"/>';
@@ -1304,7 +1297,7 @@ function prender(speak){
   $('pprev').disabled=pstep===0;
   $('pnext').textContent=pstep===psteps.length-1?'إنهاء وتصحيح ✓':'السؤال التالي ←';
   $('prec-note').textContent='';$('pfeedback').hidden=true;$('plive-transcript').textContent='';pAdvancing=false;
-  if(speak&&$('pautospeak').checked)pspeak(st);
+  pSetCrow('idle');if(speak&&$('pautospeak').checked)pspeak(st);else setTimeout(()=>{if(pAutoFlow&&!pRecording&&!pdone)precStart();},400);
 }
 function pMaleVoice(){
   const vs=(window.speechSynthesis?speechSynthesis.getVoices():[]).filter(v=>v.lang&&v.lang.toLowerCase().startsWith('de'));
@@ -1316,8 +1309,8 @@ if('speechSynthesis' in window)speechSynthesis.onvoiceschanged=()=>pMaleVoice();
 function pspeak(step){
   const text=typeof step==='string'?step:step.q, src=typeof step==='object'?step.audio:null;
   
-  const ex=$('examiner');ex.classList.remove('idle','listening');ex.classList.add('speaking');
-  const done=()=>{ex.classList.remove('speaking');ex.classList.add('listening');$('prec-note').textContent='🎤 دورك الآن: هضر بالألمانية وغادي يتكتب كلامك مباشرة...';setTimeout(()=>{if(pAutoFlow&&!pRecording&&!pdone)precStart();},350);};
+  pSetCrow('speaking');
+  const done=()=>{pSetCrow('listening');$('prec-note').textContent='🎤 دورك الآن: هضر بالألمانية وغادي يتكتب كلامك مباشرة...';setTimeout(()=>{if(pAutoFlow&&!pRecording&&!pdone)precStart();},350);};
   const fallback=()=>{ // TTS only if mp3 fails
     if(!('speechSynthesis' in window)){done();return;}
     speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='de-DE';u.rate=0.9;u.pitch=0.55;const v=pMaleVoice();if(v)u.voice=v;u.onend=done;u.onerror=done;speechSynthesis.speak(u);
@@ -1339,8 +1332,7 @@ function pupdateCount(){
 $('ptext').addEventListener('input',()=>{panswers[pstep].text=$('ptext').value;pupdateCount();});
 function precUI(on){
   $('prec').disabled=on;$('prec').classList.toggle('recording',on);
-  $('prec').textContent=on?'🔴 كيتسجل... هضر الآن':'🎙️ ابدأ التسجيل';
-  $('pstop').disabled=!on;$('prec-status').hidden=!on;
+  $('prec').textContent=on?'🔴 كنسمعك... هضر بالألمانية':'▶️ ابدأ المحاكاة — من بعد كلشي أوتوماتيك';$('prec-status').hidden=!on;
   if(!on)$('prec-level').style.width='0%';
 }
 function precLevel(){
@@ -1348,7 +1340,7 @@ function precLevel(){
   const data=new Uint8Array(pAnalyser.frequencyBinCount);pAnalyser.getByteTimeDomainData(data);
   let sum=0;for(let i=0;i<data.length;i++){const d=(data[i]-128)/128;sum+=d*d;}
   const rms=Math.sqrt(sum/data.length);
-  $('prec-level').style.width=Math.min(100,Math.round(rms*420))+'%';const ex=$('examiner');if(ex)ex.classList.toggle('hearing',rms>0.035);
+  $('prec-level').style.width=Math.min(100,Math.round(rms*420))+'%';const ex=$('examiner');if(ex)ex.classList.toggle('hearing',rms>0.035);if(rms>0.03){pHeardVoice=true;pLastVoice=Date.now();}
 }
 function precStartRecognition(){
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -1366,8 +1358,8 @@ function precStartRecognition(){
       $('plive-transcript').textContent=$('ptext').value;
       if(panswers[pRecStep])panswers[pRecStep].text=$('ptext').value;
       pupdateCount();pLastResult=Date.now();
-      $('prec-note').textContent='✍️ كيتكتب كلامك... كمل، وملي تسكت 3 ثواني غادي نصحح وندوزو للمرحلة الموالية.';
-      clearTimeout(pSilenceInt);pSilenceInt=setTimeout(()=>{if(pRecording&&wordList($('ptext').value).length>=3)pAnswerDone();},3000);
+      $('prec-note').textContent='✍️ كيتكتب كلامك... كمل، وملي تسكت ثانيتين ونص غادي نصحح وندوزو للمرحلة الموالية.';
+      clearTimeout(pSilenceInt);pSilenceInt=setTimeout(()=>{if(pRecording&&wordList($('ptext').value).length>=3)pAnswerDone();},2500);
     };
     pRecognition.onerror=ev=>{
       pRecognizing=false;
@@ -1390,8 +1382,8 @@ function precStartRecognition(){
 }
 async function precStart(){
   if(pRecording||pRequesting||pdone)return;
-  pstopSpeak();pRecStep=pstep;pRecording=true;pRecStart=Date.now();pBaseText='';pFinalText='';$('ptext').value='';$('plive-transcript').textContent='🎤 كنسمعك... هضر بالألمانية';precUI(true);
-  const ex=$('examiner');ex.classList.remove('idle','speaking','happy');ex.classList.add('listening');
+  pstopSpeak();pRecStep=pstep;pRecording=true;pRecStart=Date.now();pHeardVoice=false;pLastVoice=Date.now();pLoadWhisper().catch(()=>{});pBaseText='';pFinalText='';$('ptext').value='';$('plive-transcript').textContent='🎤 كنسمعك... هضر بالألمانية';precUI(true);
+  pSetCrow('listening');
   precStartRecognition(); // recognition FIRST so words write live
   pRequesting=true;
   $('prec').disabled=true;$('prec').textContent='⏳ كنطلب الميكروفون...';
@@ -1422,6 +1414,8 @@ async function precStart(){
   pRecInt=setInterval(()=>{
     $('prec-seconds').textContent='🔴 '+Math.floor((Date.now()-pRecStart)/1000)+' ثانية';
     precLevel();
+    if(pRecording&&pHeardVoice&&Date.now()-pLastVoice>2500&&(Date.now()-pRecStart)>3000)pAnswerDone();
+    if(pRecording&&Date.now()-pRecStart>180000)pAnswerDone();
   },120);
   if(typeof MediaRecorder==='undefined'){
     $('prec-note').textContent='⚠️ متصفحك لا يدعم حفظ التسجيل الصوتي. غادي نحاول تحويل الصوت لنص فقط؛ جرّب Chrome للتسجيل الكامل.';
@@ -1436,7 +1430,7 @@ async function precStart(){
       pRecorder.onerror=ev=>{$('prec-note').textContent='⚠️ وقع خطأ في التسجيل الصوتي. عاود المحاولة، أو اكتب جوابك في الخانة.';};
       pRecorder.onstop=()=>{
         const type=recAtStart.mimeType||mime||'audio/webm';
-        const blob=new Blob(chunksAtStart,{type:type});
+        const blob=new Blob(chunksAtStart,{type:type});if(pBlobResolve){pBlobResolve(blob);pBlobResolve=null;}
         const secs=Math.max(1,Math.round((Date.now()-startAt)/1000));
         if(panswers[stepAtStart]){
           if(blob.size>0){
@@ -1458,7 +1452,9 @@ async function precStart(){
   // start recognition AFTER recorder is running; its failure never kills recording
 }
 function precStop(){
-  const was=pRecording;pRecording=false;clearTimeout(pSilenceInt);const ex0=$('examiner');if(ex0)ex0.classList.remove('listening','hearing');
+  const was=pRecording;pRecording=false;clearTimeout(pSilenceInt);const ex0=$('examiner');if(ex0)ex0.classList.remove('hearing');
+  let blobPromise=null;
+  if(pRecorder&&pRecorder.state!=='inactive')blobPromise=new Promise(r=>{pBlobResolve=r;setTimeout(()=>{if(pBlobResolve===r){pBlobResolve=null;r(null);}},4000);});
   clearInterval(pRecInt);pRecInt=null;
   if(pRecognition){const r=pRecognition;pRecognition=null;pRecognizing=false;try{r.stop();}catch(e){}}
   if(pRecorder&&pRecorder.state!=='inactive'){
@@ -1471,10 +1467,52 @@ function precStop(){
   if(pAudioCtx){try{pAudioCtx.close();}catch(e){}pAudioCtx=null;pAnalyser=null;}
   precUI(false);
   if(panswers[pstep])panswers[pstep].text=$('ptext').value;
+  return blobPromise;
 }
 
-function pAnswerDone(){
-  if(pAdvancing)return;pAdvancing=true;precStop();
+async function pLoadWhisper(){
+  if(pWhisper)return pWhisper;
+  if(pWhisperLoading)return pWhisperLoading;
+  const bar=$('whisper-progress'),fill=bar.querySelector('i');
+  bar.hidden=false;fill.style.width='5%';
+  $('prec-note').textContent='⏳ كنجهز كاتب الصوت Whisper أول مرة... غادي يتحمل مرة واحدة ومن بعد يخدم في متصفحك.';
+  pWhisperLoading=(async()=>{
+    const mod=await import('https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2');
+    mod.env.allowLocalModels=false;
+    pWhisper=await mod.pipeline('automatic-speech-recognition','Xenova/whisper-tiny',{
+      progress_callback:d=>{
+        if(d&&d.status==='progress'&&d.total){const pct=Math.round(d.loaded/d.total*100);fill.style.width=pct+'%';$('prec-note').textContent='⏳ كنحمل كاتب الصوت Whisper: '+pct+'% — صبر شوية أول مرة فقط.';}
+        else if(d&&d.status==='ready'){fill.style.width='100%';}
+      }});
+    bar.hidden=true;
+    return pWhisper;
+  })().catch(e=>{bar.hidden=true;pWhisperLoading=null;throw e;});
+  return pWhisperLoading;
+}
+async function pTranscribeBlob(blob){
+  const buf=await blob.arrayBuffer();
+  const AC=window.AudioContext||window.webkitAudioContext;
+  const ctx=new AC();
+  const decoded=await ctx.decodeAudioData(buf);
+  const dur=decoded.duration, len=Math.max(1,Math.ceil(dur*16000));
+  const off=new OfflineAudioContext(1,len,16000);
+  const src=off.createBufferSource();src.buffer=decoded;src.connect(off.destination);src.start();
+  const rendered=await off.startRendering();
+  try{ctx.close();}catch(e){}
+  const audio=rendered.getChannelData(0);
+  const tr=await pLoadWhisper();
+  const out=await tr(audio,{language:'german',task:'transcribe',chunk_length_s:30,stride_length_s:5});
+  return ((out&&out.text)||'').trim();
+}
+
+async function pAnswerDone(){
+  if(pAdvancing)return;pAdvancing=true;pSetCrow('writing');
+  const blobPromise=precStop();
+  if(wordList($('ptext').value).length<3&&blobPromise){
+    $('prec-note').textContent='✍️ KAIZEN كيكتب كلامك من الصوت...';
+    $('plive-transcript').textContent='✍️ كنحول صوتك لنص...';
+    try{const blob=await blobPromise;if(blob&&blob.size>1000){const t=await pTranscribeBlob(blob);if(t){$('ptext').value=t;$('plive-transcript').textContent=t;pupdateCount();}}}catch(e){$('prec-note').textContent='⚠️ ما قدرش كاتب الصوت يقرا التسجيل. تقدر تكتب جوابك في الخانة، وغادي نكملو.';}
+  }
   const text=$('ptext').value.trim();if(panswers[pstep])panswers[pstep].text=text;
   const task=PTASKS[pcur],st=psteps[pstep],n=wordList(text).length;
   const conn=['und','aber','weil','denn','deshalb','dann','zuerst','ausserdem','trotzdem','wenn','dass','obwohl','danach','zum beispiel','meiner meinung nach'].filter(c=>(' '+normAns(text)+' ').includes(' '+c+' '));
@@ -1482,21 +1520,19 @@ function pAnswerDone(){
   if(st.leit){const cov=task.leit.map(x=>pointScore(text,x[1])).reduce((a,b)=>a+b,0);points='النقاط الإرشادية: غطيتي '+cov+' من 4. '+(cov<4?'خاصك تغطي النقاط كاملة. ':'ممتاز، غطيتي كلشي. ');}
   else if(st.bild){points=pointScore(text,task.bild.keys)?'وصفتي الصورة مزيان. ':'خاصك توصف شنو في الصورة أكثر. ';}
   const good=n>=25&&conn.length>=2;
-  const ex=$('examiner');ex.classList.remove('listening');ex.classList.add(good?'happy':'idle');
+  pSetCrow(good?'happy':'writing');
   const fb=$('pfeedback');fb.hidden=false;fb.className=good?'':'warn';
   fb.innerHTML=(good?'🎉 جواب مزيان! ':'⚠️ تصحيح فوري: ')+points+'عدد الكلمات: '+n+(n<15?' (قصير بزاف، زيد جمل)':'')+'. روابط مستعملة: '+(conn.length?conn.join(', '):'حتى واحدة — استعمل weil / aber / deshalb / dann')+'.<br><span dir="ltr" lang="de">💡 '+escHtml(task.model[pstep%task.model.length])+'</span><br>⏭️ غادي ندوزو للمرحلة الموالية...';
   fb.scrollIntoView({behavior:'smooth',block:'center'});
   clearTimeout(pAdvanceInt);pAdvanceInt=setTimeout(()=>{ex.classList.remove('happy');if(pstep<psteps.length-1){pstep++;prender(true);window.scrollTo(0,0);}else pfinish();},4500);
 }
-$('pmictest').onclick=async()=>{const note=$('prec-note');try{note.textContent='⏳ كنطلب الميكروفون... اضغط سماح / Allow';const st=await navigator.mediaDevices.getUserMedia({audio:true});const ctx=new (window.AudioContext||window.webkitAudioContext)();const an=ctx.createAnalyser();ctx.createMediaStreamSource(st).connect(an);$('prec-status').hidden=false;const ex=$('examiner');ex.classList.add('listening');ex.classList.remove('idle');let max=0;const iv=setInterval(()=>{const d=new Uint8Array(an.frequencyBinCount);an.getByteTimeDomainData(d);let sum=0;for(const v of d){const x=(v-128)/128;sum+=x*x;}const rms=Math.sqrt(sum/d.length);max=Math.max(max,rms);$('prec-level').style.width=Math.min(100,Math.round(rms*420))+'%';ex.classList.toggle('hearing',rms>0.035);$('prec-seconds').textContent='🎤 هضر الآن... مستوى صوتك';},120);note.textContent='🎤 هضر بالألمانية 3 ثواني باش نختبر الميكروفون...';setTimeout(()=>{clearInterval(iv);st.getTracks().forEach(t=>t.stop());ctx.close();ex.classList.remove('listening','hearing');ex.classList.add('idle');$('prec-status').hidden=true;note.textContent=max>0.02?'✅ الميكروفون خدام وصوتك كيوصل! دابا اضغط ابدأ التسجيل وهضر.':'⚠️ ما سمعنا حتى صوت. قرب من الميكروفون، تأكد أنه ماشي مكتوم، وعاود الاختبار.';},3500);}catch(e){note.textContent='⚠️ الميكروفون مرفوض. اضغط على القفل حدا الرابط ← الأذونات ← الميكروفون ← سماح، ومن بعد عاود الاختبار. جرّب Google Chrome.';}};
-$('prec').onclick=precStart;
-$('pstop').onclick=()=>pAnswerDone();
+$('prec').onclick=()=>{pLoadWhisper().catch(()=>{});if(!pRecording)pspeak(psteps[pstep]);};
 function pstopSpeak(){
   if('speechSynthesis' in window)speechSynthesis.cancel();
   const ex=$('examiner');if(ex)ex.classList.remove('speaking');
   clearInterval(pprepInt);
 }
-function stopSprechen(){pstopSpeak();precStop();clearInterval(ptimerInt);}
+function stopSprechen(){pstopSpeak();precStop();pSetCrow('idle');clearInterval(ptimerInt);}
 $('pprev').onclick=()=>{clearTimeout(pAdvanceInt);precStop();if(panswers[pstep])panswers[pstep].text=$('ptext').value;if(pstep>0){pstep--;prender(true);}};
 $('pnext').onclick=()=>{
   clearTimeout(pAdvanceInt);precStop();if(panswers[pstep])panswers[pstep].text=$('ptext').value;
