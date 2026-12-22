@@ -15,6 +15,9 @@ main{max-width:1180px;margin:auto;padding:24px 18px 48px}
 .hero{text-align:center;padding:42px 24px;background:linear-gradient(135deg,#fff 0,#eaf2ff 100%)}
 .hero h2{font-size:clamp(28px,5vw,44px);color:var(--dark);margin:0 0 10px}
 .hero p{font-size:18px;line-height:1.9;color:#334e68;max-width:760px;margin:0 auto}
+.hero-home{min-height:420px;display:flex;flex-direction:column;justify-content:center;align-items:center;border:2px solid var(--blue);background:linear-gradient(90deg,rgba(255,255,255,.94) 0%,rgba(234,242,255,.86) 42%,rgba(21,101,216,.18) 100%),url('hero-crow.webp') center/cover no-repeat}
+.hero-home h2,.hero-home p{background:rgba(255,255,255,.78);border-radius:12px;padding:8px 18px;backdrop-filter:blur(2px)}
+@media(max-width:820px){.hero-home{min-height:340px;padding:32px 16px;background:linear-gradient(180deg,rgba(255,255,255,.95) 0%,rgba(234,242,255,.88) 55%,rgba(21,101,216,.25) 100%),url('hero-crow.webp') center/cover no-repeat}}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:18px 0}
 .level{border-radius:18px;padding:28px;background:#fff;border:2px solid var(--line);text-align:center;box-shadow:0 4px 18px rgba(21,101,216,.10)}
 .level.big{border-color:var(--blue);background:linear-gradient(160deg,#1565d8,#0b3d91);color:#fff;cursor:pointer;transition:transform .15s,box-shadow .15s}
@@ -99,7 +102,7 @@ button.ghost:hover:not(:disabled){background:var(--soft)}
 
 <!-- LANDING -->
 <section id="view-home">
- <div class="card hero">
+ <div class="card hero hero-home">
   <h2>اختر مستواك وابدأ التدرّب</h2>
   <p>امتحانات تفاعلية بنفس قوانين امتحان ECL: وقت محدد، نصوص كاملة، وتصحيح فوري من السيت. ابدأ من B1.</p>
  </div>
