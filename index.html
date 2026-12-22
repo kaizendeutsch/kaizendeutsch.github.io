@@ -848,6 +848,7 @@ function pointScore(text,alts){
    richness/variety of language & connectors; grammar/spelling/punctuation;
    required length & readability. Book gives 25 total, no official sub-weights,
    so the site distributes its estimate across these criteria. */
+function sentencesForRepeat(text){return text.split(/[.!?]+/).map(x=>normAns(x)).filter(x=>x.split(' ').length>=4);}
 function checkWriting(text,task){
   const words=wordList(text),n=words.length;
   const norm=' '+normAns(text)+' ';
@@ -869,28 +870,44 @@ function checkWriting(text,task){
   const reasonEarly=pointScore(firstPara,task.points[0][1])>0||/(ich schreibe|ich moechte|leider|vielen dank|ich interessiere|ich habe)/.test(normAns(firstPara));
   const orderMarkers=['zuerst','dann','danach','ausserdem','zum schluss','schliesslich'];
   const orderFound=orderMarkers.filter(c=>norm.includes(' '+c+' ')||norm.includes(' '+c+','));
-  const structureScore=(greetOk?1:0)+(closeOk?1:0)+(paras.length>=3?1:0)+(reasonEarly?1:0)+((orderFound.length>=1||paras.length>=4)?1:0); // /5
+  const structureScore=Math.max(0,(greetOk?1.5:-1)+(closeOk?1.5:-1)+(paras.length>=3?0.5:0)+(reasonEarly?0.5:0)+((orderFound.length>=1||paras.length>=4)?0.5:0)+0.5); // /5 strict: missing greeting/closing heavily penalised
   const connectors=['und','aber','weil','denn','deshalb','dann','zuerst','ausserdem','trotzdem','wenn','dass','obwohl','sondern','oder','danach','damit','ob'];
   const found=connectors.filter(c=>norm.includes(' '+c+' ')||norm.includes(' '+c+','));
   const subord=['weil','dass','wenn','obwohl','ob','damit'].filter(c=>found.includes(c));
   const unique=new Set(ansToks(text)).size;
   const richness=n>=60&&unique/Math.max(n,1)>=0.55;
   const registerOk=task.formal?(/\b(sie|ihnen|ihr|ihre)\b/.test(norm)&&!/\b(du|dich|dir|dein|deine)\b/.test(norm)):(/\b(du|dich|dir|dein|deine)\b/.test(norm));
-  const languageScore=(found.length>=5?2:(found.length>=3?1:(found.length>=1?0.5:0)))+(subord.length>=2?1:(subord.length===1?0.5:0))+(richness?1:0)+(registerOk?1:0); // /5
+  const toks=ansToks(text);const freq={};toks.forEach(t=>freq[t]=(freq[t]||0)+1);
+  const repeatedWords=Object.values(freq).filter(c=>c>=5).length;
+  const sentNorm=sentencesForRepeat(text);const repeatedSentences=sentNorm.length-new Set(sentNorm).size;
+  const repetitionPenalty=(n>=50&&unique/Math.max(n,1)<0.40?1.5:(n>=50&&unique/Math.max(n,1)<0.50?0.5:0))+(repeatedSentences>=1?1:0)+(repeatedWords>=4?0.5:0);
+  const languageScore=Math.max(0,(found.length>=5?2:(found.length>=3?1:(found.length>=1?0.5:0)))+(subord.length>=2?1:(subord.length===1?0.5:0))+(richness?1:0)+(registerOk?1:-1.5)-repetitionPenalty); // /5 strict register/repetition
   const grammarText=text.replace(/^[^\n]*(geehrte|liebe|lieber|hallo)[^\n]*\n/i,'').replace(/\n[^\n]*(freundlichen gruessen|freundlichem gruss|viele gruesse|liebe gruesse|herzliche gruesse)[\s\S]*$/i,'');
   const sentences=grammarText.split(/[.!?]+/).map(x=>x.trim()).filter(x=>wordList(x).length>=2);
   const ended=(grammarText.match(/[.!?]/g)||[]).length;
   const capStarts=sentences.filter(x=>/^[A-ZÄÖÜ]/.test(x.replace(/^[^A-Za-zÄÖÜäöüß]+/,''))).length;
   const verbRe=/\b(bin|bist|ist|sind|war|waren|habe|hast|hat|haben|kann|kannst|koennen|muss|moechte|will|werde|geht|kommt|macht|gibt|schreibe|arbeite|wohne|lebe|fahre|lese|esse|trinke|spiele|lerne|brauche|suche|bitte|danke|freue|hoffe|weiss|kenne|sehe|hoere|spreche|nehme|gebe|finde|denke|glaube|bleibe|stehe|liege|sitze|laeuft|faehrt|arbeitet|wohnt|lebt|spielt|lernt|braucht|gibt|kommt|geht|macht|schreibt|liest|isst|trinkt|nimmt|sieht|hoert|spricht|bleibt|steht|liegt|sitzt|gefunden|verloren|geschrieben|gelesen|gemacht|gegangen|gekommen|gesehen|gehoert|gesprochen|genommen|gegeben|geholfen|gedankt|gefreut|gearbeitet|gelernt|gespielt|gewohnt|gelebt|gefahren|gegessen|getrunken|geschlafen|geblieben|gestanden|gesessen|gelegen|gelaufen|geflogen|gestiegen|gefallen|gewonnen|verstanden|vergessen|begonnen|bekommen|besucht|besichtigt|eingeladen|entschuldigt|beschwert|interessiert|vorbereitet|organisiert|reserviert|bestellt|bezahlt|verkauft|gekauft|geoeffnet|geschlossen|angefangen|aufgehoert|angekommen|abgefahren|aufgestanden|eingeschlafen|aufgewacht|umgezogen|angemeldet|abgemeldet|vorgestellt|erklaert|erzaehlt|gefragt|geantwortet|gebeten|gedacht|geglaubt|gewusst|gekonnt|gemusst|gewollt|gedurft|gesollt|gemocht)\w*\b/;
   const verbSentences=sentences.filter(x=>verbRe.test(normAns(x))).length;
-  const spellingOk=n>0&&!/\bich\b/.test(text.replace(/Ich/g,''))&&!/ {3,}/.test(text);
-  const grammarScore=((sentences.length>=5&&ended>=5)?1:(ended>=3?0.5:0))+((sentences.length&&capStarts>=Math.ceil(sentences.length*0.8))?1:0)+((sentences.length&&verbSentences>=Math.ceil(sentences.length*0.7))?1:0)+(spellingOk?1:0); // /4
+  const lowerIch=(text.match(/(^|[.!?]\s+)ich\b/g)||[]).length;
+  const doubleWords=(normAns(text).match(/\b(\w+) \1\b/g)||[]).length;
+  const commonErrors=(norm.match(/\b(ich bin gehen|ich habe gehen|ich kann zu|sehr viel gut|ich moechte zu gehen|am morgen ich|gestern ich|heute ich gehe nicht zur arbeit weil ich bin krank)\b/g)||[]).length;
+  const grammarErrors=lowerIch+doubleWords+commonErrors+Math.max(0,sentences.length-ended);
+  const spellingOk=n>0&&grammarErrors===0&&!/ {3,}/.test(text);
+  const grammarScore=Math.max(0,((sentences.length>=5&&ended>=sentences.length)?1:((ended>=3&&ended>=sentences.length-1)?0.5:0))+((sentences.length&&capStarts>=Math.ceil(sentences.length*0.85))?1:((sentences.length&&capStarts>=Math.ceil(sentences.length*0.7))?0.5:0))+((sentences.length&&verbSentences>=Math.ceil(sentences.length*0.8))?1:((sentences.length&&verbSentences>=Math.ceil(sentences.length*0.65))?0.5:0))+(spellingOk?1:(grammarErrors<=2?0.5:0))-Math.min(1.5,grammarErrors*0.25)); // /4 strict
   const avgSentence=sentences.length?n/sentences.length:0;
   const lengthScore=(n>=110&&n<=145)?2:((n>=90&&n<=165)?1.5:((n>=70?1:(n>=50?0.5:0))));
   const readabilityScore=(avgSentence>=7&&avgSentence<=24)?1:0;
   const lengthReadScore=lengthScore+readabilityScore; // /3
-  const total=Math.min(25,Math.round((contentScore+structureScore+languageScore+grammarScore+lengthReadScore)*2)/2);
-  return {total,n,points,leitScore,logicScore,logicFound,detail,contentScore,greetOk,closeOk,paras:paras.length,reasonEarly,orderFound,structureScore,found,subord,unique,richness,registerOk,languageScore,sentences:sentences.length,ended,capStarts,verbSentences,spellingOk,grammarScore,avgSentence,lengthScore,readabilityScore,lengthReadScore};
+  const covered=points.reduce((a,b)=>a+b,0);
+  const offTopic=covered<=1;
+  const cap=covered<=1?6:(covered<=2?12:(covered<3?17:25));
+  let rawTotal=contentScore+structureScore+languageScore+grammarScore+lengthReadScore;
+  if(!greetOk)rawTotal-=1.5;
+  if(!closeOk)rawTotal-=1.5;
+  if(!registerOk)rawTotal-=1.5;
+  rawTotal-=repetitionPenalty;
+  const total=Math.max(0,Math.min(cap,Math.round(rawTotal*2)/2));
+  return {total,n,points,covered,cap,offTopic,repetitionPenalty,repeatedSentences,grammarErrors,leitScore,logicScore,logicFound,detail,contentScore,greetOk,closeOk,paras:paras.length,reasonEarly,orderFound,structureScore,found,subord,unique,richness,registerOk,languageScore,sentences:sentences.length,ended,capStarts,verbSentences,spellingOk,grammarScore,avgSentence,lengthScore,readabilityScore,lengthReadScore};
 }
 function sfinish(){
   if(sdone)return;sdone=true;clearInterval(stimerInt);
@@ -899,6 +916,10 @@ function sfinish(){
   const r=checkWriting(text,e);
   const pct=Math.round(r.total/25*100);
   const fb=[];
+  if(r.offTopic)fb.push('⛔ خروج عن الموضوع: غطيتي '+r.covered+' من 4 نقاط إرشادية فقط. هذا خروج واضح عن الموضوع، لذلك النقطة محبوسة في 6/25 كحد أقصى مهما كانت اللغة. في الامتحان، النص اللي ما كيجاوبش على المهمة كيسقط في المحتوى.');
+  else if(r.covered<=2)fb.push('⛔ محتوى ناقص بزاف: غطيتي '+r.covered+' من 4 نقاط فقط، لذلك النقطة محبوسة في 12/25 كحد أقصى. خاصك تغطي النقاط الإرشادية كلها.');
+  if(r.repetitionPenalty>0)fb.push('⚠️ تكرار وحشو: التكرار ديال الكلمات أو الجمل نقص من نقطتك. الحشو ما كيعوضش المحتوى.');
+  if(!r.greetOk||!r.closeOk||!r.registerOk)fb.push('⚠️ خصم صارم على الشكل والأسلوب: التحية أو الخاتمة أو Sie/du غير مناسبة، وهذا خطأ كيكلف بزاف في الرسالة.');
   e.points.forEach((p,i)=>fb.push((r.points[i]===1?'✅':(r.points[i]===0.5?'🟡':'⚠️'))+' النقطة الإرشادية '+(i+1)+': '+(r.points[i]===1?'مغطاة':(r.points[i]===0.5?'مغطاة جزئيًا، زيد معلومة أو مثال':'ناقصة أو غير واضحة'))));
   fb.push('🧠 المحتوى: الكتاب كيطلب تفهم المهمة وتغطي المعلومات المهمة، وتدعم كلامك بأمثلة وربط منطقي. '+(r.logicFound.length?'روابط منطقية عندك: '+r.logicFound.join(', '):'زيد سببًا أو مثالًا بـ weil / denn / zum Beispiel')+(r.detail?'، وعندك تفاصيل محددة.':'. زيد تفاصيل محددة بحال وقت أو يوم أو رقم.'));
   fb.push('🧩 البناء: كل فقرة خاصها فكرة واضحة وترتيب منطقي، وسبب الكتابة يبان من الأول. عندك '+r.paras+' فقرات'+(r.reasonEarly?' وسبب الكتابة واضح مبكرًا.':'. وضّح سبب الكتابة في الفقرة الأولى.'));
