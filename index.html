@@ -147,13 +147,8 @@ html[data-theme="dark"] .tf label{background:#16345c;color:#e6edf7}
 .audio-panel .cancel-btn{background:transparent;color:#dff1ff;border:1px solid rgba(255,255,255,.55);border-radius:999px;font-size:13px;padding:6px 16px;cursor:pointer;margin-top:10px}
 .audio-panel .plays,.audio-panel p{text-shadow:0 2px 8px rgba(0,20,60,.8)}
 .clock-phase{font-size:20px;font-weight:800;color:#fff;margin:10px 0 8px}
-.clock-wrap{position:relative;width:100%;margin:8px 0 6px;border-radius:0;overflow:hidden;background:#062a66;box-shadow:none;padding:26px 10px 20px;box-sizing:border-box}
-.clock-wrap::before,.clock-wrap::after{content:"";position:absolute;inset:-15% -35%;pointer-events:none;background:url('clock-bg.jpg') center/cover no-repeat;will-change:transform,background-position}
-.clock-wrap::before{animation:waveMove 9s ease-in-out infinite alternate}
-.clock-wrap::after{opacity:.45;transform:scaleX(-1);animation:waveMove2 13s ease-in-out infinite alternate}
-@keyframes waveMove{from{background-position:0% 65%;transform:translateX(-4%) translateY(1%) scale(1.08)}to{background-position:100% 55%;transform:translateX(4%) translateY(-2%) scale(1.14)}}
-@keyframes waveMove2{from{background-position:100% 80%;transform:scaleX(-1) translateX(-3%) translateY(2%) scale(1.12)}to{background-position:0% 70%;transform:scaleX(-1) translateX(3%) translateY(-1%) scale(1.18)}}
-.clock-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(2,32,84,.55),rgba(2,32,84,.25) 55%,rgba(2,32,84,.6));pointer-events:none}
+/* One background only: the .audio-panel waves fill the whole panel; the clock itself is transparent so the seconds sit directly on that single layer. */
+.clock-wrap{position:relative;width:100%;margin:8px 0 6px;border-radius:0;overflow:visible;background:transparent;box-shadow:none;padding:26px 10px 20px;box-sizing:border-box}
 .clock-center{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
 .clock-sec{font-family:"Courier New",ui-monospace,monospace;font-size:clamp(72px,18vw,150px);font-weight:900;line-height:1;letter-spacing:4px;color:#fff;font-variant-numeric:tabular-nums;text-shadow:0 0 6px #7cc4ff,0 0 22px #2f8cff,0 4px 0 rgba(0,0,0,.45)}
 .clock-sec .colon{animation:colonBlink 1s steps(1) infinite}
@@ -166,7 +161,7 @@ html[data-theme="dark"] .tf label{background:#16345c;color:#e6edf7}
 .clock-wrap.low .clock-sec{color:#ffd9d6;text-shadow:0 0 6px #ff6b60,0 0 24px #ff3b30,0 4px 0 rgba(0,0,0,.45)}
 .clock-wrap.low{animation:clockPulse 1s ease-in-out infinite}
 @keyframes clockPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.015)}}
-@media(prefers-reduced-motion:reduce){.clock-wrap::before,.clock-wrap::after,.clock-sec .colon{animation:none}}
+@media(prefers-reduced-motion:reduce){.clock-sec .colon{animation:none}}
 .opt{margin:4px 0}.correct-ex{font-weight:700;text-decoration:underline}.example{opacity:.85}
 /* Hören questions: black titles, blue choices, radio aligned on the choice line */
 #hstatements .q,#hquestions .q{direction:ltr;text-align:left}
@@ -438,7 +433,6 @@ function renderFlow(n){
   el.dataset.clock=key;
   el.innerHTML='<div class="clock-phase">'+flowLabel(n)+'</div>'
    +'<div class="clock-wrap" id="clockwrap'+n+'" role="timer" aria-label="الوقت المتبقي">'
-   +'<div class="clock-shade"></div>'
    +'<div class="clock-center"><div class="clock-sec" id="clocksec'+n+'">'+fmtClock(flowSec[n])+'</div><div class="clock-unit">ثانية</div></div>'
    +'<div class="clock-bar"><div class="clock-fill" id="clockfill'+n+'"></div></div></div>';
  }
