@@ -408,8 +408,8 @@ function flowLabel(n){
  return '';
 }
 
-function fmtClock(sec){sec=Math.max(0,Math.ceil(sec));const m=Math.floor(sec/60),r=sec%60;
- return String(m).padStart(2,'0')+'<span class="colon">:</span>'+String(r).padStart(2,'0');}
+function fmtClock(sec){sec=Math.max(0,Math.ceil(sec));
+ return String(sec);}
 function renderFlow(n){
  const el=$('readcount'+n);if(!el)return;
  const ph=flow[n];
@@ -420,7 +420,7 @@ function renderFlow(n){
   el.innerHTML='<div class="clock-phase">'+flowLabel(n)+'</div>'
    +'<div class="clock-wrap" id="clockwrap'+n+'" role="timer" aria-label="الوقت المتبقي">'
    +'<div class="clock-shade"></div>'
-   +'<div class="clock-center"><div class="clock-sec" id="clocksec'+n+'">'+fmtClock(flowSec[n])+'</div><div class="clock-unit">دقيقة : ثانية</div></div>'
+   +'<div class="clock-center"><div class="clock-sec" id="clocksec'+n+'">'+fmtClock(flowSec[n])+'</div><div class="clock-unit">ثانية</div></div>'
    +'<div class="clock-bar"><div class="clock-fill" id="clockfill'+n+'"></div></div></div>';
  }
  const remain=Math.max(0,(flowEnd[n]-Date.now())/1000);
