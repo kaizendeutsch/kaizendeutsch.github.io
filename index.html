@@ -168,6 +168,19 @@ html[data-theme="dark"] .tf label{background:#16345c;color:#e6edf7}
 @keyframes clockPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.015)}}
 @media(prefers-reduced-motion:reduce){.clock-wrap::before,.clock-wrap::after,.clock-sec .colon{animation:none}}
 .opt{margin:4px 0}.correct-ex{font-weight:700;text-decoration:underline}.example{opacity:.85}
+/* Hören questions: black titles, blue choices, radio aligned on the choice line */
+#hstatements .q,#hquestions .q{direction:ltr;text-align:left}
+#hstatements .q>label,#hquestions .q>label{color:#000000;font-weight:800}
+#hstatements .opt{border:1px solid #c9dcf5;border-radius:10px;background:#f7faff;margin:6px 0;padding:0;overflow:hidden}
+#hstatements .opt label{display:flex;align-items:center;gap:10px;color:#1565d8;font-weight:700;font-size:17px;line-height:1.5;margin:0;padding:10px 12px;cursor:pointer}
+#hstatements .opt label:hover{background:#eaf2ff}
+#hstatements .opt input[type="radio"]{width:20px;height:20px;flex:0 0 20px;margin:0;padding:0;accent-color:#1565d8;vertical-align:middle;cursor:pointer}
+#hstatements .example .opt{color:#1565d8;font-weight:700;font-size:17px;line-height:1.5;padding:10px 12px}
+html[data-theme="dark"] #hstatements .q>label,html[data-theme="dark"] #hquestions .q>label{color:#ffffff}
+html[data-theme="dark"] #hstatements .opt{background:#0b1e3a;border-color:#274b73}
+html[data-theme="dark"] #hstatements .opt label,html[data-theme="dark"] #hstatements .example .opt{color:#8fc2ff}
+html[data-theme="dark"] #hstatements .opt label:hover{background:#16345c}
+html[data-theme="dark"] #hstatements .opt input[type="radio"]{accent-color:#4da3ff}
 </style></head><body>
 <div class="flag-banner" dir="ltr"><span class="ecl-badge"><span class="ecl">ECL</span><span class="prep">Prüfungsvorbereitung</span></span></div>
 <header><div class="brand"><button class="theme-toggle" id="theme-toggle" type="button" aria-label="تبديل الوضع الليلي والنهاري">🌙 ليلي</button><img class="logo-static" src="logo.webp" alt="Kaizen Deutsch logo"><div><h1>KAIZEN <span>DEUTSCH</span></h1><p>تحضير امتحان ECL — تعلّم وتدرّب بنفس قوانين الامتحان</p></div></div></header>
