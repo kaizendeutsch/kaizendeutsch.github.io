@@ -140,8 +140,9 @@ html[data-theme="dark"] .badge.soon{background:#16345c;color:#b9cfe8}
 .transcript{white-space:pre-line;line-height:1.9;font-size:17px}
 html[data-theme="dark"] .tf label{background:#16345c;color:#e6edf7}
 .audio-panel audio{width:100%;max-width:520px}.audio-panel audio.locked{opacity:.45;pointer-events:none}.reading{margin-bottom:12px}.reading button{margin:4px}.reading #readcount1,.reading #readcount2{font-size:28px;font-weight:800;margin-top:8px;min-height:36px}
+.audio-panel .reading{background:transparent;border:0;box-shadow:none;padding:0;margin:0}
 .clock-phase{font-size:20px;font-weight:800;color:#fff;margin:10px 0 8px}
-.clock-wrap{position:relative;width:100%;margin:0 auto 6px;border-radius:18px;overflow:hidden;background:#062a66;box-shadow:0 14px 30px rgba(0,20,60,.55),inset 0 0 0 3px rgba(255,255,255,.75);padding:18px 10px 16px;box-sizing:border-box}
+.clock-wrap{position:relative;width:calc(100% + 40px);margin:8px -20px 6px;border-radius:0;overflow:hidden;background:#062a66;box-shadow:none;padding:26px 10px 20px;box-sizing:border-box}
 .clock-wrap::before,.clock-wrap::after{content:"";position:absolute;inset:-15% -35%;pointer-events:none;background:url('clock-bg.jpg') center/cover no-repeat;will-change:transform,background-position}
 .clock-wrap::before{animation:waveMove 9s ease-in-out infinite alternate}
 .clock-wrap::after{opacity:.45;transform:scaleX(-1);animation:waveMove2 13s ease-in-out infinite alternate}
