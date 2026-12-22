@@ -1353,7 +1353,7 @@ function precStop(){
   else if(pStream){pStream.getTracks().forEach(t=>t.stop());pStream=null;}
   $('prec').disabled=false;$('prec').classList.remove('recording');$('prec').textContent='🎙️ ابدأ التسجيل';
   $('pstop').disabled=true;
-  panswers[pstep].text=$('ptext').value;
+  if(panswers[pstep])panswers[pstep].text=$('ptext').value;
 }
 $('prec').onclick=precStart;
 $('pstop').onclick=precStop;
@@ -1363,9 +1363,9 @@ function pstopSpeak(){
   clearInterval(pprepInt);
 }
 function stopSprechen(){pstopSpeak();precStop();clearInterval(ptimerInt);}
-$('pprev').onclick=()=>{precStop();panswers[pstep].text=$('ptext').value;if(pstep>0){pstep--;prender(true);}};
+$('pprev').onclick=()=>{precStop();if(panswers[pstep])panswers[pstep].text=$('ptext').value;if(pstep>0){pstep--;prender(true);}};
 $('pnext').onclick=()=>{
-  precStop();panswers[pstep].text=$('ptext').value;
+  precStop();if(panswers[pstep])panswers[pstep].text=$('ptext').value;
   if(pstep<psteps.length-1){pstep++;prender(true);window.scrollTo(0,0);}
   else pfinish();
 };
