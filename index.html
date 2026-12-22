@@ -425,7 +425,11 @@ function refresh(){
   document.querySelectorAll('.word').forEach(x=>x.classList.toggle('used',used.includes(x.dataset.w)));
   $('placed-count').textContent=Object.keys(placed).length+' / 10';
 }
-function normAns(x){return String(x).trim().toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss');}
+function normAns(x){return String(x==null?'':x).trim().toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' ');}
+const NUMWORD={null:'0',eins:'1',ein:'1',zwei:'2',drei:'3',vier:'4',fuenf:'5',sechs:'6',sieben:'7',acht:'8',neun:'9',zehn:'10',elf:'11',zwoelf:'12',dreizehn:'13',vierzehn:'14',fuenfzehn:'15',sechzehn:'16',siebzehn:'17',achtzehn:'18',neunzehn:'19',zwanzig:'20'};
+function stemTok(t){if(NUMWORD[t])return NUMWORD[t];const ends=['ern','en','er','es','em','e','n','s'];for(const e of ends){if(t.length-e.length>=3&&t.endsWith(e)){t=t.slice(0,-e.length);break;}}t=t.replace(/ss$/,'s');return NUMWORD[t]||t;}
+function ansToks(x){const n=normAns(x);return n?n.split(' ').map(stemTok):[];}
+function ansOk(user,alts){const u=ansToks(user);if(!u.length||!alts)return false;const joined=u.join('');return alts.some(a=>{const k=ansToks(a);return k.length>0&&k.every(kt=>u.includes(kt)||(kt.length>=4&&joined.includes(kt)));});}
 function finish(){
   if(done)return;done=true;clearInterval(timer);
   const e=EXAMS[cur];let score=0,html='';
@@ -435,8 +439,7 @@ function finish(){
     html+='<p class="'+(ok?'ok':'bad')+'" dir="ltr">Teil 1 · '+(i+1)+': '+got+(ok?' ✓':' ✗ (richtig: '+a+')')+'</p>';
   });
   e.teil2.questions.forEach((item,i)=>{
-    const v=normAns($('q'+i).value);
-    const ok=!!v&&item.a.some(a=>v.includes(normAns(a)));if(ok)score++;
+    const ok=ansOk($('q'+i).value,item.a);if(ok)score++;
     html+='<p class="'+(ok?'ok':'bad')+'" dir="ltr">Teil 2 · '+(i+1)+': '+(ok?'✓':'✗')+' '+item.model+'</p>';
   });
   const pct=Math.round(score/20*100);
@@ -628,8 +631,7 @@ function hfinish(){
   html+='<p class="'+(ok?'ok':'bad')+'" dir="ltr">Teil 1 · '+(i+1)+': '+(ok?'✓':'✗ (richtig: '+item.answer+')')+' '+item.s+' '+item.options['ABC'.indexOf(item.answer)]+'</p>';
  });
  e.teil2.questions.forEach((item,i)=>{
-  const v=normAns($('hq'+i).value);
-  const ok=!!v&&item.a.some(a=>v.includes(normAns(a)));if(ok)score++;
+  const ok=ansOk($('hq'+i).value,item.a);if(ok)score++;
   html+='<p class="'+(ok?'ok':'bad')+'" dir="ltr">Teil 2 · '+(i+1)+': '+(ok?'✓':'✗')+' '+item.model+'</p>';
  });
  const pct=Math.round(score/20*100);
