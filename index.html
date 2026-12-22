@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="de" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kaizen Deutsch — ECL B1 Lesen</title>
+<style>
+*{box-sizing:border-box}body{font-family:system-ui,Arial,sans-serif;margin:0;background:#0d1117;color:#e6edf3}
+header{background:#161b22;padding:16px 20px;border-bottom:3px solid #e63946}
+h1{margin:0;font-size:22px}h1 span{color:#e63946}
+main{max-width:900px;margin:0 auto;padding:20px}
+.card{background:#161b22;border:1px solid #30363d;border-radius:12px;padding:20px;margin-bottom:20px}
+#timer{font-size:28px;font-weight:700;color:#e63946}
+button{background:#e63946;color:#fff;border:0;border-radius:8px;padding:12px 22px;font-size:16px;cursor:pointer}
+button:disabled{opacity:.5}
+.word{display:inline-block;background:#21262d;border:1px solid #e63946;border-radius:8px;padding:6px 12px;margin:4px;cursor:grab}
+.blank{display:inline-block;min-width:110px;border-bottom:2px dashed #e63946;text-align:center;padding:2px 6px;margin:0 2px;vertical-align:bottom}
+.blank.over{background:#3a1d22}
+.q{margin:14px 0}.q input{width:100%;padding:10px;border-radius:8px;border:1px solid #30363d;background:#0d1117;color:#e6edf3}
+.ok{color:#3fb950}.bad{color:#f85149}
+[dir=rtl]{text-align:right}
+</style>
+</head>
+<body>
+<header><h1>KAIZEN <span>DEUTSCH</span> — ECL B1 · Lesen</h1></header>
+<main>
+<div class="card" dir="rtl" lang="ar">
+<p>قسم القراءة B1 — الجزء الأول والثاني. الوقت الكلي: <b>35 دقيقة</b>. في Teil 1 اسحب الكلمات إلى أماكنها في النص، وفي Teil 2 أجب عن الأسئلة. التصحيح فوري عند الانتهاء.</p>
+<div id="timer">35:00</div>
+<button id="start">ابدأ الامتحان</button>
+</div>
+
+<section id="exam" hidden>
+<div class="card">
+<h2>Lesen — Teil 1</h2>
+<p>Lesen Sie den Text. Ordnen Sie die Wörter den passenden Stellen zu. Ein Wort passt nicht.</p>
+<div id="words"></div>
+<p id="text1"></p>
+</div>
+
+<div class="card">
+<h2>Lesen — Teil 2</h2>
+<p id="text2"></p>
+<div id="questions"></div>
+</div>
+
+<button id="finish">Abgeben / إنهاء وتصحيح</button>
+<div class="card" id="result" hidden></div>
+</section>
+</main>
+<script>
+// Original practice material in ECL B1 format (not copied from any book)
+const teil1={
+ words:["Markt","frisch","Preise","Einkauf","Obst","Bäcker","Wochenende","Tasche","Käse"],
+ text:"Am Samstag gehe ich gern auf den {0}. Dort kaufe ich {1}es Gemüse und {2}. Die {3} sind oft günstiger als im Supermarkt. Für meinen {4} nehme ich immer eine große {5} mit. Brot kaufe ich beim {6}, und am Stand nebenan gibt es guten {7}.",
+ answers:["Markt","frisch","Obst","Preise","Einkauf","Tasche","Bäcker","Käse"]
+};
+const teil2={
+ text:"Frau Berger arbeitet seit fünf Jahren in einer kleinen Bibliothek in Leipzig. Jeden Morgen öffnet sie um neun Uhr die Türen. Viele Kinder kommen nach der Schule, um Bücher zu lesen oder Hausaufgaben zu machen. Am Freitag gibt es eine Lesestunde, bei der Frau Berger Geschichten vorliest. Die Bibliothek ist am Sonntag geschlossen.",
+ questions:[
+  {q:"Wo arbeitet Frau Berger?",a:["bibliothek"]},
+  {q:"Seit wann arbeitet sie dort?",a:["fünf jahren","5 jahren","fünf"]},
+  {q:"Um wie viel Uhr öffnet die Bibliothek?",a:["neun","9"]},
+  {q:"Warum kommen viele Kinder nach der Schule?",a:["bücher","hausaufgaben","lesen"]},
+  {q:"Was gibt es am Freitag?",a:["lesestunde","geschichten"]},
+  {q:"Wann ist die Bibliothek geschlossen?",a:["sonntag"]}
+ ]
+};
+let timer=null,seconds=35*60,placed={};
+const wordsEl=document.getElementById('words'),text1El=document.getElementById('text1');
+teil1.words.forEach(w=>{
+ const s=document.createElement('span');s.className='word';s.textContent=w;s.draggable=true;s.id='w-'+w;
+ s.addEventListener('dragstart',e=>e.dataTransfer.setData('text/plain',w));
+ s.addEventListener('click',()=>{window._sel=w;});
+ wordsEl.appendChild(s);
+});
+text1El.innerHTML=teil1.text.replace(/\{(\d+)\}/g,'<span class="blank" data-i="$1">&nbsp;</span>');
+document.querySelectorAll('.blank').forEach(b=>{
+ b.addEventListener('dragover',e=>{e.preventDefault();b.classList.add('over')});
+ b.addEventListener('dragleave',()=>b.classList.remove('over'));
+ b.addEventListener('drop',e=>{e.preventDefault();b.classList.remove('over');place(b,e.dataTransfer.getData('text/plain'))});
+ b.addEventListener('click',()=>{if(window._sel)place(b,window._sel)});
+});
+function place(b,w){if(!w)return;placed[b.dataset.i]=w;b.textContent=w;}
+document.getElementById('text2').textContent=teil2.text;
+const qEl=document.getElementById('questions');
+teil2.questions.forEach((item,i)=>{
+ const d=document.createElement('div');d.className='q';
+ d.innerHTML=`<label>${i+1}. ${item.q}</label><input id="q${i}" autocomplete="off">`;
+ qEl.appendChild(d);
+});
+document.getElementById('start').onclick=()=>{
+ document.getElementById('exam').hidden=false;
+ document.getElementById('start').disabled=true;
+ timer=setInterval(()=>{
+  seconds--;const m=String(Math.floor(seconds/60)).padStart(2,'0'),s=String(seconds%60).padStart(2,'0');
+  document.getElementById('timer').textContent=m+':'+s;
+  if(seconds<=0)finish();
+ },1000);
+};
+function finish(){
+ clearInterval(timer);
+ let score=0,total=teil1.answers.length+teil2.questions.length,html='<h2>Ergebnis / النتيجة</h2>';
+ teil1.answers.forEach((a,i)=>{
+  const got=placed[i]||'—',ok=got===a;if(ok)score++;
+  html+=`<p class="${ok?'ok':'bad'}">Teil 1 · ${i+1}: ${got} ${ok?'✓':'✗ (richtig: '+a+')'}</p>`;
+ });
+ teil2.questions.forEach((item,i)=>{
+  const v=document.getElementById('q'+i).value.trim().toLowerCase();
+  const ok=item.a.some(a=>v.includes(a));if(ok)score++;
+  html+=`<p class="${ok?'ok':'bad'}">Teil 2 · ${i+1}: ${ok?'✓':'✗ (mögliche Antwort: '+item.a[0]+')'}</p>`;
+ });
+ html=`<p><b>${score} / ${total}</b> — ${Math.round(score/total*100)}%</p>`+html;
+ const r=document.getElementById('result');r.innerHTML=html;r.hidden=false;r.scrollIntoView();
+}
+document.getElementById('finish').onclick=finish;
+</script>
+</body>
+</html>
