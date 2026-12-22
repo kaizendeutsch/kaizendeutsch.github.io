@@ -2,6 +2,7 @@
 <html lang="ar" dir="rtl"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kaizen Deutsch — ECL B1 Lesen</title>
+<link rel="icon" type="image/webp" href="logo.webp">
 <style>
 *{box-sizing:border-box}
 :root{--blue:#1565d8;--dark:#0b3d91;--ink:#102a43;--line:#c9dcf5;--soft:#eaf2ff;--bg:#eef4ff}
@@ -10,6 +11,10 @@ header{background:#ffffff;border-bottom:4px solid var(--blue);padding:16px 20px;
 header h1{margin:0;color:var(--dark);letter-spacing:.5px;font-size:clamp(24px,4vw,36px)}
 header h1 span{color:var(--blue)}
 header p{margin:4px 0 0;color:#486581;font-weight:600}
+.brand{display:flex;align-items:center;justify-content:center;gap:14px}
+.logo-anim{width:72px;height:72px;object-fit:cover;border-radius:14px;background:#fff;flex:0 0 auto}
+.hero-logo{width:min(300px,72vw);aspect-ratio:1;object-fit:cover;border-radius:22px;background:#fff;box-shadow:0 10px 30px rgba(21,101,216,.18);margin:0 auto 18px;display:block}
+@media(max-width:820px){.logo-anim{width:54px;height:54px}.hero-logo{width:min(240px,78vw)}}
 main{max-width:1180px;margin:auto;padding:24px 18px 48px}
 .card{background:#ffffff;border:1px solid #c9dcf5;border-radius:16px;padding:24px;margin:16px 0;box-shadow:0 4px 18px rgba(21,101,216,.12)}
 .hero{text-align:center;padding:42px 24px;background:transparent;border:0;box-shadow:none;backdrop-filter:none}
@@ -97,12 +102,13 @@ button.ghost:hover:not(:disabled){background:var(--soft)}
  .teil2-text{position:static}
 }
 </style></head><body>
-<header><h1>KAIZEN <span>DEUTSCH</span></h1><p>تحضير امتحان ECL — تعلّم وتدرّب بنفس قوانين الامتحان</p></header>
+<header><div class="brand"><video class="logo-anim" src="logo-animation.mp4" poster="logo.webp" autoplay muted loop playsinline aria-label="Kaizen Deutsch animated logo"></video><div><h1>KAIZEN <span>DEUTSCH</span></h1><p>تحضير امتحان ECL — تعلّم وتدرّب بنفس قوانين الامتحان</p></div></div></header>
 <main>
 
 <!-- LANDING -->
 <section id="view-home">
  <div class="card hero hero-home">
+  <video class="hero-logo" src="logo-animation.mp4" poster="logo.webp" autoplay muted loop playsinline aria-label="Kaizen Deutsch animated logo"></video>
   <h2>اختر مستواك وابدأ التدرّب</h2>
   <p>امتحانات تفاعلية بنفس قوانين امتحان ECL: وقت محدد، نصوص كاملة، وتصحيح فوري من السيت. ابدأ من B1.</p>
  </div>
