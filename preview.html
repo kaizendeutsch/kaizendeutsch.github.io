@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaizen Deutsch — معاينة 3D</title>
+<link rel="icon" type="image/webp" href="logo.webp">
+<style>
+:root{--bg:#f4f8ff;--card:#fff;--text:#0b2a5b;--muted:#5b7aa8;--blue:#1565d8;--deep:#0b3d91;--border:#dbeafe;--shadow:0 10px 30px rgba(21,101,216,.12)}
+body.dark{--bg:#071633;--card:#0d2450;--text:#eaf2ff;--muted:#a9c4ee;--blue:#5ea2ff;--deep:#dbeafe;--border:#1d4a7a;--shadow:0 10px 30px rgba(0,0,0,.35)}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);transition:background .3s,color .3s}
+.flag{height:10px;background:linear-gradient(180deg,#000 0 33%,#dd0000 33% 66%,#ffcc00 66% 100%);position:relative}
+.flag span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff;border:2px solid var(--blue);border-radius:999px;padding:2px 14px;font-size:12px;font-weight:800;color:#1565d8;white-space:nowrap}
+.flag span b{color:#dd0000}
+header{background:var(--card);border-bottom:2px solid var(--blue);padding:14px 18px}
+.brand{direction:ltr;display:flex;align-items:center;gap:14px;max-width:1000px;margin:auto;position:relative}
+.logo-crop{width:64px;height:64px;border-radius:50%;overflow:hidden;background:#fff;flex:0 0 64px;box-shadow:var(--shadow);position:relative}
+.logo-crop img{position:absolute;left:6%;top:50%;transform:translateY(-50%);height:92%;width:auto}
+.brand-text h1{margin:0;font-size:clamp(24px,4vw,36px);letter-spacing:.5px;color:var(--text)}
+.brand-text h1 span{background:linear-gradient(90deg,#dd0000,#ffcc00);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand-text p{margin:2px 0 0;color:var(--muted);font-size:13px}
+.theme-toggle{margin-left:auto;background:var(--card);color:var(--blue);border:2px solid var(--blue);border-radius:999px;padding:8px 16px;font-weight:800;cursor:pointer;font-size:15px}
+main{max-width:1000px;margin:auto;padding:26px 18px 50px;text-align:center}
+.hero h2{font-size:clamp(28px,5vw,44px);margin:8px 0 6px;color:var(--deep)}
+.hero p{color:var(--muted);margin:0 auto 20px;max-width:620px;line-height:1.9}
+/* 3D scene */
+.scene-wrap{perspective:1100px;margin:10px auto 8px;max-width:760px}
+.scene{position:relative;height:400px;border-radius:28px;overflow:hidden;background:linear-gradient(180deg,#bfe0ff 0%,#e8f4ff 55%,#ffffff 100%);box-shadow:var(--shadow);transform-style:preserve-3d;will-change:transform;touch-action:pan-y}
+body.dark .scene{background:linear-gradient(180deg,#0a2a63 0%,#123a7d 55%,#1d4a7a 100%)}
+.layer{position:absolute;inset:0;pointer-events:none;will-change:transform}
+.layer svg{width:100%;height:100%;display:block}
+.hint{color:var(--muted);font-size:13px;margin:10px 0 26px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--card);border:2px solid var(--border);border-radius:22px;padding:28px 16px;box-shadow:var(--shadow)}
+.card .lvl{font-size:44px;font-weight:900;color:var(--muted)}
+.card.active{background:linear-gradient(160deg,#1d7bf0,#0b3d91);color:#fff;border-color:#0b3d91}
+.card.active .lvl{color:#fff}
+.card p{color:inherit;opacity:.85;line-height:1.8;font-size:14px}
+.card a{display:inline-block;margin-top:10px;background:#fff;color:#0b3d91;font-weight:800;text-decoration:none;border-radius:999px;padding:9px 20px}
+.card .soon{display:inline-block;margin-top:10px;background:var(--bg);color:var(--muted);border-radius:999px;padding:9px 20px;font-weight:700;font-size:14px}
+@media(max-width:700px){.cards{grid-template-columns:1fr}.scene{height:320px}.brand-text p{display:none}.logo-crop{width:54px;height:54px;flex-basis:54px}}
+@media(prefers-reduced-motion:reduce){.scene{transition:none}}
+</style>
+</head>
+<body>
+<div class="flag"><span>ECL <b>Prüfungsvorbereitung</b></span></div>
+<header><div class="brand">
+  <span class="logo-crop"><img src="logo.webp" alt="Kaizen Deutsch"></span>
+  <div class="brand-text"><h1>KAIZEN <span>DEUTSCH</span></h1><p>تحضير امتحان ECL — تعلّم وتدرّب بنفس قوانين الامتحان</p></div>
+  <button class="theme-toggle" id="theme-toggle" type="button">🌙 ليلي</button>
+</div></header>
+<main>
+<section class="hero">
+  <h2>اختر مستواك وابدأ التدرّب</h2>
+  <p>امتحانات تفاعلية بنفس قوانين امتحان ECL: وقت محدد، نصوص كاملة، وتصحيح فوري من السيّت. ابدأ من B1.</p>
+  <div class="scene-wrap"><div class="scene" id="scene" aria-label="جبل ونهر وكتاب مفتوح">
+    <div class="layer" data-depth="6"><svg viewBox="0 0 760 400" preserveAspectRatio="xMidYMid slice">
+      <circle cx="620" cy="80" r="42" fill="#ffe9a8"/><circle cx="620" cy="80" r="62" fill="#ffe9a8" opacity=".35"/>
+      <g fill="#ffffff" opacity=".9"><ellipse cx="150" cy="75" rx="70" ry="22"/><ellipse cx="205" cy="62" rx="48" ry="18"/><ellipse cx="480" cy="55" rx="58" ry="18"/></g>
+      <g fill="#1565d8" font-family="Georgia,serif" font-weight="bold" opacity=".55"><text x="90" y="150" font-size="26">der</text><text x="650" y="165" font-size="24">die</text><text x="560" y="120" font-size="20">das</text></g>
+    </svg></div>
+    <div class="layer" data-depth="14"><svg viewBox="0 0 760 400" preserveAspectRatio="xMidYMid slice">
+      <path d="M-20 330 L150 130 L260 250 L360 110 L500 270 L600 150 L780 330 Z" fill="#7fb6f2"/>
+      <path d="M360 110 L405 165 L382 158 L360 178 L338 158 L318 165 Z" fill="#ffffff"/>
+      <path d="M150 130 L182 172 L162 166 L148 182 L132 166 L118 172 Z" fill="#ffffff"/>
+    </svg></div>
+    <div class="layer" data-depth="26"><svg viewBox="0 0 760 400" preserveAspectRatio="xMidYMid slice">
+      <path d="M-20 400 L120 220 L250 330 L380 200 L530 340 L640 235 L780 400 Z" fill="#1565d8"/>
+      <path d="M380 200 L420 248 L398 240 L380 262 L360 240 L342 248 Z" fill="#ffffff"/>
+      <g fill="#0b3d91"><path d="M105 330 l14-34 14 34z"/><path d="M610 325 l14-34 14 34z"/><path d="M650 345 l12-30 12 30z"/></g>
+    </svg></div>
+    <div class="layer" data-depth="42"><svg viewBox="0 0 760 400" preserveAspectRatio="xMidYMid slice">
+      <path d="M380 400 C350 350 430 330 395 292 C365 260 405 238 380 205" fill="none" stroke="#9fd4ff" stroke-width="34" stroke-linecap="round"/>
+      <path d="M380 400 C350 350 430 330 395 292 C365 260 405 238 380 205" fill="none" stroke="#e8f7ff" stroke-width="10" stroke-linecap="round" stroke-dasharray="26 20"/>
+    </svg></div>
+    <div class="layer" data-depth="62"><svg viewBox="0 0 760 400" preserveAspectRatio="xMidYMid slice">
+      <ellipse cx="380" cy="372" rx="215" ry="20" fill="#0b3d91" opacity=".18"/>
+      <path d="M380 318 C320 292 255 288 185 306 L185 368 C255 350 320 354 380 380 Z" fill="#ffffff" stroke="#1565d8" stroke-width="4"/>
+      <path d="M380 318 C440 292 505 288 575 306 L575 368 C505 350 440 354 380 380 Z" fill="#ffffff" stroke="#1565d8" stroke-width="4"/>
+      <path d="M380 318 L380 380" stroke="#1565d8" stroke-width="4"/>
+      <g stroke="#9fc6f5" stroke-width="5" stroke-linecap="round">
+        <path d="M215 322 C265 310 315 312 355 328"/><path d="M215 342 C265 330 315 332 355 348"/>
+        <path d="M405 328 C445 312 495 310 545 322"/><path d="M405 348 C445 332 495 330 545 342"/>
+      </g>
+      <path d="M185 368 C255 350 320 354 380 380 C440 354 505 350 575 368 L575 380 C505 362 440 366 380 392 C320 366 255 362 185 380 Z" fill="#0b3d91"/>
+    </svg></div>
+  </div></div>
+  <p class="hint">👆 حرّك الماوس أو صبعك فوق الصورة — الجبل والنهر والكتاب كيتحركو بعمق 3D</p>
+</section>
+<section class="cards">
+  <div class="card active"><div class="lvl">B1</div><p>المستوى B1<br>قسما Lesen وHören جاهزان: 10 امتحانات لكل قسم<br>Teil 1 + Teil 2 · تصحيح فوري</p><a href="index.html">ادخل إلى B1 ←</a></div>
+  <div class="card"><div class="lvl">B2</div><p>المستوى B2<br>قريبًا</p><span class="soon">قريبًا · Coming soon</span></div>
+  <div class="card"><div class="lvl">C1</div><p>المستوى C1<br>قريبًا</p><span class="soon">قريبًا · Coming soon</span></div>
+</section>
+</main>
+<script>
+(function(){
+  var btn=document.getElementById('theme-toggle');
+  function setTheme(dark){document.body.classList.toggle('dark',dark);btn.textContent=dark?'☀️ نهاري':'🌙 ليلي';try{localStorage.setItem('kaizen-preview-theme',dark?'dark':'light')}catch(e){}}
+  var saved=null;try{saved=localStorage.getItem('kaizen-preview-theme')}catch(e){}
+  setTheme(saved?saved==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches);
+  btn.addEventListener('click',function(){setTheme(!document.body.classList.contains('dark'))});
+
+  var scene=document.getElementById('scene');
+  var layers=scene.querySelectorAll('.layer');
+  var tx=0,ty=0,cx=0,cy=0,raf=null;
+  function apply(){
+    cx+=(tx-cx)*.08;cy+=(ty-cy)*.08;
+    scene.style.transform='rotateY('+(cx*7)+'deg) rotateX('+(-cy*6)+'deg)';
+    for(var i=0;i<layers.length;i++){var d=+layers[i].getAttribute('data-depth');layers[i].style.transform='translate3d('+(-cx*d)+'px,'+(-cy*d*.6)+'px,0) scale(1.06)';}
+    if(Math.abs(tx-cx)>.001||Math.abs(ty-cy)>.001){raf=requestAnimationFrame(apply)}else{raf=null}
+  }
+  function kick(){if(!raf)raf=requestAnimationFrame(apply)}
+  function move(e){
+    var r=scene.getBoundingClientRect();
+    var x=(e.touches?e.touches[0].clientX:e.clientX),y=(e.touches?e.touches[0].clientY:e.clientY);
+    tx=((x-r.left)/r.width-.5)*2;ty=((y-r.top)/r.height-.5)*2;
+    tx=Math.max(-1,Math.min(1,tx));ty=Math.max(-1,Math.min(1,ty));kick();
+  }
+  scene.addEventListener('mousemove',move);
+  scene.addEventListener('touchmove',move,{passive:true});
+  scene.addEventListener('mouseleave',function(){tx=0;ty=0;kick()});
+  scene.addEventListener('touchend',function(){tx=0;ty=0;kick()});
+})();
+</script>
+</body>
+</html>
