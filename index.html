@@ -12,9 +12,13 @@ header h1{margin:0;color:var(--dark);letter-spacing:.5px;font-size:clamp(24px,4v
 header h1 span{color:var(--blue)}
 header p{margin:4px 0 0;color:#486581;font-weight:600}
 .brand{display:flex;align-items:center;justify-content:center;gap:14px}
-.logo-anim{width:72px;height:72px;object-fit:cover;border:0;border-radius:0;background:transparent;box-shadow:none;mix-blend-mode:multiply;flex:0 0 auto}
+.logo-static{width:72px;height:72px;object-fit:cover;border:0;border-radius:0;background:transparent;box-shadow:none;mix-blend-mode:multiply;flex:0 0 auto}
+.flag-banner{display:flex;align-items:center;justify-content:center;gap:14px;padding:10px 16px;background:linear-gradient(180deg,#111 0 33.3%,#dd0000 33.3% 66.6%,#ffcc00 66.6% 100%)}
+.ecl-badge{display:inline-flex;align-items:center;gap:8px;background:#fff;border:2px solid #1565d8;border-radius:999px;padding:6px 18px;font-weight:900;letter-spacing:.4px;box-shadow:0 3px 10px rgba(0,0,0,.25)}
+.ecl-badge .ecl{color:#1565d8;font-size:20px}
+.ecl-badge .prep{color:#d32f2f;font-size:15px}
 .hero-logo{width:min(300px,72vw);aspect-ratio:1;object-fit:cover;border:0;border-radius:0;background:transparent;box-shadow:none;mix-blend-mode:multiply;margin:0 auto 18px;display:block}
-@media(max-width:820px){.logo-anim{width:54px;height:54px}.hero-logo{width:min(240px,78vw)}}
+@media(max-width:820px){.logo-static{width:54px;height:54px}.hero-logo{width:min(240px,78vw)}.ecl-badge{padding:5px 14px}.ecl-badge .ecl{font-size:17px}.ecl-badge .prep{font-size:13px}}
 main{max-width:1180px;margin:auto;padding:24px 18px 48px}
 .card{background:#ffffff;border:1px solid #c9dcf5;border-radius:16px;padding:24px;margin:16px 0;box-shadow:0 4px 18px rgba(21,101,216,.12)}
 .hero{text-align:center;padding:42px 24px;background:transparent;border:0;box-shadow:none;backdrop-filter:none}
@@ -102,7 +106,8 @@ button.ghost:hover:not(:disabled){background:var(--soft)}
  .teil2-text{position:static}
 }
 </style></head><body>
-<header><div class="brand"><video class="logo-anim" src="logo-animation.mp4" poster="logo.webp" autoplay muted loop playsinline aria-label="Kaizen Deutsch animated logo"></video><div><h1>KAIZEN <span>DEUTSCH</span></h1><p>تحضير امتحان ECL — تعلّم وتدرّب بنفس قوانين الامتحان</p></div></div></header>
+<div class="flag-banner" dir="ltr"><span class="ecl-badge"><span class="ecl">ECL</span><span class="prep">Prüfungsvorbereitung</span></span></div>
+<header><div class="brand"><img class="logo-static" src="logo.webp" alt="Kaizen Deutsch logo"><div><h1>KAIZEN <span>DEUTSCH</span></h1><p>تحضير امتحان ECL — تعلّم وتدرّب بنفس قوانين الامتحان</p></div></div></header>
 <main>
 
 <!-- LANDING -->
