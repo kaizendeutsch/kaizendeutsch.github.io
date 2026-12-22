@@ -131,7 +131,7 @@ html[data-theme="dark"] .logo-static,html[data-theme="dark"] .hero-logo{mix-blen
 html[data-theme="dark"] .badge.soon{background:#16345c;color:#b9cfe8}
 @media(max-width:820px){.brand{padding-inline:56px}.theme-toggle{padding:7px 10px;font-size:14px}}
 
-.audio-panel{background:linear-gradient(180deg,#0b3d91,#1565d8);border-radius:16px;padding:20px;color:#fff;margin:14px 0;text-align:center}
+.audio-panel{position:relative;overflow:hidden;background:linear-gradient(180deg,rgba(3,38,96,.72),rgba(11,61,145,.55)),url('clock-bg.jpg') center/cover no-repeat;border-radius:16px;padding:0 0 18px;color:#fff;margin:14px 0;text-align:center;box-shadow:0 10px 28px rgba(11,61,145,.35)}
 .audio-panel p{color:#cfe4ff;line-height:1.8}
 .audio-panel button{background:#fff;color:#0b3d91;font-size:18px;padding:14px 28px}
 .plays{font-weight:800;margin-top:10px}
@@ -140,9 +140,14 @@ html[data-theme="dark"] .badge.soon{background:#16345c;color:#b9cfe8}
 .transcript{white-space:pre-line;line-height:1.9;font-size:17px}
 html[data-theme="dark"] .tf label{background:#16345c;color:#e6edf7}
 .audio-panel audio{width:100%;max-width:520px}.audio-panel audio.locked{opacity:.45;pointer-events:none}.reading{margin-bottom:12px}.reading button{margin:4px}.reading #readcount1,.reading #readcount2{font-size:28px;font-weight:800;margin-top:8px;min-height:36px}
-.audio-panel .reading{background:transparent;border:0;box-shadow:none;padding:0;margin:0}
+.audio-panel .reading{background:transparent!important;border:0!important;box-shadow:none!important;padding:22px 16px 0;margin:0;border-radius:0}
+.audio-panel .begin-btn{background:linear-gradient(135deg,#00c2ff,#1565d8 55%,#0b3d91);color:#fff;border:2px solid rgba(255,255,255,.85);border-radius:999px;font-size:24px;font-weight:900;letter-spacing:1px;padding:16px 52px;cursor:pointer;box-shadow:0 10px 26px rgba(0,40,110,.55),inset 0 2px 0 rgba(255,255,255,.5);transition:transform .15s ease,box-shadow .15s ease}
+.audio-panel .begin-btn:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 14px 32px rgba(0,40,110,.6),inset 0 2px 0 rgba(255,255,255,.5)}
+.audio-panel .begin-btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.audio-panel .cancel-btn{background:transparent;color:#dff1ff;border:1px solid rgba(255,255,255,.55);border-radius:999px;font-size:13px;padding:6px 16px;cursor:pointer;margin-top:10px}
+.audio-panel .plays,.audio-panel p{text-shadow:0 2px 8px rgba(0,20,60,.8)}
 .clock-phase{font-size:20px;font-weight:800;color:#fff;margin:10px 0 8px}
-.clock-wrap{position:relative;width:calc(100% + 40px);margin:8px -20px 6px;border-radius:0;overflow:hidden;background:#062a66;box-shadow:none;padding:26px 10px 20px;box-sizing:border-box}
+.clock-wrap{position:relative;width:100%;margin:8px 0 6px;border-radius:0;overflow:hidden;background:#062a66;box-shadow:none;padding:26px 10px 20px;box-sizing:border-box}
 .clock-wrap::before,.clock-wrap::after{content:"";position:absolute;inset:-15% -35%;pointer-events:none;background:url('clock-bg.jpg') center/cover no-repeat;will-change:transform,background-position}
 .clock-wrap::before{animation:waveMove 9s ease-in-out infinite alternate}
 .clock-wrap::after{opacity:.45;transform:scaleX(-1);animation:waveMove2 13s ease-in-out infinite alternate}
@@ -272,14 +277,14 @@ html[data-theme="dark"] .tf label{background:#16345c;color:#e6edf7}
  <div class="part" dir="ltr">
   <h3>Hören — Teil 1</h3>
   <p class="instr">Sie hören ein Gespräch zweimal. Schreiben Sie die richtigen Lösungsbuchstaben (A, B oder C) in die Tabelle. Sie haben zuerst 90 Sekunden Zeit, die Sätze zu lesen. Danach hören Sie das Gespräch, dann haben Sie 50 Sekunden Zeit, und dann hören Sie es ein zweites Mal. Sie finden zuerst ein Beispiel (0).</p>
-  <div class="audio-panel"><div class="reading"><button type="button" id="read1">▶ ابدأ Teil 1: 90 ثانية قراءة ثم الاستماع مرتين</button> <button type="button" id="readskip1" hidden>تخطي هذه المرحلة ←</button> <button type="button" id="readcancel1" hidden>إلغاء</button> <div id="readcount1" aria-live="polite"></div></div><audio id="audio1" controls preload="metadata"></audio><div class="plays" id="plays1"></div><p>Das Gespräch wird zweimal gespielt. / يُسمع الحوار مرتين كحد أقصى.</p></div>
+  <div class="audio-panel"><div class="reading"><button type="button" class="begin-btn" id="read1">▶ Begin · Teil 1</button><br><button type="button" class="cancel-btn" id="readcancel1" hidden>إلغاء</button> <div id="readcount1" aria-live="polite"></div></div><audio id="audio1" controls preload="metadata"></audio><div class="plays" id="plays1"></div><p>Das Gespräch wird zweimal gespielt. / يُسمع الحوار مرتين كحد أقصى.</p></div>
   <div class="questions" id="hstatements"></div>
   <div class="card transcript" id="transcript1" hidden></div>
  </div>
  <div class="part" dir="ltr">
   <h3>Hören — Teil 2</h3>
   <p class="instr">Sie haben zuerst 90 Sekunden Zeit, die Fragen zu lesen. Danach hören Sie die Informationen, dann haben Sie 50 Sekunden Zeit, und dann hören Sie sie ein zweites Mal. Beantworten Sie die 10 Fragen kurz, in Stichworten.</p>
-  <div class="audio-panel"><div class="reading"><button type="button" id="read2">▶ ابدأ Teil 2: 90 ثانية قراءة ثم الاستماع مرتين</button> <button type="button" id="readskip2" hidden>تخطي هذه المرحلة ←</button> <button type="button" id="readcancel2" hidden>إلغاء</button> <div id="readcount2" aria-live="polite"></div></div><audio id="audio2" controls preload="metadata"></audio><div class="plays" id="plays2"></div><p>Die Informationen werden zweimal gespielt. / تُسمع المعلومات مرتين كحد أقصى.</p></div>
+  <div class="audio-panel"><div class="reading"><button type="button" class="begin-btn" id="read2">▶ Begin · Teil 2</button><br><button type="button" class="cancel-btn" id="readcancel2" hidden>إلغاء</button> <div id="readcount2" aria-live="polite"></div></div><audio id="audio2" controls preload="metadata"></audio><div class="plays" id="plays2"></div><p>Die Informationen werden zweimal gespielt. / تُسمع المعلومات مرتين كحد أقصى.</p></div>
   <div class="questions" id="hquestions"></div>
   <div class="card transcript" id="transcript2" hidden></div>
  </div>
@@ -389,7 +394,7 @@ const HEXAMS=[{"teil1": {"script": "Frau Klein: Guten Tag, Herr Sommer. Schön, 
 
 let hcur=0,htimerInt=null,hseconds=1500,hdone=false,plays={1:0,2:0};
 // Hören flow per Teil: intro voice -> 90s reading+calm music -> beep -> play 1
-// -> 50s pause+calm music -> beep -> play 2 -> done. Skip works in every phase.
+// -> 50s pause+calm music -> beep -> play 2 -> done. No skipping: Begin starts the full automatic flow.
 let flow={1:'idle',2:'idle'},flowInt={1:null,2:null},flowSec={1:0,2:0},flowToken={1:0,2:0},flowTotal={1:90,2:90},flowEnd={1:0,2:0},flowRaf={1:null,2:null};
 const calmMusic=new Audio('calm-90s.mp3');calmMusic.preload='auto';
 const calm50=new Audio('calm-50s.mp3');calm50.preload='auto';
@@ -443,7 +448,6 @@ function updatePlayBtns(){
   const otherBusy=flow[3-n]!=='idle'&&flow[3-n]!=='done';
   $('read'+n).hidden=busy||flow[n]==='done'||hdone;
   $('read'+n).disabled=otherBusy;
-  $('readskip'+n).hidden=!busy;
   $('readcancel'+n).hidden=!busy;
  });
 }
@@ -497,19 +501,6 @@ function startFlow(n){
  setTimeout(()=>{if(flow[n]==='intro')go();},12000);
  updatePlayBtns();
 }
-function skipPhase(n){
- const ph=flow[n];if(ph==='idle'||ph==='done')return;
- flowToken[n]++;clearFlowTimer(n);stopAux();
- const a=$('audio'+n);a.pause();
- if(ph==='intro'){setPhase(n,'read90');countdown(n,90,calmMusic,()=>beepThen(n,()=>playTeil(n,1)));}
- else if(ph==='read90'){beepThen(n,()=>playTeil(n,1));}
- else if(ph==='beep1'){playTeil(n,1);}
- else if(ph==='play1'){if(plays[n]<1)plays[n]=1;afterPlay(n,1);}
- else if(ph==='wait50'){beepThen(n,()=>playTeil(n,2));}
- else if(ph==='beep2'){playTeil(n,2);}
- else if(ph==='play2'){if(plays[n]<2)plays[n]=2;afterPlay(n,2);}
- updatePlayBtns();
-}
 function cancelFlow(n){
  flowToken[n]++;clearFlowTimer(n);stopAux();
  const a=$('audio'+n);if(a){a.pause();a.currentTime=0;}
@@ -527,7 +518,6 @@ function stopSpeech(){
 }
 [1,2].forEach(n=>{
  $('read'+n).onclick=()=>startFlow(n);
- $('readskip'+n).onclick=()=>skipPhase(n);
  $('readcancel'+n).onclick=()=>cancelFlow(n);
  const a=$('audio'+n);
  a.addEventListener('play',()=>{
