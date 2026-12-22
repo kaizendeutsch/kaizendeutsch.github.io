@@ -3,6 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kaizen Deutsch — ECL B1 Lesen</title>
 <link rel="icon" type="image/webp" href="logo.webp">
+<script>(function(){try{var s=localStorage.getItem('kaizen-theme');var d=s?s==='dark':matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.dataset.theme=d?'dark':'light';}catch(e){}})();</script>
 <style>
 *{box-sizing:border-box}
 :root{--blue:#1565d8;--dark:#0b3d91;--ink:#102a43;--line:#c9dcf5;--soft:#eaf2ff;--bg:#eef4ff}
@@ -105,9 +106,33 @@ button.ghost:hover:not(:disabled){background:var(--soft)}
  .teil2-layout{grid-template-columns:1fr}
  .teil2-text{position:static}
 }
+
+/* Dark mode */
+.theme-toggle{position:absolute;inset-inline-end:16px;top:50%;transform:translateY(-50%);background:var(--soft);color:var(--dark);border:2px solid var(--blue);border-radius:999px;padding:8px 14px;font-size:15px}
+header{position:sticky}
+.brand{position:relative;padding-inline:70px}
+html[data-theme="dark"]{--blue:#4da3ff;--dark:#dbeafe;--ink:#e6edf7;--line:#274b73;--soft:#16345c;--bg:#071426}
+html[data-theme="dark"] body{background:#071426;color:#e6edf7}
+html[data-theme="dark"] header{background:#0b1e3a;border-bottom-color:#4da3ff}
+html[data-theme="dark"] header p,html[data-theme="dark"] .hero p,html[data-theme="dark"] .test-card p,html[data-theme="dark"] .crumb{color:#b9cfe8}
+html[data-theme="dark"] .card,html[data-theme="dark"] .level,html[data-theme="dark"] .reading,html[data-theme="dark"] .questions,html[data-theme="dark"] .exam-top{background:#0d2447;border-color:#274b73;color:#e6edf7;box-shadow:0 4px 18px rgba(0,0,0,.35)}
+html[data-theme="dark"] .hero{background:transparent;border:0;box-shadow:none}
+html[data-theme="dark"] .reading p,html[data-theme="dark"] .reading .text{color:#eef5ff}
+html[data-theme="dark"] .instr{color:#cfe2f8}
+html[data-theme="dark"] .q{border-bottom-color:#274b73}
+html[data-theme="dark"] .q input{background:#071426;color:#fff;border-color:#3b6ea5}
+html[data-theme="dark"] .q input:focus{background:#0b1e3a}
+html[data-theme="dark"] button.ghost{background:#0d2447;color:#8fc2ff}
+html[data-theme="dark"] .blank{background:#16345c;color:#dbeafe}
+html[data-theme="dark"] .blank.filled{background:#1d4a7a}
+html[data-theme="dark"] .blank.ok{background:#0f3d26;color:#5eeaa0}
+html[data-theme="dark"] .blank.bad{background:#4a1620;color:#ff9aa5}
+html[data-theme="dark"] .logo-static,html[data-theme="dark"] .hero-logo{mix-blend-mode:lighten;filter:invert(1) hue-rotate(180deg);background:transparent;border:0;box-shadow:none}
+html[data-theme="dark"] .badge.soon{background:#16345c;color:#b9cfe8}
+@media(max-width:820px){.brand{padding-inline:56px}.theme-toggle{padding:7px 10px;font-size:14px}}
 </style></head><body>
 <div class="flag-banner" dir="ltr"><span class="ecl-badge"><span class="ecl">ECL</span><span class="prep">Prüfungsvorbereitung</span></span></div>
-<header><div class="brand"><img class="logo-static" src="logo.webp" alt="Kaizen Deutsch logo"><div><h1>KAIZEN <span>DEUTSCH</span></h1><p>تحضير امتحان ECL — تعلّم وتدرّب بنفس قوانين الامتحان</p></div></div></header>
+<header><div class="brand"><button class="theme-toggle" id="theme-toggle" type="button" aria-label="تبديل الوضع الليلي والنهاري">🌙 ليلي</button><img class="logo-static" src="logo.webp" alt="Kaizen Deutsch logo"><div><h1>KAIZEN <span>DEUTSCH</span></h1><p>تحضير امتحان ECL — تعلّم وتدرّب بنفس قوانين الامتحان</p></div></div></header>
 <main>
 
 <!-- LANDING -->
@@ -289,4 +314,7 @@ function finish(){
 $('finish').onclick=finish;
 $('back').onclick=()=>show('lesen');
 $('skip').onclick=()=>{if(cur<EXAMS.length-1)start(cur+1);};
-</script></body></html>
+</script><script>
+(function(){var b=document.getElementById('theme-toggle');function label(){b.textContent=document.documentElement.dataset.theme==='dark'?'☀️ نهاري':'🌙 ليلي';}label();b.addEventListener('click',function(){var n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('kaizen-theme',n);}catch(e){}label();});})();
+</script>
+</body></html>
