@@ -1,119 +1,147 @@
 <!DOCTYPE html>
-<html lang="de" dir="ltr">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kaizen Deutsch — ECL B1 Lesen</title>
+<meta name="description" content="ECL B1 Lesen: fünf Modelltests mit Timer und sofortiger Korrektur.">
 <style>
-*{box-sizing:border-box}body{font-family:system-ui,Arial,sans-serif;margin:0;background:#f4f8ff;color:#102a43}
-header{background:#ffffff;padding:16px 20px;border-bottom:3px solid #1565d8}
-h1{margin:0;font-size:22px}h1 span{color:#1565d8}
-main{max-width:900px;margin:0 auto;padding:20px}
-.card{background:#ffffff;border:1px solid #c9dcf5;border-radius:12px;padding:20px;margin-bottom:20px}
-#timer{font-size:28px;font-weight:700;color:#1565d8}
-button{background:#1565d8;color:#fff;border:0;border-radius:8px;padding:12px 22px;font-size:16px;cursor:pointer}
-button:disabled{opacity:.5}
-.word{display:inline-block;background:#eaf2ff;border:1px solid #1565d8;border-radius:8px;padding:6px 12px;margin:4px;cursor:grab}
-.blank{display:inline-block;min-width:110px;border-bottom:2px dashed #1565d8;text-align:center;padding:2px 6px;margin:0 2px;vertical-align:bottom}
-.blank.over{background:#d6e8ff}
-.q{margin:14px 0}.q input{width:100%;padding:10px;border-radius:8px;border:1px solid #c9dcf5;background:#f4f8ff;color:#102a43}
-.ok{color:#3fb950}.bad{color:#f85149}
-[dir=rtl]{text-align:right}
+:root{--blue:#1565d8;--dark:#0b3d91;--light:#eaf2ff;--bg:#f4f8ff;--ink:#102a43;--muted:#526d82;--line:#c9dcf5;--ok:#137333;--bad:#b3261e}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+header{background:#fff;border-bottom:4px solid var(--blue);padding:18px 20px;position:sticky;top:0;z-index:5;box-shadow:0 2px 12px rgba(21,101,216,.08)}
+.wrap{max-width:980px;margin:0 auto;padding:22px 18px 48px}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:16px;max-width:980px;margin:0 auto}
+.logo{font-size:24px;font-weight:800;letter-spacing:.5px}.logo span{color:var(--blue)}
+.tag{color:var(--muted);font-size:14px}
+.hero{background:linear-gradient(135deg,var(--dark),var(--blue));color:#fff;border-radius:18px;padding:28px;margin-bottom:22px}
+.hero h1{margin:0 0 8px;font-size:30px}.hero p{margin:0;opacity:.94}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 4px 18px rgba(16,42,67,.06)}
+.card h3{margin:0 0 6px;color:var(--dark)} .meta{color:var(--muted);font-size:14px;margin-bottom:14px}
+button{background:var(--blue);color:#fff;border:0;border-radius:10px;padding:11px 20px;font-size:16px;font-weight:650;cursor:pointer}
+button:hover{background:var(--dark)}button.secondary{background:#fff;color:var(--blue);border:2px solid var(--blue)}
+button:disabled{opacity:.55;cursor:default}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:16px}
+#timer{font-size:30px;font-weight:800;color:var(--blue);background:#fff;border:2px solid var(--line);border-radius:12px;padding:4px 18px;direction:ltr}
+[dir=ltr]{text-align:left}.exam-text{font-size:18px;line-height:2}
+.words{display:flex;flex-wrap:wrap;gap:8px;background:var(--light);border:1px dashed var(--blue);border-radius:12px;padding:14px;margin:14px 0}
+.word{background:#fff;border:2px solid var(--blue);color:var(--dark);border-radius:999px;padding:5px 14px;cursor:grab;font-weight:650;user-select:none}
+.word.selected{background:var(--blue);color:#fff}.word.used{opacity:.35}
+.blank{display:inline-block;min-width:118px;border-bottom:3px dashed var(--blue);background:var(--light);border-radius:6px 6px 0 0;text-align:center;padding:0 8px;margin:0 3px;cursor:pointer;font-weight:700;color:var(--dark)}
+.blank.over{background:#cfe4ff}.blank.correct{border-color:var(--ok);background:#e6f4ea}.blank.wrong{border-color:var(--bad);background:#fce8e6}
+.q{margin:16px 0}.q label{display:block;font-weight:650;margin-bottom:6px}
+.q input{width:100%;padding:11px 13px;border:2px solid var(--line);border-radius:10px;font-size:16px;background:#fff;color:var(--ink)}
+.q input:focus{outline:2px solid var(--blue);border-color:var(--blue)}
+.feedback{font-size:15px;margin-top:5px}.ok{color:var(--ok)}.bad{color:var(--bad)}
+.score{font-size:26px;font-weight:800;color:var(--dark)}
+.note{background:#fff8e1;border:1px solid #f2d38a;border-radius:12px;padding:14px 18px;margin-top:18px}
+footer{color:var(--muted);text-align:center;padding:24px;font-size:14px}
+@media(max-width:640px){.hero h1{font-size:24px}.exam-text{font-size:17px}.blank{min-width:96px}}
 </style>
 </head>
 <body>
-<header><h1>KAIZEN <span>DEUTSCH</span> — ECL B1 · Lesen</h1></header>
-<main>
-<div class="card" dir="rtl" lang="ar">
-<p>قسم القراءة B1 — الجزء الأول والثاني. الوقت الكلي: <b>35 دقيقة</b>. في Teil 1 اسحب الكلمات إلى أماكنها في النص، وفي Teil 2 أجب عن الأسئلة. التصحيح فوري عند الانتهاء.</p>
-<div id="timer">35:00</div>
-<button id="start">ابدأ الامتحان</button>
-</div>
+<header><div class="brand"><div class="logo">KAIZEN <span>DEUTSCH</span></div><div class="tag">ECL B1 · Lesen</div></div></header>
+<main class="wrap">
+<section id="home">
+ <div class="hero"><h1>قسم القراءة — ECL B1 Lesen</h1>
+ <p>خمسة امتحانات نموذجية منفصلة. كل امتحان: Teil 1 وTeil 2، الوقت 35 دقيقة، والتصحيح فوري من الموقع. اختر امتحانًا وابدأ، ويمكنك تخطيه إلى الامتحان التالي في أي وقت.</p></div>
+ <div class="grid" id="examList"></div>
+ <div class="note">طريقة الحل: في Teil 1 اسحب الكلمة إلى الفراغ المناسب (أو اضغط الكلمة ثم اضغط الفراغ على الهاتف). توجد كلمتان زائدتان لا تُستعملان. في Teil 2 أجب بجمل قصيرة أو كلمات مفتاحية.</div>
+</section>
 
-<section id="exam" hidden>
-<div class="card">
-<h2>Lesen — Teil 1</h2>
-<p>Lesen Sie den Text. Ordnen Sie die Wörter den passenden Stellen zu. Ein Wort passt nicht.</p>
-<div id="words"></div>
-<p id="text1"></p>
-</div>
-
-<div class="card">
-<h2>Lesen — Teil 2</h2>
-<p id="text2"></p>
-<div id="questions"></div>
-</div>
-
-<button id="finish">Abgeben / إنهاء وتصحيح</button>
-<div class="card" id="result" hidden></div>
+<section id="examView" hidden>
+ <div class="toolbar">
+  <button class="secondary" id="backBtn">← قائمة الامتحانات</button>
+  <div id="timer">35:00</div>
+  <button class="secondary" id="skipBtn">تخطي إلى الامتحان التالي ←</button>
+ </div>
+ <div class="card" dir="ltr" lang="de">
+  <h2 id="examTitle"></h2><p class="meta" id="examTopic"></p>
+  <h3>Lesen — Teil 1: <span id="t1Title"></span></h3>
+  <p>Lesen Sie den Text. Ordnen Sie die Wörter den passenden Stellen zu. Zwei Wörter passen nicht.</p>
+  <div class="words" id="words"></div>
+  <p class="exam-text" id="text1"></p>
+ </div>
+ <div class="card" dir="ltr" lang="de" style="margin-top:18px">
+  <h3>Lesen — Teil 2: <span id="t2Title"></span></h3>
+  <p>Lesen Sie den Text und beantworten Sie die Fragen kurz.</p>
+  <p class="exam-text" id="text2"></p>
+  <div id="questions"></div>
+ </div>
+ <div style="text-align:center;margin:22px 0"><button id="submitBtn">Abgeben — إنهاء وتصحيح</button></div>
+ <div class="card" id="result" hidden></div>
 </section>
 </main>
+<footer>Kaizen Deutsch — مواد تدريبية أصلية بأسلوب ECL B1</footer>
 <script>
-// Original practice material in ECL B1 format (not copied from any book)
-const teil1={
- words:["Markt","frisch","Preise","Einkauf","Obst","Bäcker","Wochenende","Tasche","Käse"],
- text:"Am Samstag gehe ich gern auf den {0}. Dort kaufe ich {1}es Gemüse und {2}. Die {3} sind oft günstiger als im Supermarkt. Für meinen {4} nehme ich immer eine große {5} mit. Brot kaufe ich beim {6}, und am Stand nebenan gibt es guten {7}.",
- answers:["Markt","frisch","Obst","Preise","Einkauf","Tasche","Bäcker","Käse"]
-};
-const teil2={
- text:"Frau Berger arbeitet seit fünf Jahren in einer kleinen Bibliothek in Leipzig. Jeden Morgen öffnet sie um neun Uhr die Türen. Viele Kinder kommen nach der Schule, um Bücher zu lesen oder Hausaufgaben zu machen. Am Freitag gibt es eine Lesestunde, bei der Frau Berger Geschichten vorliest. Die Bibliothek ist am Sonntag geschlossen.",
- questions:[
-  {q:"Wo arbeitet Frau Berger?",a:["bibliothek"]},
-  {q:"Seit wann arbeitet sie dort?",a:["fünf jahren","5 jahren","fünf"]},
-  {q:"Um wie viel Uhr öffnet die Bibliothek?",a:["neun","9"]},
-  {q:"Warum kommen viele Kinder nach der Schule?",a:["bücher","hausaufgaben","lesen"]},
-  {q:"Was gibt es am Freitag?",a:["lesestunde","geschichten"]},
-  {q:"Wann ist die Bibliothek geschlossen?",a:["sonntag"]}
- ]
-};
-let timer=null,seconds=35*60,placed={};
-const wordsEl=document.getElementById('words'),text1El=document.getElementById('text1');
-teil1.words.forEach(w=>{
- const s=document.createElement('span');s.className='word';s.textContent=w;s.draggable=true;s.id='w-'+w;
- s.addEventListener('dragstart',e=>e.dataTransfer.setData('text/plain',w));
- s.addEventListener('click',()=>{window._sel=w;});
- wordsEl.appendChild(s);
+const EXAMS=[{"title": "Modelltest 1", "topic": "Einkaufen und Schule", "t1_title": "Einkaufen am Samstag", "t1": "Jeden Samstagmorgen geht Familie Yilmaz gemeinsam in den {0} in der Nähe ihrer Wohnung. Am Eingang nimmt der Vater einen {1}, während die Mutter die Einkaufsliste auf ihrem Handy kontrolliert. Zuerst gehen sie zur Abteilung mit {2} und Obst, weil dort am Morgen alles besonders frisch ist. Danach vergleichen sie die {3} für Reis, Nudeln und Öl, denn die Familie möchte nicht zu viel Geld ausgeben. Diese Woche gibt es ein besonderes {4} für Käse, deshalb legen sie zwei Packungen in den Wagen. Die Kinder dürfen sich jeder ein kleines {5} aussuchen, aber keine Süßigkeiten. An der {6} müssen sie fast zehn Minuten warten, weil viele Kunden vor ihnen stehen. Die Kassiererin ist freundlich und packt die {7} besonders vorsichtig in eine Tüte, damit sie nicht kaputtgehen. Zu Hause räumt die ganze Familie den {8} in die Schränke und in den Kühlschrank. Am Ende bleibt noch etwas Geld übrig, weil sie nur gekauft haben, was wirklich auf ihrer {9} stand. So bleibt der Samstagseinkauf ruhig und gut organisiert.", "a1": ["Supermarkt", "Einkaufswagen", "Gemüse", "Preise", "Angebot", "Getränk", "Kasse", "Eier", "Einkauf", "Liste"], "d1": ["Bahnhof", "Wetter"], "t2_title": "Ein neuer Schüler", "t2": "Seit September besucht der vierzehnjährige Sami eine neue Schule in Hannover. Am ersten Tag war er sehr nervös, weil er niemanden kannte und das Gebäude sehr groß ist. Seine Klassenlehrerin Frau Klein begrüßte ihn freundlich und stellte ihn den anderen Schülern vor. In der Pause zeigte ihm ein Mitschüler namens Jonas die Bibliothek, die Sporthalle und die Mensa. Sami isst dort jeden Tag zu Mittag, am liebsten Nudeln mit Tomatensoße. Sein Lieblingsfach ist Mathematik, aber auch Englisch macht ihm Spaß. Nach dem Unterricht geht er zweimal pro Woche in die Fußball-AG. Dort hat er schon mehrere Freunde gefunden. Am Freitag schreibt die Klasse einen Test in Biologie, deshalb lernt Sami am Nachmittag zu Hause mit Jonas. Seine Eltern sind froh, dass er sich in der neuen Schule so schnell wohlfühlt.", "q": [["Seit wann besucht Sami die neue Schule?", ["september"]], ["In welcher Stadt ist die Schule?", ["hannover"]], ["Wie alt ist Sami?", ["vierzehn", "14"]], ["Warum war er am ersten Tag nervös?", ["niemanden kannte", "nervös", "groß"]], ["Wie heißt seine Klassenlehrerin?", ["klein"]], ["Wer zeigte ihm die Schule?", ["jonas"]], ["Wo isst Sami zu Mittag?", ["mensa"]], ["Was ist sein Lieblingsfach?", ["mathematik"]], ["Wie oft geht er in die Fußball-AG?", ["zweimal", "2"]], ["In welchem Fach schreibt die Klasse am Freitag einen Test?", ["biologie"]]]}, {"title": "Modelltest 2", "topic": "Arbeit und Gesundheit", "t1_title": "Ein Tag im Büro", "t1": "Herr Novak arbeitet seit drei Jahren in einem {0} in der Innenstadt. Jeden Morgen begrüßt er zuerst seine {1} und trinkt einen Kaffee. Um neun Uhr beginnt eine kurze {2}, in der das Team die Arbeit für den Tag bespricht. Heute bekommt Herr Novak eine neue {3}: Er soll Informationen über neue Kunden sammeln. Dafür arbeitet er mehrere Stunden an seinem {4} und schreibt viele E-Mails. In der {5} geht er mit zwei Kollegen in ein kleines Restaurant und isst eine Suppe. Am Nachmittag hat er einen {6} mit seinem {7}, weil ein wichtiges Projekt bald fertig sein muss. Danach schreibt er einen {8} über die Ergebnisse der Woche. Obwohl der Tag lang war, ist Herr Novak zufrieden. Um halb sechs macht er {9} und fährt mit dem Fahrrad nach Hause.", "a1": ["Büro", "Kollegen", "Besprechung", "Aufgabe", "Computer", "Pause", "Termin", "Chef", "Bericht", "Feierabend"], "d1": ["Strand", "Rezept"], "t2_title": "Beim Arzt", "t2": "Seit zwei Tagen hat Frau Berger starke Halsschmerzen und Fieber. Deshalb ruft sie am Montagmorgen in der Praxis von Dr. Sommer an und bekommt einen Termin für elf Uhr. Im Wartezimmer muss sie nur zehn Minuten warten. Der Arzt untersucht ihren Hals und misst ihre Temperatur. Er sagt, dass sie eine Erkältung hat und viel trinken und sich ausruhen soll. Außerdem verschreibt er ihr ein Medikament, das sie dreimal am Tag nach dem Essen nehmen muss. Frau Berger holt das Medikament in der Apotheke neben der Praxis. Für ihre Arbeit bekommt sie eine Krankmeldung für drei Tage. Am Donnerstag geht es ihr schon viel besser, und sie kann wieder zur Arbeit gehen.", "q": [["Seit wann hat Frau Berger Halsschmerzen?", ["zwei tagen", "2 tagen"]], ["Wann ruft sie in der Praxis an?", ["montagmorgen", "montag"]], ["Um wie viel Uhr ist ihr Termin?", ["elf", "11"]], ["Wie lange wartet sie im Wartezimmer?", ["zehn minuten", "10"]], ["Was untersucht der Arzt?", ["hals"]], ["Welche Krankheit hat Frau Berger?", ["erkältung"]], ["Was soll sie viel tun?", ["trinken", "ausruhen"]], ["Wie oft muss sie das Medikament nehmen?", ["dreimal", "3"]], ["Wo holt sie das Medikament?", ["apotheke"]], ["Für wie viele Tage bekommt sie eine Krankmeldung?", ["drei", "3"]]]}, {"title": "Modelltest 3", "topic": "Reisen und Wohnen", "t1_title": "Mit dem Zug nach München", "t1": "Am Freitag fährt Lena mit dem Zug nach München, um ihre Schwester zu besuchen. Sie kommt schon um sieben Uhr am {0} an, weil sie ihre {1} noch am Automaten kaufen muss. Der {2} fährt um 7.40 Uhr von {3} fünf ab. Leider hat er zehn Minuten {4}, aber Lena bleibt ruhig und kauft sich einen Kaffee. Ihren großen {5} stellt sie neben ihren Sitz. Sie hat einen Platz am {6} und kann während der Fahrt die Landschaft sehen. Nach einer Stunde kommt der {7} und kontrolliert die Fahrkarten. Lena liest ein Buch und hört Musik. Kurz vor der {8} schreibt sie ihrer Schwester eine Nachricht. Die Schwester wartet schon am Bahnhof, und zusammen fahren sie zu ihrem kleinen {9} in der Nähe des Zentrums.", "a1": ["Bahnhof", "Fahrkarte", "Zug", "Gleis", "Verspätung", "Koffer", "Fenster", "Schaffner", "Ankunft", "Hotel"], "d1": ["Küche", "Prüfung"], "t2_title": "Eine neue Wohnung", "t2": "Familie Roth sucht seit zwei Monaten eine größere Wohnung in Freiburg, weil ihre Tochter bald ein eigenes Zimmer braucht. Im Internet finden sie eine Anzeige für eine Drei-Zimmer-Wohnung mit Balkon. Die Wohnung liegt im zweiten Stock und kostet 850 Euro im Monat. Am Samstag besichtigen sie die Wohnung zusammen mit dem Vermieter. Die Küche ist modern, und das Bad wurde vor einem Jahr neu gemacht. Besonders gut gefällt ihnen der Balkon, von dem man einen Park sehen kann. Die Wohnung ist ab dem ersten Oktober frei. Familie Roth entscheidet sich schnell und unterschreibt den Vertrag schon in der nächsten Woche. Jetzt müssen sie nur noch den Umzug organisieren.", "q": [["Seit wann sucht Familie Roth eine Wohnung?", ["zwei monaten", "2 monaten"]], ["Warum brauchen sie eine größere Wohnung?", ["eigenes zimmer", "tochter"]], ["In welcher Stadt suchen sie?", ["freiburg"]], ["Wie viele Zimmer hat die Wohnung?", ["drei", "3"]], ["Was kostet die Wohnung im Monat?", ["850"]], ["In welchem Stock liegt sie?", ["zweiten", "2"]], ["Wann besichtigen sie die Wohnung?", ["samstag"]], ["Was gefällt ihnen besonders gut?", ["balkon"]], ["Ab wann ist die Wohnung frei?", ["ersten oktober", "1. oktober", "oktober"]], ["Was müssen sie noch organisieren?", ["umzug"]]]}, {"title": "Modelltest 4", "topic": "Umwelt und Medien", "t1_title": "Etwas für die Umwelt tun", "t1": "Viele Menschen möchten mehr für die {0} tun, aber sie wissen nicht, wo sie anfangen sollen. Ein einfacher Schritt ist, den {1} richtig zu trennen. Glasflaschen gehören in einen besonderen Container, und leere {2} aus Plastik kann man im Supermarkt zurückgeben. Wer kurze Strecken mit dem {3} fährt, spart {4} und bewegt sich mehr. Auch zu Hause kann man {5} sparen, zum Beispiel beim Duschen oder Zähneputzen. In der Stadt pflanzt die Schule neue {6}, damit die {7} sauberer wird und Tiere einen Platz zum Leben haben. Beim Einkaufen sollte man weniger {8} benutzen und eine eigene Tasche mitnehmen. Wenn jeder ein bisschen hilft, sieht die {9} für unsere Kinder besser aus.", "a1": ["Umwelt", "Müll", "Flaschen", "Fahrrad", "Energie", "Wasser", "Bäume", "Luft", "Plastik", "Zukunft"], "d1": ["Ticket", "Geburtstag"], "t2_title": "Das Handy im Alltag", "t2": "Für viele Jugendliche ist das Handy der wichtigste Gegenstand im Alltag. Sie schreiben Nachrichten, sehen Videos und hören Musik. Eine neue Studie zeigt, dass Schüler in Deutschland durchschnittlich drei Stunden am Tag am Handy sind. Viele Eltern machen sich Sorgen, weil ihre Kinder abends zu lange wach bleiben. Deshalb gibt es in manchen Familien klare Regeln: Beim Essen liegt das Handy nicht auf dem Tisch, und nach 21 Uhr bleibt es im Wohnzimmer. Lehrer an einer Schule in Köln haben außerdem Handy-freie Pausen eingeführt. Die Schüler spielen jetzt wieder mehr zusammen und sprechen miteinander. Die meisten finden die neue Regel nach einigen Wochen gar nicht mehr so schlimm.", "q": [["Was ist für viele Jugendliche der wichtigste Gegenstand?", ["handy"]], ["Wie viele Stunden sind Schüler durchschnittlich am Handy?", ["drei", "3"]], ["Warum machen sich Eltern Sorgen?", ["wach bleiben", "abends"]], ["Wo liegt das Handy beim Essen nicht?", ["tisch"]], ["Ab wann bleibt das Handy im Wohnzimmer?", ["21"]], ["In welcher Stadt ist die Schule mit Handy-freien Pausen?", ["köln"]], ["Was wurde in den Pausen eingeführt?", ["handy-freie", "handy frei"]], ["Was machen die Schüler jetzt mehr?", ["spielen", "sprechen"]], ["Wie finden die meisten die Regel nach einigen Wochen?", ["nicht mehr so schlimm", "nicht schlimm"]], ["Was sehen Jugendliche auf dem Handy?", ["videos"]]]}, {"title": "Modelltest 5", "topic": "Sport und Stadtleben", "t1_title": "Das große Spiel", "t1": "Jeden Dienstag und Donnerstag hat die Fußballmannschaft von Tim {0} auf dem Sportplatz. Der {1} erklärt den Spielern neue Übungen und achtet darauf, dass sich niemand verletzt. Am Sonntag spielt die {2} gegen einen starken Gegner aus der Nachbarstadt. Schon nach zehn Minuten schießt Tim das erste {3}, und die {4} jubeln laut. In der zweiten Halbzeit hat ein Spieler eine kleine {5} am Bein und muss vom Platz gehen. Trotzdem kämpft das Team weiter. Kurz vor dem Ende fällt noch ein Tor, und das {6} endet mit einem {7} für Tims Mannschaft. Nach dem Abpfiff feiern alle zusammen im {8}. Tim ist müde, aber glücklich, und freut sich schon auf das nächste Spiel am {9}.", "a1": ["Training", "Trainer", "Mannschaft", "Tor", "Fans", "Verletzung", "Spiel", "Sieg", "Stadion", "Wochenende"], "d1": ["Rechnung", "Bibliothek"], "t2_title": "Leben in der Stadt", "t2": "Herr und Frau Aksoy leben seit zwanzig Jahren in Berlin. Sie mögen die Stadt, weil es viele Geschäfte, Restaurants und kulturelle Angebote gibt. Ihre Wohnung liegt in der Nähe einer U-Bahn-Station, deshalb brauchen sie kein Auto. Am Wochenende gehen sie oft auf den Markt oder in einen Park. Allerdings ist es in ihrer Straße manchmal sehr laut, besonders in der Nacht. Die Mieten in Berlin sind in den letzten Jahren stark gestiegen, und viele junge Menschen finden nur schwer eine bezahlbare Wohnung. Trotzdem möchten Herr und Frau Aksoy nicht wegziehen, weil ihre Kinder und Enkelkinder auch in Berlin wohnen. Für sie ist die Nähe zur Familie wichtiger als Ruhe.", "q": [["Seit wann leben Herr und Frau Aksoy in Berlin?", ["zwanzig", "20"]], ["Warum mögen sie die Stadt?", ["geschäfte", "restaurants", "kulturelle"]], ["In der Nähe von was liegt ihre Wohnung?", ["u-bahn"]], ["Warum brauchen sie kein Auto?", ["u-bahn", "station"]], ["Wohin gehen sie am Wochenende oft?", ["markt", "park"]], ["Was ist in ihrer Straße manchmal?", ["laut"]], ["Was ist in Berlin stark gestiegen?", ["mieten"]], ["Wer findet nur schwer eine bezahlbare Wohnung?", ["junge menschen"]], ["Warum möchten sie nicht wegziehen?", ["kinder", "enkelkinder", "familie"]], ["Was ist für sie wichtiger als Ruhe?", ["nähe zur familie", "familie"]]]}];
+let current=-1,seconds=35*60,timer=null,placed={},selected=null,submitted=false;
+const $=id=>document.getElementById(id);
+const list=$('examList');
+EXAMS.forEach((e,i)=>{
+ const d=document.createElement('div');d.className='card';
+ d.innerHTML=`<h3 dir="ltr">${e.title}</h3><div class="meta">${e.topic}<br>Teil 1: 10 فراغات · Teil 2: 10 أسئلة · 35 دقيقة</div>`;
+ const b=document.createElement('button');b.textContent='ابدأ الامتحان';b.onclick=()=>startExam(i);
+ d.appendChild(b);list.appendChild(d);
 });
-text1El.innerHTML=teil1.text.replace(/\{(\d+)\}/g,'<span class="blank" data-i="$1">&nbsp;</span>');
-document.querySelectorAll('.blank').forEach(b=>{
- b.addEventListener('dragover',e=>{e.preventDefault();b.classList.add('over')});
- b.addEventListener('dragleave',()=>b.classList.remove('over'));
- b.addEventListener('drop',e=>{e.preventDefault();b.classList.remove('over');place(b,e.dataTransfer.getData('text/plain'))});
- b.addEventListener('click',()=>{if(window._sel)place(b,window._sel)});
-});
-function place(b,w){if(!w)return;placed[b.dataset.i]=w;b.textContent=w;}
-document.getElementById('text2').textContent=teil2.text;
-const qEl=document.getElementById('questions');
-teil2.questions.forEach((item,i)=>{
- const d=document.createElement('div');d.className='q';
- d.innerHTML=`<label>${i+1}. ${item.q}</label><input id="q${i}" autocomplete="off">`;
- qEl.appendChild(d);
-});
-document.getElementById('start').onclick=()=>{
- document.getElementById('exam').hidden=false;
- document.getElementById('start').disabled=true;
- timer=setInterval(()=>{
-  seconds--;const m=String(Math.floor(seconds/60)).padStart(2,'0'),s=String(seconds%60).padStart(2,'0');
-  document.getElementById('timer').textContent=m+':'+s;
-  if(seconds<=0)finish();
- },1000);
-};
-function finish(){
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function startExam(i){
+ current=i;seconds=35*60;placed={};selected=null;submitted=false;
  clearInterval(timer);
- let score=0,total=teil1.answers.length+teil2.questions.length,html='<h2>Ergebnis / النتيجة</h2>';
- teil1.answers.forEach((a,i)=>{
-  const got=placed[i]||'—',ok=got===a;if(ok)score++;
-  html+=`<p class="${ok?'ok':'bad'}">Teil 1 · ${i+1}: ${got} ${ok?'✓':'✗ (richtig: '+a+')'}</p>`;
+ $('home').hidden=true;$('examView').hidden=false;$('result').hidden=true;$('submitBtn').disabled=false;
+ const e=EXAMS[i];
+ $('examTitle').textContent=e.title;$('examTopic').textContent=e.topic;
+ $('t1Title').textContent=e.t1_title;$('t2Title').textContent=e.t2_title;
+ $('timer').textContent='35:00';
+ const wordsEl=$('words');wordsEl.innerHTML='';
+ shuffle([...e.a1,...e.d1]).forEach(w=>{
+  const s=document.createElement('span');s.className='word';s.textContent=w;s.draggable=true;s.dataset.word=w;
+  s.addEventListener('dragstart',ev=>ev.dataTransfer.setData('text/plain',w));
+  s.addEventListener('click',()=>{selected=w;document.querySelectorAll('.word').forEach(x=>x.classList.toggle('selected',x===s))});
+  wordsEl.appendChild(s);
  });
- teil2.questions.forEach((item,i)=>{
-  const v=document.getElementById('q'+i).value.trim().toLowerCase();
-  const ok=item.a.some(a=>v.includes(a));if(ok)score++;
-  html+=`<p class="${ok?'ok':'bad'}">Teil 2 · ${i+1}: ${ok?'✓':'✗ (mögliche Antwort: '+item.a[0]+')'}</p>`;
+ $('text1').innerHTML=e.t1.replace(/\{(\d+)\}/g,'<span class="blank" data-i="$1">&nbsp;·&nbsp;</span>');
+ document.querySelectorAll('.blank').forEach(b=>{
+  b.addEventListener('dragover',ev=>{ev.preventDefault();b.classList.add('over')});
+  b.addEventListener('dragleave',()=>b.classList.remove('over'));
+  b.addEventListener('drop',ev=>{ev.preventDefault();b.classList.remove('over');place(b,ev.dataTransfer.getData('text/plain'))});
+  b.addEventListener('click',()=>{if(selected)place(b,selected);else if(placed[b.dataset.i]){delete placed[b.dataset.i];b.innerHTML='&nbsp;·&nbsp;';refreshWords()}});
  });
- html=`<p><b>${score} / ${total}</b> — ${Math.round(score/total*100)}%</p>`+html;
- const r=document.getElementById('result');r.innerHTML=html;r.hidden=false;r.scrollIntoView();
+ $('text2').textContent=e.t2;
+ const qEl=$('questions');qEl.innerHTML='';
+ e.q.forEach((item,idx)=>{
+  const d=document.createElement('div');d.className='q';
+  d.innerHTML=`<label>${idx+1}. ${item[0]}</label><input id="q${idx}" autocomplete="off"><div class="feedback" id="f${idx}"></div>`;
+  qEl.appendChild(d);
+ });
+ $('skipBtn').disabled=i>=EXAMS.length-1;
+ window.scrollTo({top:0});
+ timer=setInterval(()=>{seconds--;const m=String(Math.floor(seconds/60)).padStart(2,'0'),s=String(seconds%60).padStart(2,'0');$('timer').textContent=m+':'+s;if(seconds<=0)submitExam()},1000);
 }
-document.getElementById('finish').onclick=finish;
+function place(b,w){if(!w||submitted)return;placed[b.dataset.i]=w;b.textContent=w;selected=null;document.querySelectorAll('.word').forEach(x=>x.classList.remove('selected'));refreshWords()}
+function refreshWords(){const used=Object.values(placed);document.querySelectorAll('.word').forEach(x=>x.classList.toggle('used',used.includes(x.dataset.word)))}
+function submitExam(){
+ if(submitted)return;submitted=true;clearInterval(timer);$('submitBtn').disabled=true;
+ const e=EXAMS[current];let score=0;const total=20;
+ document.querySelectorAll('.blank').forEach(b=>{
+  const i=+b.dataset.i,ok=placed[i]===e.a1[i];if(ok)score++;
+  b.classList.add(ok?'correct':'wrong');
+  if(!ok)b.textContent=(placed[i]||'—')+' → '+e.a1[i];
+ });
+ e.q.forEach((item,idx)=>{
+  const v=$('q'+idx).value.trim().toLowerCase();
+  const ok=v.length>0&&item[1].some(a=>v.includes(a));if(ok)score++;
+  const f=$('f'+idx);f.className='feedback '+(ok?'ok':'bad');
+  f.textContent=ok?'✓ Richtig':'✗ Mögliche Antwort: '+item[1][0];
+ });
+ const pct=Math.round(score/total*100);
+ const r=$('result');r.hidden=false;
+ r.innerHTML=`<div class="score">النتيجة: ${score} / ${total} — ${pct}%</div><p>${pct>=60?'أحسنت! هذه نتيجة ناجحة في هذا النموذج (حد النجاح 60%).':'واصل التدريب، حد النجاح 60%. راجع الإجابات الصحيحة بالأحمر أعلاه.'}</p>`;
+ r.scrollIntoView({behavior:'smooth'});
+}
+$('submitBtn').onclick=submitExam;
+$('backBtn').onclick=()=>{clearInterval(timer);$('examView').hidden=true;$('home').hidden=false;window.scrollTo({top:0})};
+$('skipBtn').onclick=()=>{if(current<EXAMS.length-1)startExam(current+1)};
 </script>
 </body>
 </html>
