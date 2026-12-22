@@ -176,6 +176,21 @@ html[data-theme="dark"] #hstatements .opt{background:#0b1e3a;border-color:#274b7
 html[data-theme="dark"] #hstatements .opt label,html[data-theme="dark"] #hstatements .example .opt{color:#8fc2ff}
 html[data-theme="dark"] #hstatements .opt label:hover{background:#16345c}
 html[data-theme="dark"] #hstatements .opt input[type="radio"]{accent-color:#4da3ff}
+
+/* Dark-mode contrast fixes: chips, Begin/Cancel, hero logo */
+html[data-theme="dark"] button:hover:not(:disabled){background:#1d4a7a;color:#ffffff}
+html[data-theme="dark"] .word{background:#ffffff;color:#0b3d91;border-color:#ffffff}
+html[data-theme="dark"] .word:hover{background:#d6e8ff;color:#0b3d91}
+html[data-theme="dark"] .word.sel{background:#ffd54f;border-color:#ffd54f;color:#102a43;outline-color:#ffffff}
+html[data-theme="dark"] .word.used{opacity:.45;color:#0b3d91}
+.audio-panel .begin-btn,.audio-panel .begin-btn:hover,.audio-panel .begin-btn:focus-visible{color:#ffffff;text-shadow:0 2px 8px rgba(0,20,60,.65)}
+.audio-panel .begin-btn:hover:not(:disabled),html[data-theme="dark"] .audio-panel .begin-btn:hover:not(:disabled){background:linear-gradient(135deg,#00a8e8,#0f56c4 55%,#082f73);color:#ffffff}
+.audio-panel .begin-btn:disabled{opacity:.6;color:#ffffff}
+.audio-panel .cancel-btn{background:rgba(2,28,72,.82);color:#ffffff;border:1.5px solid rgba(255,255,255,.92);font-weight:800;text-shadow:0 1px 5px rgba(0,0,0,.75);box-shadow:0 4px 14px rgba(0,20,60,.45)}
+.audio-panel .cancel-btn:hover:not(:disabled),.audio-panel .cancel-btn:focus-visible,html[data-theme="dark"] .audio-panel .cancel-btn:hover:not(:disabled){background:rgba(2,28,72,.95);color:#ffffff;border-color:#ffffff}
+.audio-panel .cancel-btn[hidden]{display:none!important}
+html[data-theme="dark"] .hero{background:radial-gradient(ellipse at 50% 38%,rgba(77,163,255,.20),transparent 62%)}
+html[data-theme="dark"] .hero-logo,html[data-theme="dark"] .logo-static{opacity:1;mix-blend-mode:lighten;filter:invert(1) hue-rotate(180deg) brightness(1.18) contrast(1.06) saturate(1.25);background:transparent}
 </style></head><body>
 <div class="flag-banner" dir="ltr"><span class="ecl-badge"><span class="ecl">ECL</span><span class="prep">Prüfungsvorbereitung</span></span></div>
 <header><div class="brand"><button class="theme-toggle" id="theme-toggle" type="button" aria-label="تبديل الوضع الليلي والنهاري">🌙 ليلي</button><img class="logo-static" src="logo.webp" alt="Kaizen Deutsch logo"><div><h1>KAIZEN <span>DEUTSCH</span></h1><p>تحضير امتحان ECL — تعلّم وتدرّب بنفس قوانين الامتحان</p></div></div></header>
