@@ -265,9 +265,9 @@ html[data-theme="dark"] .score-item{background:#16345c;border-color:#274b73}
 
 /* Sprechen */
 .examiner{display:flex;gap:18px;align-items:center;background:linear-gradient(135deg,#0b3d91,#1565d8);color:#fff;border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 10px 28px rgba(11,61,145,.35)}
-.examiner-avatar{position:relative;flex:0 0 132px;width:132px;height:132px}
-.examiner-avatar video,.examiner-avatar img{width:132px;height:132px;object-fit:cover;border-radius:50%;background:#fff;border:4px solid #fff;display:block}
-.examiner-avatar::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:3px solid rgba(255,255,255,.0);pointer-events:none}
+.examiner-avatar{position:relative;flex:0 0 190px;width:190px;height:230px}
+.examiner-avatar video,.examiner-avatar img{width:190px;height:230px;object-fit:cover;object-position:center top;border-radius:24px;background:#0a0a12;border:3px solid #d4af37;box-shadow:0 14px 34px rgba(0,0,0,.45),0 0 24px rgba(212,175,55,.35);display:block}
+.examiner-avatar::after{content:"";position:absolute;inset:-7px;border-radius:30px;border:3px solid rgba(255,255,255,.0);pointer-events:none}
 .examiner.speaking .examiner-avatar::after{border-color:rgba(124,196,255,.9);animation:examPulse 1s ease-in-out infinite}
 .examiner.speaking .examiner-avatar video{animation:examBob .55s ease-in-out infinite alternate}
 @keyframes examPulse{0%{transform:scale(.96);opacity:.95}50%{transform:scale(1.08);opacity:.35}100%{transform:scale(.96);opacity:.95}}
@@ -299,12 +299,13 @@ html[data-theme="dark"] .score-item{background:#16345c;border-color:#274b73}
 .leit-box{background:var(--soft);border:2px solid var(--blue);border-radius:14px;padding:16px 20px;margin:12px 0;line-height:1.9}
 .autospeak{display:inline-flex;gap:8px;align-items:center;font-weight:800;cursor:pointer}
 .autospeak input{width:20px;height:20px;accent-color:var(--blue)}
+.rec-status{display:flex;gap:12px;align-items:center;font-weight:900;color:#b71c1c;margin:8px 0}.rec-level{flex:1;max-width:280px;height:14px;background:#e3edf9;border-radius:999px;overflow:hidden;border:1px solid #b9d2f2}.rec-level i{display:block;height:100%;width:0;background:linear-gradient(90deg,#1a9e54,#f2c94c,#d32f2f);transition:width .08s}
 html[data-theme="dark"] .speak-card{background:#0d2447;border-color:#274b73;color:#e6edf7}
 html[data-theme="dark"] #ptext{background:#071426;color:#fff;border-color:#3b6ea5}
 html[data-theme="dark"] #ptext:focus{background:#0b1e3a}
 html[data-theme="dark"] .leit-box{background:#16345c;color:#e6edf7}
 html[data-theme="dark"] .bild-scene{border-color:#274b73}
-@media(max-width:640px){.examiner{flex-direction:column;text-align:center}.examiner .qtext{text-align:center}.examiner-avatar{flex-basis:112px;width:112px;height:112px}.examiner-avatar video,.examiner-avatar img{width:112px;height:112px}.eq{justify-content:center}}
+@media(max-width:640px){.examiner{flex-direction:column;text-align:center}.examiner .qtext{text-align:center}.examiner-avatar{flex-basis:170px;width:170px;height:205px}.examiner-avatar video,.examiner-avatar img{width:170px;height:205px}.eq{justify-content:center}}
 @media(prefers-reduced-motion:reduce){.examiner.speaking .examiner-avatar::after,.examiner.speaking .examiner-avatar video,.examiner.speaking .eq span,.rec-btn.recording{animation:none}}
 
 </style></head><body>
@@ -561,7 +562,7 @@ html[data-theme="dark"] .bild-scene{border-color:#274b73}
 
  <div class="examiner" id="examiner">
   <div class="examiner-avatar">
-   <video id="examiner-video" src="logo-animation.mp4" poster="logo.webp" autoplay muted loop playsinline aria-label="KAIZEN Prüfer"></video>
+   <video id="examiner-video" src="examiner-crow.mp4" poster="examiner-crow.webp" autoplay muted loop playsinline aria-label="KAIZEN Prüfer"></video>
   </div>
   <div style="flex:1;min-width:240px">
    <h3>KAIZEN — Ihr Prüfer 🎓</h3>
@@ -590,6 +591,7 @@ html[data-theme="dark"] .bild-scene{border-color:#274b73}
    <button class="ghost" id="pstop" type="button" disabled>⏹️ إيقاف</button>
    <audio id="pplay" controls hidden></audio>
   </div>
+  <div class="rec-status" id="prec-status" hidden><span id="prec-seconds">🔴 0 ثانية</span><span class="rec-level"><i id="prec-level"></i></span></div>
   <p id="prec-note" style="font-weight:700"></p>
   <label for="ptext" style="font-weight:900;color:var(--dark)">نص جوابك (يُكتب تلقائيًا من صوتك إذا أمكن، ويمكنك تصحيحه)</label>
   <div class="word-count" id="pword-count">0 كلمة</div>
@@ -1205,7 +1207,7 @@ function checkSprechen(t1,t2main,t2follow,t3,task){
 
 /* Sprechen UI: examiner TTS, recording, recognition */
 let pcur=0,psteps=[],pstep=0,panswers=[],pdone=false;
-let pStream=null,pRecorder=null,pChunks=[],pRecStart=0,pRecognition=null,pRecognizing=false,pBaseText='';
+let pStream=null,pRecorder=null,pChunks=[],pRecStart=0,pRecognition=null,pRecognizing=false,pBaseText='',pFinalText='',pRecording=false,pRequesting=false,pRecInt=null,pAudioCtx=null,pAnalyser=null,pRecStep=0;
 let ptimerInt=null,pseconds=0,pprepInt=null;
 function pSceneSVG(type){
   const sky='<rect width="800" height="420" fill="#dbeafe"/><circle cx="690" cy="70" r="42" fill="#fbbf24"/>';
@@ -1270,13 +1272,20 @@ function prender(speak){
   $('prec-note').textContent='';
   if(speak&&$('pautospeak').checked)pspeak(st.q);
 }
+function pMaleVoice(){
+  const vs=(window.speechSynthesis?speechSynthesis.getVoices():[]).filter(v=>v.lang&&v.lang.toLowerCase().startsWith('de'));
+  const male=/stefan|markus|martin|hans|male|männlich|yannick|conrad|klaus|dieter|google deutsch/i;
+  const female=/anna|petra|katja|helena|female|weiblich|marlene|vicki|amala/i;
+  return vs.find(v=>male.test(v.name))||vs.find(v=>!female.test(v.name))||vs[0]||null;
+}
+if('speechSynthesis' in window)speechSynthesis.onvoiceschanged=()=>pMaleVoice();
 function pspeak(text){
+  const vid=$('examiner-video');if(vid){vid.muted=true;const pr=vid.play();if(pr&&pr.catch)pr.catch(()=>{});}
   if(!('speechSynthesis' in window)){$('prec-note').textContent='متصفحك لا يدعم صوت الممتحِن؛ اقرأ السؤال بنفسك.';return;}
   speechSynthesis.cancel();
   const u=new SpeechSynthesisUtterance(text);
-  u.lang='de-DE';u.rate=0.92;
-  const v=speechSynthesis.getVoices().find(x=>x.lang&&x.lang.toLowerCase().startsWith('de'));
-  if(v)u.voice=v;
+  u.lang='de-DE';u.rate=0.92;u.pitch=0.6;u.volume=1;
+  const v=pMaleVoice();if(v)u.voice=v;
   const ex=$('examiner');
   u.onstart=()=>ex.classList.add('speaking');
   u.onend=()=>ex.classList.remove('speaking');
@@ -1295,64 +1304,134 @@ function pupdateCount(){
   $('pword-count').className='word-count '+(n>=25?'good':(n>=10?'warn':''));
 }
 $('ptext').addEventListener('input',()=>{panswers[pstep].text=$('ptext').value;pupdateCount();});
-async function precStart(){
-  pstopSpeak();
-  $('prec-note').textContent='كنطلب إذن الميكروفون... اضغط سماح / Allow';
+function precUI(on){
+  $('prec').disabled=on;$('prec').classList.toggle('recording',on);
+  $('prec').textContent=on?'🔴 كيتسجل... هضر الآن':'🎙️ ابدأ التسجيل';
+  $('pstop').disabled=!on;$('prec-status').hidden=!on;
+  if(!on)$('prec-level').style.width='0%';
+}
+function precLevel(){
+  if(!pAnalyser)return;
+  const data=new Uint8Array(pAnalyser.frequencyBinCount);pAnalyser.getByteTimeDomainData(data);
+  let sum=0;for(let i=0;i<data.length;i++){const d=(data[i]-128)/128;sum+=d*d;}
+  const rms=Math.sqrt(sum/data.length);
+  $('prec-level').style.width=Math.min(100,Math.round(rms*420))+'%';
+}
+function precStartRecognition(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){$('prec-note').textContent='🎙️ التسجيل خدام. متصفحك لا يدعم تحويل الصوت لنص (جرّب Chrome)؛ اسمع صوتك واكتب ما قلته.';return;}
   try{
-    pStream=await navigator.mediaDevices.getUserMedia({audio:true});
+    pRecognition=new SR();
+    pRecognition.lang='de-DE';pRecognition.continuous=true;pRecognition.interimResults=true;pRecognition.maxAlternatives=1;
+    pRecognition.onresult=ev=>{
+      let interim='';
+      for(let i=ev.resultIndex;i<ev.results.length;i++){
+        if(ev.results[i].isFinal)pFinalText+=ev.results[i][0].transcript.trim()+' ';
+        else interim+=ev.results[i][0].transcript;
+      }
+      $('ptext').value=((pBaseText?pBaseText+' ':'')+pFinalText+interim).trim();
+      if(panswers[pRecStep])panswers[pRecStep].text=$('ptext').value;
+      pupdateCount();
+    };
+    pRecognition.onerror=ev=>{
+      pRecognizing=false;
+      if(!pRecording)return;
+      if(ev.error==='not-allowed'||ev.error==='service-not-allowed')
+        $('prec-note').textContent='🎙️ التسجيل الصوتي خدام، لكن تحويل الصوت لنص غير مسموح. اسمع تسجيلك واكتب ما قلته في الخانة.';
+      else if(ev.error!=='no-speech'&&ev.error!=='aborted')
+        $('prec-note').textContent='🎙️ التسجيل الصوتي خدام، وتحويل الصوت لنص توقف مؤقتًا ('+ev.error+'). كمل الهضرة.';
+    };
+    pRecognition.onend=()=>{
+      pRecognizing=false;
+      if(pRecording){setTimeout(()=>{if(pRecording&&pRecognition&&!pRecognizing){try{pRecognition.start();pRecognizing=true;}catch(e){}}},250);}
+    };
+    pRecognition.start();pRecognizing=true;
+    $('prec-note').textContent='🎙️ كيتسجل صوتك وكيتكتب كلامك تلقائيًا... هضر بالألمانية.';
   }catch(e){
-    $('prec-note').textContent='⚠️ لم يُسمح بالميكروفون. اضغط على القفل حدا الرابط ← الأذونات ← الميكروفون ← سماح، أو اكتب جوابك في الخانة.';
+    pRecognizing=false;
+    $('prec-note').textContent='🎙️ التسجيل الصوتي خدام، لكن تحويل الصوت لنص لم يبدأ. اسمع تسجيلك واكتب ما قلته.';
+  }
+}
+async function precStart(){
+  if(pRecording||pRequesting)return;
+  pstopSpeak();pRequesting=true;pRecStep=pstep;
+  $('prec').disabled=true;$('prec').textContent='⏳ كنطلب الميكروفون...';
+  $('prec-note').textContent='كنطلب إذن الميكروفون... اضغط سماح / Allow';
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+    pRequesting=false;precUI(false);
+    $('prec-note').textContent='⚠️ المتصفح لا يدعم الميكروفون هنا. افتح الموقع في Chrome وتأكد أن الرابط https، أو اكتب جوابك في الخانة.';
     return;
   }
-  pChunks=[];pRecStart=Date.now();
-  try{pRecorder=new MediaRecorder(pStream);}catch(e){pRecorder=null;}
-  if(pRecorder){
-    pRecorder.ondataavailable=e=>{if(e.data&&e.data.size)pChunks.push(e.data);};
-    pRecorder.onstop=()=>{
-      const blob=new Blob(pChunks,{type:pRecorder.mimeType||'audio/webm'});
-      if(panswers[pstep].url)URL.revokeObjectURL(panswers[pstep].url);
-      panswers[pstep].url=URL.createObjectURL(blob);
-      panswers[pstep].dur=Math.round((Date.now()-pRecStart)/1000);
-      const play=$('pplay');play.src=panswers[pstep].url;play.hidden=false;
-      if(pStream){pStream.getTracks().forEach(t=>t.stop());pStream=null;}
-    };
-    pRecorder.start();
+  try{
+    try{pStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});}
+    catch(e1){pStream=await navigator.mediaDevices.getUserMedia({audio:true});}
+  }catch(e){
+    pRequesting=false;precUI(false);
+    $('prec-note').textContent='⚠️ لم يُسمح بالميكروفون ('+(e&&e.name?e.name:'خطأ')+'). اضغط على القفل حدا الرابط ← الأذونات ← الميكروفون ← سماح، ثم عاود. أو اكتب جوابك في الخانة.';
+    return;
   }
-  pBaseText=$('ptext').value.trim();
-  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(SR){
-    try{
-      pRecognition=new SR();
-      pRecognition.lang='de-DE';pRecognition.continuous=true;pRecognition.interimResults=true;
-      let finalText='';
-      pRecognition.onresult=ev=>{
-        let interim='';
-        for(let i=ev.resultIndex;i<ev.results.length;i++){
-          if(ev.results[i].isFinal)finalText+=ev.results[i][0].transcript+' ';
-          else interim+=ev.results[i][0].transcript;
-        }
-        $('ptext').value=(pBaseText?pBaseText+' ':'')+finalText+interim;
-        panswers[pstep].text=$('ptext').value;pupdateCount();
-      };
-      pRecognition.onerror=ev=>{
-        if(ev.error==='not-allowed'||ev.error==='service-not-allowed')
-          $('prec-note').textContent='⚠️ تحويل الصوت لنص غير مسموح في المتصفح. التسجيل خدام، واكتب ما قلته في الخانة.';
-      };
-      pRecognition.start();pRecognizing=true;
-    }catch(e){pRecognizing=false;}
+  pRequesting=false;pChunks=[];pRecStart=Date.now();pRecording=true;
+  pBaseText=$('ptext').value.trim();pFinalText='';
+  // live level meter (best effort; failure must not kill recording)
+  try{
+    const AC=window.AudioContext||window.webkitAudioContext;
+    if(AC){pAudioCtx=new AC();const src=pAudioCtx.createMediaStreamSource(pStream);pAnalyser=pAudioCtx.createAnalyser();pAnalyser.fftSize=512;src.connect(pAnalyser);}
+  }catch(e){pAnalyser=null;}
+  precUI(true);
+  $('prec-seconds').textContent='🔴 0 ثانية';
+  clearInterval(pRecInt);
+  pRecInt=setInterval(()=>{
+    $('prec-seconds').textContent='🔴 '+Math.floor((Date.now()-pRecStart)/1000)+' ثانية';
+    precLevel();
+  },120);
+  if(typeof MediaRecorder==='undefined'){
+    $('prec-note').textContent='⚠️ متصفحك لا يدعم حفظ التسجيل الصوتي. غادي نحاول تحويل الصوت لنص فقط؛ جرّب Chrome للتسجيل الكامل.';
   }else{
-    $('prec-note').textContent='متصفحك لا يدعم تحويل الصوت لنص (جرّب Chrome). التسجيل خدام: اسمع صوتك واكتب ما قلته في الخانة.';
+    const mimes=['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg;codecs=opus','audio/ogg',''];
+    const mime=mimes.find(m=>!m||(MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(m)));
+    try{pRecorder=mime?new MediaRecorder(pStream,{mimeType:mime}):new MediaRecorder(pStream);}
+    catch(e){try{pRecorder=new MediaRecorder(pStream);}catch(e2){pRecorder=null;}}
+    if(pRecorder){
+      const stepAtStart=pRecStep,chunksAtStart=pChunks,recAtStart=pRecorder,startAt=pRecStart;
+      pRecorder.ondataavailable=e=>{if(e.data&&e.data.size>0)chunksAtStart.push(e.data);};
+      pRecorder.onerror=ev=>{$('prec-note').textContent='⚠️ وقع خطأ في التسجيل الصوتي. عاود المحاولة، أو اكتب جوابك في الخانة.';};
+      pRecorder.onstop=()=>{
+        const type=recAtStart.mimeType||mime||'audio/webm';
+        const blob=new Blob(chunksAtStart,{type:type});
+        const secs=Math.max(1,Math.round((Date.now()-startAt)/1000));
+        if(panswers[stepAtStart]){
+          if(blob.size>0){
+            if(panswers[stepAtStart].url)URL.revokeObjectURL(panswers[stepAtStart].url);
+            panswers[stepAtStart].url=URL.createObjectURL(blob);
+            panswers[stepAtStart].dur=secs;
+            if(pstep===stepAtStart){const play=$('pplay');play.src=panswers[stepAtStart].url;play.hidden=false;}
+            $('prec-note').textContent='✅ تسجل صوتك ('+secs+' ثانية). اضغط ▶ في المشغل باش تسمع راسك، ومن بعد كمل للسؤال التالي.';
+          }else{
+            $('prec-note').textContent='⚠️ التسجيل خرج فارغ. تأكد أن الميكروفون خدام وما كاين حتى تطبيق آخر كيستعملو، وعاود.';
+          }
+        }
+        if(pStream){pStream.getTracks().forEach(t=>t.stop());pStream=null;}
+      };
+      try{pRecorder.start(250);}catch(e){try{pRecorder.start();}catch(e2){pRecorder=null;}}
+    }
+    if(!pRecorder)$('prec-note').textContent='⚠️ ما قدرش المتصفح يبدأ حفظ الصوت. غادي نحاول تحويل الصوت لنص فقط.';
   }
-  $('prec').disabled=true;$('prec').classList.add('recording');$('prec').textContent='🔴 كيتسجل... هضر الآن';
-  $('pstop').disabled=false;
-  if(pRecognizing)$('prec-note').textContent='🎙️ كيتسجل وكيتكتب كلامك تلقائيًا...';
+  // start recognition AFTER recorder is running; its failure never kills recording
+  setTimeout(()=>{if(pRecording)precStartRecognition();},350);
 }
 function precStop(){
-  if(pRecognition&&pRecognizing){try{pRecognition.stop();}catch(e){}pRecognizing=false;}
-  if(pRecorder&&pRecorder.state!=='inactive')pRecorder.stop();
-  else if(pStream){pStream.getTracks().forEach(t=>t.stop());pStream=null;}
-  $('prec').disabled=false;$('prec').classList.remove('recording');$('prec').textContent='🎙️ ابدأ التسجيل';
-  $('pstop').disabled=true;
+  const was=pRecording;pRecording=false;
+  clearInterval(pRecInt);pRecInt=null;
+  if(pRecognition){const r=pRecognition;pRecognition=null;pRecognizing=false;try{r.stop();}catch(e){}}
+  if(pRecorder&&pRecorder.state!=='inactive'){
+    try{if(pRecorder.requestData)pRecorder.requestData();}catch(e){}
+    try{pRecorder.stop();}catch(e){if(pStream){pStream.getTracks().forEach(t=>t.stop());pStream=null;}}
+  }else if(pStream&&was){
+    pStream.getTracks().forEach(t=>t.stop());pStream=null;
+  }
+  pRecorder=null;
+  if(pAudioCtx){try{pAudioCtx.close();}catch(e){}pAudioCtx=null;pAnalyser=null;}
+  precUI(false);
   if(panswers[pstep])panswers[pstep].text=$('ptext').value;
 }
 $('prec').onclick=precStart;
