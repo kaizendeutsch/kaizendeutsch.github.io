@@ -139,7 +139,23 @@ html[data-theme="dark"] .badge.soon{background:#16345c;color:#b9cfe8}
 .tf label{display:inline-flex;gap:6px;align-items:center;background:var(--soft);border:2px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer;font-size:16px}
 .transcript{white-space:pre-line;line-height:1.9;font-size:17px}
 html[data-theme="dark"] .tf label{background:#16345c;color:#e6edf7}
-.audio-panel audio{width:100%;max-width:520px}.audio-panel audio.locked{opacity:.45;pointer-events:none}.reading{margin-bottom:12px}.reading button{margin:4px}.reading #readcount1,.reading #readcount2{font-size:28px;font-weight:800;margin-top:8px;min-height:36px}.opt{margin:4px 0}.correct-ex{font-weight:700;text-decoration:underline}.example{opacity:.85}
+.audio-panel audio{width:100%;max-width:520px}.audio-panel audio.locked{opacity:.45;pointer-events:none}.reading{margin-bottom:12px}.reading button{margin:4px}.reading #readcount1,.reading #readcount2{font-size:28px;font-weight:800;margin-top:8px;min-height:36px}
+.clock-phase{font-size:20px;font-weight:800;color:#fff;margin:10px 0 2px}
+.clock-wrap{position:relative;width:190px;height:190px;margin:6px auto 4px;filter:drop-shadow(0 10px 22px rgba(0,0,0,.35))}
+.clock-wrap svg{width:100%;height:100%;display:block}
+.clock-face{fill:rgba(255,255,255,.10);stroke:rgba(255,255,255,.35);stroke-width:1.5}
+.clock-track{fill:none;stroke:rgba(255,255,255,.22);stroke-width:11}
+.clock-ring{fill:none;stroke-width:11;stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke .35s ease}
+.clock-tick{stroke:rgba(255,255,255,.55);stroke-width:1.4}
+.clock-tick.major{stroke:#fff;stroke-width:2.6}
+.clock-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;pointer-events:none}
+.clock-sec{font-size:58px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums;text-shadow:0 3px 12px rgba(0,0,0,.35)}
+.clock-unit{font-size:15px;font-weight:800;color:#cfe4ff;margin-top:3px}
+.clock-wrap.low .clock-sec{color:#ffd9d9}
+.clock-wrap.low{animation:clockPulse 1s ease-in-out infinite}
+@keyframes clockPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+@media(max-width:820px){.clock-wrap{width:168px;height:168px}.clock-sec{font-size:50px}}
+.opt{margin:4px 0}.correct-ex{font-weight:700;text-decoration:underline}.example{opacity:.85}
 </style></head><body>
 <div class="flag-banner" dir="ltr"><span class="ecl-badge"><span class="ecl">ECL</span><span class="prep">Prüfungsvorbereitung</span></span></div>
 <header><div class="brand"><button class="theme-toggle" id="theme-toggle" type="button" aria-label="تبديل الوضع الليلي والنهاري">🌙 ليلي</button><img class="logo-static" src="logo.webp" alt="Kaizen Deutsch logo"><div><h1>KAIZEN <span>DEUTSCH</span></h1><p>تحضير امتحان ECL — تعلّم وتدرّب بنفس قوانين الامتحان</p></div></div></header>
@@ -367,7 +383,7 @@ const HEXAMS=[{"teil1": {"script": "Frau Klein: Guten Tag, Herr Sommer. Schön, 
 let hcur=0,htimerInt=null,hseconds=1500,hdone=false,plays={1:0,2:0};
 // Hören flow per Teil: intro voice -> 90s reading+calm music -> beep -> play 1
 // -> 50s pause+calm music -> beep -> play 2 -> done. Skip works in every phase.
-let flow={1:'idle',2:'idle'},flowInt={1:null,2:null},flowSec={1:0,2:0},flowToken={1:0,2:0};
+let flow={1:'idle',2:'idle'},flowInt={1:null,2:null},flowSec={1:0,2:0},flowToken={1:0,2:0},flowTotal={1:90,2:90},flowEnd={1:0,2:0},flowRaf={1:null,2:null};
 const calmMusic=new Audio('calm-90s.mp3');calmMusic.preload='auto';
 const calm50=new Audio('calm-50s.mp3');calm50.preload='auto';
 const introAudio=new Audio('intro-90.mp3');introAudio.preload='auto';
@@ -377,13 +393,40 @@ function stopAux(){auxAudios.forEach(a=>{try{a.pause();a.currentTime=0;}catch(e)
 function flowLabel(n){
  const ph=flow[n];
  if(ph==='intro')return '🔊 Sie haben 90 Sekunden Zeit, die Sätze zu lesen…';
- if(ph==='read90')return '📖 اقرأ الأسئلة — يبدأ الاستماع بعد: ⏳ '+flowSec[n];
+ if(ph==='read90')return '📖 اقرأ الأسئلة — يبدأ الاستماع بعد انتهاء الوقت';
  if(ph==='beep1'||ph==='beep2')return '🔔 انتبه، يبدأ الاستماع الآن…';
  if(ph==='play1')return '🎧 الاستماع الأول…';
- if(ph==='wait50')return '✍️ اكتب إجاباتك — الاستماع الثاني بعد: ⏳ '+flowSec[n];
+ if(ph==='wait50')return '✍️ اكتب إجاباتك — الاستماع الثاني بعد انتهاء الوقت';
  if(ph==='play2')return '🎧 الاستماع الثاني…';
  if(ph==='done')return '✅ انتهى الاستماع مرتين';
  return '';
+}
+
+function clockTicks(){let t='';for(let i=0;i<60;i++){const a=i*Math.PI/30,maj=i%5===0,r1=maj?66:70,r2=75;
+ t+='<line class="clock-tick'+(maj?' major':'')+'" x1="'+(80+r1*Math.sin(a)).toFixed(1)+'" y1="'+(80-r1*Math.cos(a)).toFixed(1)+'" x2="'+(80+r2*Math.sin(a)).toFixed(1)+'" y2="'+(80-r2*Math.cos(a)).toFixed(1)+'"/>';}return t;}
+function renderFlow(n){
+ const el=$('readcount'+n);if(!el)return;
+ const ph=flow[n];
+ if(ph!=='read90'&&ph!=='wait50'){el.dataset.clock='';el.textContent=flowLabel(n);return;}
+ const key=ph+'-'+flowTotal[n];
+ if(el.dataset.clock!==key){
+  el.dataset.clock=key;
+  el.innerHTML='<div class="clock-phase">'+flowLabel(n)+'</div>'
+   +'<div class="clock-wrap" id="clockwrap'+n+'" role="timer" aria-label="الوقت المتبقي">'
+   +'<svg viewBox="0 0 160 160" aria-hidden="true"><defs><linearGradient id="clockgrad'+n+'" x1="0" y1="0" x2="1" y2="1">'
+   +'<stop offset="0" stop-color="#7cc4ff"/><stop offset=".55" stop-color="#2f8cff"/><stop offset="1" stop-color="#0b3d91"/></linearGradient></defs>'
+   +'<circle class="clock-face" cx="80" cy="80" r="77"/>'+clockTicks()
+   +'<circle class="clock-track" cx="80" cy="80" r="60"/>'
+   +'<circle class="clock-ring" id="clockring'+n+'" cx="80" cy="80" r="60"/></svg>'
+   +'<div class="clock-center"><div class="clock-sec" id="clocksec'+n+'">'+flowSec[n]+'</div><div class="clock-unit">ثانية</div></div></div>';
+ }
+ const remain=Math.max(0,(flowEnd[n]-Date.now())/1000);
+ const frac=flowTotal[n]>0?Math.min(1,remain/flowTotal[n]):0;
+ const C=2*Math.PI*60,ring=$('clockring'+n),sec=$('clocksec'+n),wrap=$('clockwrap'+n);
+ if(ring){ring.style.strokeDasharray=C;ring.style.strokeDashoffset=(C*(1-frac)).toFixed(2);
+  ring.style.stroke=remain<=10?'#ff3b30':(remain<=20?'#ff9500':'url(#clockgrad'+n+')');}
+ if(sec)sec.textContent=Math.ceil(remain);
+ if(wrap){wrap.classList.toggle('low',remain<=10);wrap.setAttribute('aria-label','الوقت المتبقي '+Math.ceil(remain)+' ثانية');}
 }
 function updatePlayBtns(){
  [1,2].forEach(n=>{const a=$('audio'+n);if(!a)return;
@@ -391,7 +434,7 @@ function updatePlayBtns(){
   a.controls=false; // manual controls disabled: the flow plays it twice automatically
   a.classList.toggle('locked',!playing);
   $('plays'+n).textContent='Gehört: '+plays[n]+' / 2';
-  $('readcount'+n).textContent=flowLabel(n);
+  renderFlow(n);
   const busy=flow[n]!=='idle'&&flow[n]!=='done';
   const otherBusy=flow[3-n]!=='idle'&&flow[3-n]!=='done';
   $('read'+n).hidden=busy||flow[n]==='done'||hdone;
@@ -400,18 +443,21 @@ function updatePlayBtns(){
   $('readcancel'+n).hidden=!busy;
  });
 }
-function clearFlowTimer(n){clearInterval(flowInt[n]);flowInt[n]=null;}
+function clearFlowTimer(n){clearInterval(flowInt[n]);flowInt[n]=null;if(flowRaf[n])cancelAnimationFrame(flowRaf[n]);flowRaf[n]=null;}
 function setPhase(n,ph){flow[n]=ph;updatePlayBtns();}
 function countdown(n,seconds,music,next){
- const tok=flowToken[n];flowSec[n]=seconds;updatePlayBtns();
+ const tok=flowToken[n];flowSec[n]=seconds;flowTotal[n]=seconds;flowEnd[n]=Date.now()+seconds*1000;
  stopAux();music.currentTime=0;music.play().catch(()=>{});
- clearFlowTimer(n);
- flowInt[n]=setInterval(()=>{
+ clearFlowTimer(n);updatePlayBtns();
+ const tick=()=>{
   if(tok!==flowToken[n]){clearFlowTimer(n);return;}
-  flowSec[n]--;
-  if(flowSec[n]<=0){clearFlowTimer(n);music.pause();music.currentTime=0;next();return;}
+  const remain=(flowEnd[n]-Date.now())/1000;
+  flowSec[n]=Math.max(0,Math.ceil(remain));
+  if(remain<=0){clearFlowTimer(n);music.pause();music.currentTime=0;next();return;}
   updatePlayBtns();
- },1000);
+  flowRaf[n]=requestAnimationFrame(tick);
+ };
+ flowRaf[n]=requestAnimationFrame(tick);
 }
 function beepThen(n,next){
  setPhase(n,flow[n]==='read90'||plays[n]===0?'beep1':'beep2');
