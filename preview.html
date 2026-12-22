@@ -54,13 +54,51 @@ h1 .blue{color:var(--blue)}
 .features span{display:inline-flex;align-items:center;gap:10px}
 .features svg{width:25px;height:25px;stroke:var(--blue)}
 
-/* ===== Hero image 3D ===== */
-.hero3d{perspective:1200px;margin:26px auto 4px;max-width:980px}
-.hero-card{position:relative;border-radius:36px;overflow:hidden;background:#fff;transform-style:preserve-3d;will-change:transform;touch-action:pan-y}
-.hero-img{will-change:transform}
-.hero-img img{display:block;width:100%;height:auto;margin-top:-12.5%}
-.hero-glare{position:absolute;inset:0;pointer-events:none;background:radial-gradient(520px circle at var(--gx,50%) var(--gy,40%),rgba(255,255,255,.34),transparent 62%);opacity:0;transition:opacity .3s}
-.hero-card:hover .hero-glare{opacity:1}
+
+/* ===== Hero 3D diorama ===== */
+.hero3d{perspective:1500px;perspective-origin:50% 42%;margin:34px auto 18px;max-width:980px;padding:0 6px}
+.hero-card{position:relative;aspect-ratio:1008/660;transform-style:preserve-3d;will-change:transform;touch-action:pan-y;--px:0;--py:0}
+.hero-shadow{position:absolute;left:7%;right:7%;bottom:-34px;height:54px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(4,52,130,.38),rgba(4,52,130,.12) 55%,transparent 72%);filter:blur(12px);transform:translate3d(calc(var(--px)*22px),0,-120px) scaleX(calc(1 - var(--py)*.03));pointer-events:none}
+.layer{position:absolute;inset:-2.5%;border-radius:38px;background-image:url("hero-mountain.webp");background-size:108% auto;background-position:50% 68%;background-repeat:no-repeat;will-change:transform;pointer-events:none}
+.layer-base{transform:translate3d(calc(var(--px)*-6px),calc(var(--py)*-4px),-90px) scale(1.09);filter:saturate(.92) brightness(1.03)}
+.layer-sky{transform:translate3d(calc(var(--px)*-12px),calc(var(--py)*-7px),-55px) scale(1.07);-webkit-mask-image:linear-gradient(to bottom,#000 0,#000 30%,transparent 46%);mask-image:linear-gradient(to bottom,#000 0,#000 30%,transparent 46%)}
+.layer-mountain{transform:translate3d(calc(var(--px)*-22px),calc(var(--py)*-12px),-15px) scale(1.05);-webkit-mask-image:linear-gradient(to bottom,transparent 12%,#000 30%,#000 55%,transparent 70%);mask-image:linear-gradient(to bottom,transparent 12%,#000 30%,#000 55%,transparent 70%);filter:drop-shadow(0 18px 18px rgba(7,60,150,.18))}
+.layer-river{transform:translate3d(calc(var(--px)*-36px),calc(var(--py)*-18px),35px) scale(1.04);-webkit-mask-image:linear-gradient(to bottom,transparent 42%,#000 58%,#000 80%,transparent 92%);mask-image:linear-gradient(to bottom,transparent 42%,#000 58%,#000 80%,transparent 92%);filter:drop-shadow(0 22px 20px rgba(7,60,150,.20))}
+.layer-book{transform:translate3d(calc(var(--px)*-54px),calc(var(--py)*-26px),85px) scale(1.035);-webkit-mask-image:linear-gradient(to bottom,transparent 66%,#000 80%,#000 100%);mask-image:linear-gradient(to bottom,transparent 66%,#000 80%,#000 100%);filter:drop-shadow(0 30px 26px rgba(4,48,125,.30))}
+.cloud{position:absolute;border-radius:999px;background:radial-gradient(ellipse at center,rgba(255,255,255,.95),rgba(255,255,255,.45) 55%,transparent 72%);filter:blur(7px);pointer-events:none;will-change:transform,translate}
+.cloud::before,.cloud::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.85)}
+.cloud::before{width:46%;height:150%;left:16%;top:-72%}
+.cloud::after{width:34%;height:115%;right:14%;top:-48%}
+.cloud-a{width:210px;height:42px;left:4%;top:7%;transform:translate3d(calc(var(--px)*-16px),calc(var(--py)*-8px),5px);animation:drift 11s ease-in-out infinite alternate}
+.cloud-b{width:160px;height:34px;right:5%;top:15%;transform:translate3d(calc(var(--px)*-30px),calc(var(--py)*-14px),55px);animation:drift 8s ease-in-out infinite alternate-reverse;opacity:.9}
+.cloud-c{width:120px;height:26px;left:16%;top:24%;transform:translate3d(calc(var(--px)*-24px),calc(var(--py)*-10px),30px);animation:drift 13s ease-in-out infinite alternate;opacity:.75}
+@keyframes drift{from{translate:-16px 0}to{translate:22px -5px}}
+.river-shine{position:absolute;left:34%;top:48%;width:34%;height:46%;pointer-events:none;overflow:hidden;border-radius:50%;transform:translate3d(calc(var(--px)*-40px),calc(var(--py)*-20px),48px) rotate(8deg);-webkit-mask-image:radial-gradient(ellipse at center,#000 0,transparent 68%);mask-image:radial-gradient(ellipse at center,#000 0,transparent 68%);mix-blend-mode:screen}
+.river-shine::before{content:"";position:absolute;inset:-20% -60%;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.12) 46%,rgba(255,255,255,.72) 50%,rgba(160,215,255,.28) 55%,transparent 64%);animation:shine 3.6s ease-in-out infinite}
+@keyframes shine{0%,18%{transform:translateX(-62%)}58%,100%{transform:translateX(62%)}}
+.chip{position:absolute;z-index:5;pointer-events:none;will-change:transform}
+.chip span{display:block;padding:10px 18px;border-radius:999px;background:rgba(255,255,255,.58);border:1px solid rgba(255,255,255,.85);box-shadow:0 16px 34px rgba(4,58,140,.24),inset 0 1px 0 #fff;backdrop-filter:blur(12px) saturate(1.5);-webkit-backdrop-filter:blur(12px) saturate(1.5);color:var(--blue);font-weight:850;font-size:19px;letter-spacing:.4px;animation:bob 4.2s ease-in-out infinite}
+.chip small{display:block;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:1.2px;text-align:center}
+@keyframes bob{0%,100%{transform:translateY(-5px) rotate(-1deg)}50%{transform:translateY(7px) rotate(1.5deg)}}
+.chip-der{left:-8px;top:16%;transform:translate3d(calc(var(--px)*-64px),calc(var(--py)*-34px),125px)}
+.chip-die{right:-4px;top:34%;transform:translate3d(calc(var(--px)*-78px),calc(var(--py)*-42px),150px)}
+.chip-die span{animation-delay:-1.4s}
+.chip-das{left:3%;bottom:9%;transform:translate3d(calc(var(--px)*-72px),calc(var(--py)*-38px),140px)}
+.chip-das span{animation-delay:-2.6s}
+.chip-b1{right:4%;bottom:-16px;transform:translate3d(calc(var(--px)*-88px),calc(var(--py)*-46px),170px)}
+.chip-b1 span{background:linear-gradient(145deg,rgba(11,123,255,.88),rgba(7,95,224,.88));color:#fff;font-size:24px;padding:13px 24px;animation-delay:-.8s}
+.chip-b1 small{color:#dcecff}
+.hero-glare{position:absolute;inset:-2%;border-radius:38px;pointer-events:none;background:radial-gradient(560px circle at var(--gx,50%) var(--gy,38%),rgba(255,255,255,.30),transparent 62%);opacity:0;transition:opacity .35s;transform:translateZ(95px)}
+.hero-card:hover .hero-glare,.hero-card.active .hero-glare{opacity:1}
+.hero-frame{position:absolute;inset:-2.5%;border-radius:38px;border:1px solid rgba(160,200,250,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.9);pointer-events:none;transform:translateZ(-70px)}
+@media(max-width:760px){
+  .hero-card{aspect-ratio:1008/720}
+  .chip span{font-size:15px;padding:8px 13px}
+  .chip-b1 span{font-size:19px;padding:10px 18px}
+  .chip-der{left:0}.chip-die{right:0}
+  .cloud-a{width:140px}.cloud-b{width:110px}
+}
+@media(prefers-reduced-motion:reduce){.cloud,.chip span,.river-shine::before{animation:none!important}}
 
 /* ===== Levels ===== */
 .levels{padding:40px 0 30px}
@@ -118,7 +156,7 @@ h1 .blue{color:var(--blue)}
   .card p{font-size:13px}
   .discover{padding:9px 11px;font-size:14px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero-card,.hero-img{transition:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body id="top">
@@ -182,9 +220,23 @@ h1 .blue{color:var(--blue)}
     </div>
 
     <div class="hero3d">
-      <div class="hero-card" id="heroCard" aria-label="Berg, Fluss und offenes Buch">
-        <div class="hero-img" id="heroImg"><img src="hero-mountain.webp" alt="Blauer Berg und Fluss aus einem offenen Buch"></div>
+      <div class="hero-card" id="heroCard" role="img" aria-label="3D Diorama: Berg, Fluss und offenes Buch">
+        <div class="hero-shadow"></div>
+        <div class="layer layer-base"></div>
+        <div class="hero-frame"></div>
+        <div class="layer layer-sky"></div>
+        <div class="cloud cloud-a"></div>
+        <div class="layer layer-mountain"></div>
+        <div class="cloud cloud-c"></div>
+        <div class="layer layer-river"></div>
+        <div class="river-shine"></div>
+        <div class="cloud cloud-b"></div>
+        <div class="layer layer-book"></div>
         <div class="hero-glare"></div>
+        <div class="chip chip-der"><span>der<small>BERG</small></span></div>
+        <div class="chip chip-die"><span>die<small>SPRACHE</small></span></div>
+        <div class="chip chip-das"><span>das<small>BUCH</small></span></div>
+        <div class="chip chip-b1"><span>B1<small>ECL · LESEN + HÖREN</small></span></div>
       </div>
     </div>
   </section>
@@ -281,34 +333,37 @@ h1 .blue{color:var(--blue)}
     });
   }
 
-  /* Hero 3D tilt + parallax */
-  var card=document.getElementById('heroCard'),img=document.getElementById('heroImg');
+  /* Hero 3D diorama: perspective tilt + layered parallax */
+  var card=document.getElementById('heroCard');
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(card&&img&&!reduce){
-    var tx=0,ty=0,cx=0,cy=0,raf=null;
-    function apply(){
-      cx+=(tx-cx)*.09;cy+=(ty-cy)*.09;
-      card.style.transform='rotateY('+(cx*7)+'deg) rotateX('+(-cy*6)+'deg)';
-      img.style.transform='translate3d('+(-cx*16)+'px,'+(-cy*10)+'px,0) scale(1.06)';
+  if(card&&!reduce){
+    var tx=0,ty=0,cx=0,cy=0,raf=null,active=false,start=performance.now();
+    function frame(now){
+      if(!active){ /* gentle idle sway, like the Pinterest video */
+        var t=(now-start)/1000;
+        tx=Math.sin(t*.55)*.34; ty=Math.sin(t*.42+1.2)*.20;
+      }
+      cx+=(tx-cx)*.065; cy+=(ty-cy)*.065;
+      card.style.transform='rotateY('+(cx*10)+'deg) rotateX('+(-cy*8)+'deg)';
+      card.style.setProperty('--px',cx.toFixed(4));
+      card.style.setProperty('--py',cy.toFixed(4));
       card.style.setProperty('--gx',((cx*.5+.5)*100)+'%');
       card.style.setProperty('--gy',((cy*.5+.5)*100)+'%');
-      if(Math.abs(tx-cx)>.001||Math.abs(ty-cy)>.001){raf=requestAnimationFrame(apply);}
-      else{raf=null;}
+      raf=requestAnimationFrame(frame);
     }
-    function kick(){if(!raf){raf=requestAnimationFrame(apply);}}
+    raf=requestAnimationFrame(frame);
     function move(e){
       var r=card.getBoundingClientRect();
-      var x=e.touches?e.touches[0].clientX:e.clientX;
-      var y=e.touches?e.touches[0].clientY:e.clientY;
-      tx=Math.max(-1,Math.min(1,((x-r.left)/r.width-.5)*2));
-      ty=Math.max(-1,Math.min(1,((y-r.top)/r.height-.5)*2));
-      kick();
+      tx=Math.max(-1,Math.min(1,((e.clientX-r.left)/r.width-.5)*2));
+      ty=Math.max(-1,Math.min(1,((e.clientY-r.top)/r.height-.5)*2));
     }
-    function reset(){tx=0;ty=0;kick();}
-    card.addEventListener('mousemove',move);
-    card.addEventListener('touchmove',move,{passive:true});
-    card.addEventListener('mouseleave',reset);
-    card.addEventListener('touchend',reset);
+    card.addEventListener('pointerenter',function(e){active=true;card.classList.add('active');move(e);});
+    card.addEventListener('pointermove',function(e){active=true;move(e);});
+    card.addEventListener('pointerdown',function(e){active=true;card.classList.add('active');move(e);});
+    function release(){active=false;card.classList.remove('active');}
+    card.addEventListener('pointerleave',release);
+    card.addEventListener('pointerup',release);
+    card.addEventListener('pointercancel',release);
   }
 })();
 </script>
