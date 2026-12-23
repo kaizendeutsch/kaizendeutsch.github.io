@@ -313,11 +313,11 @@ html[data-theme="dark"] .bild-scene{border-color:#274b73}
 .examiner.speaking .examiner-logo video{transform:scale(1.07);filter:brightness(1.08)}
 .examiner.listening .examiner-logo video{animation:examNod 1.6s ease-in-out infinite}
 @keyframes examNod{0%,100%{transform:rotateX(0) rotateZ(-1.2deg)}50%{transform:rotateX(5deg) rotateZ(1.2deg) translateY(3px)}}
-.examiner.hearing .examiner.speaking #plive-transcript{direction:ltr;text-align:left;font-size:23px;font-weight:800;line-height:1.7;background:#eaf2ff;border:2px dashed var(--blue);border-radius:14px;padding:16px;min-height:76px;margin:12px 0;color:#0b3d91}
+#plive-transcript{direction:ltr;text-align:left;font-size:23px;font-weight:800;line-height:1.7;background:#eaf2ff;border:2px dashed var(--blue);border-radius:14px;padding:16px;min-height:76px;margin:12px 0;color:#0b3d91}
 #plive-transcript:empty::before{content:"🎙️ كلامك غادي يبان هنا مباشرة...";direction:rtl;font-size:18px;color:#5b7aa5}
 html[data-theme="dark"] #plive-transcript{background:#071426;color:#dbeafe}
 .mic-test{background:#0b3d91!important}
-@media(prefers-reduced-motion:reduce){.examiner.idle .examiner-logo video,.examiner.speaking 
+@media(prefers-reduced-motion:reduce){.examiner.idle .examiner-logo video,.examiner.speaking .examiner-logo video{animation:none}}
 
 .examiner.writing .examiner-logo video{animation:examBob .8s ease-in-out infinite alternate;filter:brightness(1.05)}
 .examiner.happy .examiner-logo video{animation:examBob .4s ease-in-out 4 alternate}
@@ -369,6 +369,53 @@ html[data-theme="dark"] .skill-card.active{background:linear-gradient(160deg,#15
 .bottom-wave svg{width:100%;height:110px;display:block}
 @media(max-width:640px){.bottom-wave{margin:26px -14px -30px}.bottom-wave svg{height:76px}}
 @media(max-width:640px){.brand-text p{display:none}.logo-static{width:50px;height:50px}.theme-toggle,.lang-select{padding:7px 10px;font-size:13px}}
+
+/* === FINAL home+B1 reference design (visible, boxed) === */
+body{background:linear-gradient(180deg,#eaf4ff,#f7fbff 40%,#eaf4ff)}
+html[data-theme="dark"] body{background:linear-gradient(180deg,#04122e,#071a3d 45%,#04122e)}
+header{position:sticky;top:0;z-index:60;background:linear-gradient(90deg,#030f28,#0a2a5e 55%,#030f28)!important;border-bottom:3px solid #1565d8!important;padding:8px 18px!important;box-shadow:0 6px 24px rgba(3,15,40,.35)}
+.brand{direction:ltr!important;display:flex!important;align-items:center!important;gap:14px!important;max-width:1180px!important;margin:auto!important;padding:0!important}
+.logo-static{order:1!important;width:62px!important;height:62px!important;flex:0 0 62px!important;background:#fff!important;border-radius:14px!important;overflow:hidden!important;mix-blend-mode:normal!important;box-shadow:0 4px 14px rgba(0,0,0,.35)!important}
+.logo-static img{width:100%!important;height:100%!important;object-fit:contain!important;display:block}
+.brand-text{order:2!important;text-align:left!important;min-width:0}
+.brand-text h1{color:#fff!important;font-size:clamp(21px,3.4vw,34px)!important;margin:0!important;letter-spacing:.5px;white-space:nowrap}
+.brand-text h1 span{color:#ff3b30!important;background:none!important;-webkit-text-fill-color:#ff3b30!important}
+.brand-text p{color:#cfe4ff!important;font-size:13.5px!important;margin:2px 0 0!important;display:block!important;white-space:normal!important}
+.header-controls{order:3!important;margin-left:auto!important;display:flex!important;gap:10px!important;align-items:center!important;flex:0 0 auto}
+.theme-toggle{position:static!important;transform:none!important;background:rgba(21,101,216,.25)!important;color:#fff!important;border:2px solid #4da3ff!important;border-radius:999px!important;padding:8px 14px!important;font-weight:800!important;font-size:14px!important;cursor:pointer}
+.lang-select{background:rgba(21,101,216,.25)!important;color:#fff!important;border:2px solid #4da3ff!important;border-radius:999px!important;padding:8px 12px!important;font-weight:800!important;font-size:14px!important;cursor:pointer}
+main{max-width:1180px;margin:auto;padding:22px 18px 0}
+.hero-berlin{position:relative;text-align:center;padding:44px 20px 52px;border-radius:26px;overflow:hidden;margin:0 0 22px;border:1px solid #bcd7ff;box-shadow:0 14px 36px rgba(11,61,145,.18);background:linear-gradient(180deg,rgba(234,244,255,.18),rgba(234,244,255,.55) 70%,rgba(255,255,255,.88)),url('berlin-hero.webp') center 38%/cover no-repeat!important}
+html[data-theme="dark"] .hero-berlin{background:linear-gradient(180deg,rgba(4,18,46,.35),rgba(4,18,46,.72) 75%,rgba(4,18,46,.92)),url('berlin-hero.webp') center 38%/cover no-repeat!important;border-color:#274b73}
+.hero-berlin .big-b1{font-size:clamp(84px,15vw,150px);font-weight:900;color:#0b3d91;line-height:.95;letter-spacing:2px;text-shadow:0 3px 0 #fff,0 10px 28px rgba(11,61,145,.35)}
+html[data-theme="dark"] .hero-berlin .big-b1{color:#eaf4ff;text-shadow:0 3px 0 rgba(0,0,0,.4),0 10px 28px rgba(0,0,0,.6)}
+.ribbon{height:11px;width:min(440px,82%);margin:14px auto 6px;border-radius:999px;background:linear-gradient(90deg,#111 0 33%,#dd0000 33% 66%,#ffce00 66%);transform:skewX(-18deg);box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.hero-berlin h2{font-size:clamp(27px,5vw,44px);color:#0b3d91;margin:10px 0 6px;text-shadow:0 2px 0 rgba(255,255,255,.8)}
+html[data-theme="dark"] .hero-berlin h2{color:#eaf4ff;text-shadow:0 2px 8px rgba(0,0,0,.7)}
+.hero-berlin p{font-size:18px;line-height:1.9;color:#243b53;max-width:760px;margin:auto;font-weight:600}
+html[data-theme="dark"] .hero-berlin p{color:#cfe4ff}
+.b1-grid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))!important;gap:18px!important;margin:18px 0!important}
+.skill-card{position:relative!important;display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important;padding:30px 22px 26px!important;border-radius:24px!important;background:linear-gradient(180deg,#ffffff,#eef6ff)!important;border:1.5px solid #c9dcf5!important;box-shadow:0 12px 30px rgba(11,61,145,.14)!important;cursor:pointer;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.skill-card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(11,61,145,.22)!important}
+.skill-card .icon{font-size:54px!important;line-height:1!important;width:92px;height:92px;display:flex;align-items:center;justify-content:center;background:#eaf2ff;border:2px solid #c9dcf5;border-radius:24px;box-shadow:inset 0 2px 0 #fff,0 8px 18px rgba(11,61,145,.14)}
+.skill-card h3{font-size:25px!important;color:#0b3d91!important;margin:16px 0 8px!important}
+.skill-card p{color:#486581!important;line-height:1.85!important;min-height:62px!important;margin:0 0 16px!important;font-size:16.5px}
+.skill-card .badge{margin-top:auto!important;display:inline-block!important;background:linear-gradient(90deg,#1565d8,#0b3d91)!important;color:#fff!important;border-radius:999px!important;padding:12px 26px!important;font-weight:900!important;font-size:16px!important;box-shadow:0 8px 18px rgba(11,61,145,.3)}
+.skill-card.active{background:linear-gradient(160deg,#1b74e8,#0b3d91 75%)!important;border-color:#0b3d91!important;color:#fff!important}
+.skill-card.active .icon{background:rgba(255,255,255,.16)!important;border-color:rgba(255,255,255,.45)!important}
+.skill-card.active h3,.skill-card.active p{color:#fff!important}
+.skill-card.active .badge{background:#fff!important;color:#0b3d91!important}
+.skill-card .aktiv{position:absolute;top:16px;inset-inline-end:-34px;background:#ffce00;color:#111;font-weight:900;padding:5px 42px;transform:rotate(35deg);font-size:13px;box-shadow:0 4px 10px rgba(0,0,0,.25);z-index:2}
+html[data-theme="dark"] .skill-card{background:linear-gradient(180deg,#0d2447,#0a1e3d)!important;border-color:#274b73!important}
+html[data-theme="dark"] .skill-card .icon{background:#16345c!important;border-color:#274b73!important}
+html[data-theme="dark"] .skill-card h3{color:#eaf4ff!important}
+html[data-theme="dark"] .skill-card p{color:#b9cfe8!important}
+html[data-theme="dark"] .skill-card.active{background:linear-gradient(160deg,#1565d8,#082f73)!important}
+.bottom-wave{margin:30px -18px 0!important;line-height:0;pointer-events:none}
+.bottom-wave svg{width:100%;height:110px;display:block}
+.crumb{margin:4px 0 14px}
+@media(max-width:640px){.brand{gap:8px!important}.brand-text h1{font-size:17px!important}.logo-static{width:44px!important;height:44px!important;flex-basis:44px!important}main{padding:16px 12px 0}.hero-berlin{padding:34px 14px 42px;border-radius:20px}.brand-text p{display:none!important}.logo-static{width:50px!important;height:50px!important;flex-basis:50px!important}.theme-toggle,.lang-select{padding:7px 9px!important;font-size:12.5px!important}.header-controls{gap:6px!important}.bottom-wave{margin:24px -12px 0!important}.bottom-wave svg{height:76px}.skill-card p{min-height:0!important}}
+
 </style></head><body>
 <div class="flag-banner" dir="ltr"><span class="ecl-badge"><span class="ecl">ECL</span><span class="prep">Prüfungsvorbereitung</span></span></div>
 <header><div class="brand"><span class="logo-static" role="img" aria-label="Kaizen Deutsch logo"><img src="logo.webp" alt=""></span><div class="brand-text"><h1>KAIZEN <span>DEUTSCH</span></h1><p data-i18n="tagline">تعلم وتطور نفسك من أجل النجاح في ECL</p></div><div class="header-controls"><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Dark mode">🌙</button><select class="lang-select" id="lang-select" aria-label="Language"><option value="ar">عربي</option><option value="en">English</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="es">Español</option></select></div></div></header>
@@ -377,7 +424,6 @@ html[data-theme="dark"] .skill-card.active{background:linear-gradient(160deg,#15
 <!-- LANDING -->
 <section id="view-home">
  <div class="hero-berlin">
-  <video class="hero-logo" src="logo-animation.mp4" poster="logo.webp" autoplay muted loop playsinline aria-label="Kaizen Deutsch animated logo"></video>
   <div class="big-b1">B1</div><div class="ribbon"></div>
   <h2 data-i18n="heroTitle">اختر مستواك وابدأ التدريب</h2>
   <p data-i18n="heroSub">امتحانات تفاعلية بنفس قوانين امتحان ECL: وقت محدد، نصوص كاملة، وتصحيح فوري. ابدأ من B1.</p>
