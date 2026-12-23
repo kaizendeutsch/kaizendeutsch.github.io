@@ -728,7 +728,7 @@ html[data-theme="dark"] .home-logo-zone::before{content:"";position:absolute;ins
 html[data-theme="dark"] .home-logo-zone::after{content:"";position:absolute;inset:7% 10%;border-radius:50%;border:2px solid rgba(160,205,255,.9);box-shadow:0 0 18px rgba(120,190,255,.95),0 0 46px rgba(47,127,224,.75),inset 0 0 28px rgba(255,255,255,.65);pointer-events:none;z-index:2}
 html[data-theme="dark"] .home-logo-zone .hero-anim-logo{mix-blend-mode:multiply!important;border-radius:50%!important;box-shadow:none!important;-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 0 64%,rgba(0,0,0,.8) 73%,transparent 83%)!important;mask-image:radial-gradient(circle at 50% 50%,#000 0 64%,rgba(0,0,0,.8) 73%,transparent 83%)!important}
 @media(max-width:900px){header .brand{height:92px!important}header .logo-static{width:66px!important;height:72px!important;flex-basis:66px!important}header .brand-text h1{font-size:19px!important}}
-@media(max-width:390px){header .logo-static{width:58px!important;height:64px!important;flex-basis:58px!important}header .brand-text h1{font-size:16px!important}header .header-controls .theme-toggle,header .header-controls .lang-select{width:78px!important;min-width:78px!important}}
+@media(max-width:390px){header .logo-static{width:58px!important;height:64px!important;flex-basis:58px!important}header .brand-text h1{font-size:14px!important}header .header-controls .theme-toggle,header .header-controls .lang-select{width:78px!important;min-width:78px!important}}
 
 /* === All B1 skills active + consistent dark logo glow === */
 #view-b1 .skill-card.active{background:radial-gradient(420px 260px at 50% 0,#2f8cff,transparent 70%),linear-gradient(165deg,#1268dc,#063a8f 78%)!important;border:2px solid #7cc4ff!important;color:#fff!important;box-shadow:0 16px 38px rgba(6,58,143,.42),inset 0 0 0 2px rgba(255,255,255,.25)!important}
@@ -747,9 +747,57 @@ header .logo-static img,html[data-theme="dark"] header .logo-static img{filter:n
 .home-logo-zone::before{content:"";position:absolute;inset:0 3%;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.98) 0 46%,rgba(190,220,255,.78) 59%,rgba(77,163,255,.34) 72%,transparent 84%);filter:blur(3px);z-index:-1}
 .home-logo-zone::after{content:"";position:absolute;inset:5% 8%;border-radius:50%;border:2px solid rgba(160,205,255,.95);box-shadow:0 0 22px rgba(120,190,255,1),0 0 58px rgba(47,127,224,.85),inset 0 0 34px rgba(255,255,255,.72);pointer-events:none;z-index:2}
 .home-logo-zone .hero-anim-logo{position:relative!important;z-index:1!important;mix-blend-mode:multiply!important;border-radius:50%!important;-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 0 64%,rgba(0,0,0,.85) 73%,transparent 84%)!important;mask-image:radial-gradient(circle at 50% 50%,#000 0 64%,rgba(0,0,0,.85) 73%,transparent 84%)!important}
+
+/* === Header controls exactly: moon+switch pill, globe+code pill === */
+header .header-controls{display:flex!important;flex-direction:row!important;align-items:center!important;gap:14px!important;margin-left:auto!important;direction:ltr!important;flex:0 0 auto!important}
+header .theme-pill,header .lang-pill{height:52px!important;border:2px solid rgba(120,160,205,.75)!important;border-radius:999px!important;background:rgba(4,20,48,.55)!important;color:#fff!important;display:flex!important;align-items:center!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)!important}
+header .theme-pill{width:auto!important;min-width:0!important;padding:0 14px!important;gap:10px!important;cursor:pointer!important;font-size:0!important;overflow:visible!important;white-space:nowrap!important}
+header .theme-pill::first-letter{font-size:0!important}
+header .theme-pill .moon{width:24px;height:24px;flex:0 0 24px;display:block}
+header .theme-pill .switch{width:46px;height:26px;flex:0 0 46px;border-radius:999px;background:#5b6b7d;position:relative;transition:background .25s}
+header .theme-pill .switch::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .25s;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+html[data-theme="dark"] header .theme-pill .switch{background:#1e88e5}
+html[data-theme="dark"] header .theme-pill .switch::after{transform:translateX(20px)}
+header .lang-pill{padding:0 6px 0 14px!important;gap:8px!important;position:relative}
+header .lang-pill .globe{width:24px;height:24px;flex:0 0 24px;display:block}
+header .lang-pill .lang-select{height:48px!important;width:auto!important;min-width:0!important;padding:0 24px 0 0!important;border:0!important;background:transparent!important;color:#fff!important;font-size:19px!important;font-weight:700!important;letter-spacing:.04em;appearance:none!important;-webkit-appearance:none!important;cursor:pointer!important;box-shadow:none!important;text-align:left!important}
+header .lang-pill .lang-select option{color:#102a43!important;background:#fff!important;font-size:16px}
+header .lang-pill::after{content:"⌄";position:absolute;right:12px;top:50%;transform:translateY(-58%);color:#dbeafe;font-size:18px;font-weight:700;pointer-events:none}
+header .theme-pill:hover,header .lang-pill:hover{border-color:#8fc2ff!important;background:rgba(21,101,216,.28)!important}
+@media(max-width:760px){
+ header .brand{gap:8px!important;padding:7px 10px!important}
+ header .logo-static{width:44px!important;height:54px!important;flex-basis:44px!important}
+ header .brand-text{padding-left:9px!important;min-width:0!important}
+ header .brand-text h1{font-size:15px!important;letter-spacing:0!important}
+ header .header-controls{gap:8px!important}
+ header .theme-pill,header .lang-pill{height:42px!important;border-width:1.5px!important}
+ header .theme-pill{padding:0 8px!important;gap:6px!important}
+ header .theme-pill .moon{width:17px;height:17px;flex-basis:17px}
+ header .theme-pill .switch{width:34px;height:20px;flex-basis:34px}
+ header .theme-pill .switch::after{width:14px;height:14px}
+ html[data-theme="dark"] header .theme-pill .switch::after{transform:translateX(14px)}
+ header .lang-pill{padding:0 2px 0 8px!important;gap:5px!important}
+ header .lang-pill .globe{width:17px;height:17px;flex-basis:17px}
+ header .lang-pill .lang-select{height:38px!important;font-size:14px!important;padding-right:18px!important}
+ header .lang-pill::after{right:9px;font-size:15px}
+}
+@media(max-width:400px){
+ header .brand{gap:6px!important;padding:6px 8px!important}
+ header .logo-static{width:46px!important;height:54px!important;flex-basis:46px!important}
+ header .brand-text{padding-left:8px!important}
+ header .brand-text h1{font-size:14px!important}
+ header .header-controls{gap:6px!important}
+ header .theme-pill,header .lang-pill{height:38px!important}
+ header .theme-pill{padding:0 8px!important;gap:6px!important}
+ header .theme-pill .switch{width:34px;height:20px;flex-basis:34px}
+ header .theme-pill .switch::after{width:14px;height:14px}
+ html[data-theme="dark"] header .theme-pill .switch::after{transform:translateX(14px)}
+ header .lang-pill{padding-left:8px!important}
+ header .lang-pill .lang-select{height:34px!important;font-size:15px!important;padding-right:18px!important}
+}
 </style></head><body>
 <div class="flag-banner" dir="ltr"><span class="ecl-badge"><span class="ecl">ECL</span><span class="prep">Prüfungsvorbereitung</span></span></div>
-<header><div class="brand"><span class="logo-static"><img src="logo-header.png" alt="Kaizen Deutsch logo"></span><div class="brand-text"><h1>KAIZEN <span>DEUTSCH</span></h1></div><div class="header-controls"><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Dark mode">🌙</button><select class="lang-select" id="lang-select" aria-label="Language"><option value="ar">عربي</option><option value="en">English</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="es">Español</option></select></div></div></header>
+<header><div class="brand"><span class="logo-static"><img src="logo-header.png" alt="Kaizen Deutsch logo"></span><div class="brand-text"><h1>KAIZEN <span>DEUTSCH</span></h1></div><div class="header-controls"><button class="theme-toggle theme-pill" id="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#ffca28" d="M20.6 14.2A8.8 8.8 0 1 1 9.8 3.4a7.2 7.2 0 1 0 10.8 10.8Z"/></svg><span class="switch" aria-hidden="true"></span></button><label class="lang-pill"><svg class="globe" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.7 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.7-4-9s1.3-6.4 4-9Z"/></svg><select class="lang-select" id="lang-select" aria-label="Language"><option value="ar">AR</option><option value="en">EN</option><option value="fr">FR</option><option value="de">DE</option><option value="es">ES</option></select></label></div></div></header>
 <main>
 
 <!-- LANDING -->
@@ -2013,7 +2061,7 @@ function pfinish(){
 }
 
 </script><script>
-(function(){var b=document.getElementById('theme-toggle');function label(){b.textContent=document.documentElement.dataset.theme==='dark'?'☀️ نهاري':'🌙 ليلي';}label();b.addEventListener('click',function(){var n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('kaizen-theme',n);}catch(e){}label();});})();
+(function(){var b=document.getElementById('theme-toggle');function label(){b.setAttribute('aria-pressed',document.documentElement.dataset.theme==='dark'?'true':'false');}label();b.addEventListener('click',function(){var n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('kaizen-theme',n);}catch(e){}label();});})();
 </script>
 
 <script>
