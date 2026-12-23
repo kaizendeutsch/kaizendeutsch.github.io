@@ -89,7 +89,7 @@ button.ghost:hover:not(:disabled){background:var(--soft)}
 .q input:focus{outline:3px solid #bcd7ff;border-color:var(--blue);background:#fff}
 .finish-wrap{text-align:center;margin:28px 0}
 #finish{font-size:19px;padding:16px 36px;border-radius:12px}
-.ok{color:#1a9e54}.bad{color:#d32f2f}
+.ok{color:#1a9e54}.bad{color:#d32f2f}.partial{color:#e67e00}
 #result p{line-height:1.9;font-size:17px}
 @media(max-width:820px){
  header{padding:12px}
@@ -872,7 +872,7 @@ html[data-theme="dark"] .home-title-zone h2,html[data-theme="dark"] .home-title-
 
  <h2>كيفاش كيتصحح كل قسم؟</h2>
  <div class="rules-grid">
-  <div class="rule-card"><h3>Lesen وHören</h3><p>التصحيح موضوعي: كل جواب صحيح عندو نقطتو. في الأسئلة القصيرة، المهم هو المعلومة الصحيحة، ماشي جملة طويلة. الخطأ الإملائي البسيط اللي ما كيبدلش المعنى غالبًا ما كيضيعش الجواب، ولكن كلمة أخرى بمعنى آخر كتضيعو.</p></div>
+  <div class="rule-card"><h3>Lesen وHören</h3><p>التصحيح موضوعي: الجواب القصير المباشر الصحيح عندو نقطة كاملة. إلا جاوبتي بجملتين كاملتين وفيهم الجواب الصحيح، كتاخد غير 0.5. في الأسئلة القصيرة، المهم هو المعلومة الصحيحة، ماشي جملة طويلة. الخطأ الإملائي البسيط اللي ما كيبدلش المعنى غالبًا ما كيضيعش الجواب، ولكن كلمة أخرى بمعنى آخر كتضيعو.</p></div>
   <div class="rule-card"><h3>Schreiben</h3><p>المصحح كيشوف: واش جاوبتي على النقاط المطلوبة، تنظيم النص، المفردات، القواعد، الإملاء، والشكل المناسب للرسالة. نص قصير وواضح وصحيح أفضل من نص طويل عامر أخطاء وخارج الموضوع.</p></div>
   <div class="rule-card"><h3>Sprechen</h3><p>المصحح كيشوف: واش كتواصل وتفهم، الطلاقة، المفردات، القواعد، النطق، والتفاعل مع الشريك. ما تخافش من خطأ صغير؛ كمل الكلام وصحح راسك بهدوء إلا لاحظتيه.</p></div>
   <div class="rule-card"><h3>شنو كيضيع النقط؟</h3><ul><li>جواب فارغ أو خارج الموضوع.</li><li>نسيان نقطة مطلوبة في الكتابة.</li><li>كلام قليل بزاف في Sprechen.</li><li>نسخ النص في Lesen بلا فهم السؤال.</li><li>التسرع وعدم مراجعة الأجوبة.</li></ul></div>
@@ -899,7 +899,7 @@ html[data-theme="dark"] .home-title-zone h2,html[data-theme="dark"] .home-title-
  <h2>أسئلة شائعة</h2>
  <details><summary>واش خاصني ننجح في كل قسم بوحدو؟</summary><p>نعم، خاص كل قسم يوصل لحد 60% على الأقل، ماشي غير المجموع العام.</p></details>
  <details><summary>إلا رسبت في قسم واحد، واش نعاود كلشي؟</summary><p>في العادة كتعاود غير القسم اللي رسبتي فيه، داخل المدة والشروط اللي كيحددها المركز.</p></details>
- <details><summary>واش الجواب القصير مقبول في Lesen وHören؟</summary><p>نعم، بل هو المطلوب: معلومة قصيرة وصحيحة، بحال اسم أو وقت أو سبب.</p></details>
+ <details><summary>واش الجواب القصير مقبول في Lesen وHören؟</summary><p>نعم، بل هو المطلوب: معلومة قصيرة وصحيحة، بحال اسم أو وقت أو سبب، وكتاخد نقطة كاملة. الجواب بجملتين كاملتين وفيهم الصحيح كياخد 0.5 فقط.</p></details>
  <details><summary>واش القواعد بوحدها كافية؟</summary><p>لا. الامتحان كيقيس الاستعمال: الفهم، التواصل، الكتابة، والتحدث في مواقف يومية.</p></details>
  <details><summary>شنو أفضل طريقة للتحضير؟</summary><p>تدرب بامتحانات كاملة بالوقت، صحح أخطاءك، وركز أكثر على القسم الأضعف عندك بلا ما تهمل الباقي.</p></details>
 
@@ -1184,6 +1184,7 @@ const NUMWORD={null:'0',eins:'1',ein:'1',zwei:'2',drei:'3',vier:'4',fuenf:'5',se
 function stemTok(t){if(NUMWORD[t])return NUMWORD[t];const ends=['ern','en','er','es','em','e','n','s'];for(const e of ends){if(t.length-e.length>=3&&t.endsWith(e)){t=t.slice(0,-e.length);break;}}t=t.replace(/ss$/,'s');return NUMWORD[t]||t;}
 function ansToks(x){const n=normAns(x);return n?n.split(' ').map(stemTok):[];}
 function ansOk(user,alts){const u=ansToks(user);if(!u.length||!alts)return false;const joined=u.join('');return alts.some(a=>{const k=ansToks(a);return k.length>0&&k.every(kt=>u.includes(kt)||(kt.length>=4&&joined.includes(kt)));});}
+function ansScore(user,alts){if(!ansOk(user,alts))return 0;const full=String(user==null?'':user).split(/[.!?]+/).filter(s=>ansToks(s).length>=4);return full.length>=2?0.5:1;}
 function finish(){
   if(done)return;done=true;clearInterval(timer);
   const e=EXAMS[cur];let score=0,html='';
@@ -1193,8 +1194,8 @@ function finish(){
     html+='<p class="'+(ok?'ok':'bad')+'" dir="ltr">Teil 1 · '+(i+1)+': '+got+(ok?' ✓':' ✗ (richtig: '+a+')')+'</p>';
   });
   e.teil2.questions.forEach((item,i)=>{
-    const ok=ansOk($('q'+i).value,item.a);if(ok)score++;
-    html+='<p class="'+(ok?'ok':'bad')+'" dir="ltr">Teil 2 · '+(i+1)+': '+(ok?'✓':'✗')+' '+item.model+'</p>';
+    const pts=ansScore($('q'+i).value,item.a);score+=pts;
+    html+='<p class="'+(pts===1?'ok':pts===0.5?'partial':'bad')+'" dir="ltr">Teil 2 · '+(i+1)+': '+(pts===1?'✓ 1/1':pts===0.5?'◐ 0.5/1 (richtig, aber zwei ganze Sätze)':'✗ 0/1')+' '+item.model+'</p>';
   });
   const pct=Math.round(score/20*100);
   $('result').innerHTML='<h2>النتيجة: '+score+' / 20 — '+pct+'%</h2><p>'+(pct>=60?'أحسنت، فوق حد النجاح 60%':'تحت حد النجاح 60%، راجع التصحيح وحاول مرة أخرى')+'</p>'+html;
@@ -1383,8 +1384,8 @@ function hfinish(){
   html+='<p class="'+(ok?'ok':'bad')+'" dir="ltr">Teil 1 · '+(i+1)+': '+(ok?'✓':'✗ (richtig: '+item.answer+')')+' '+item.s+' '+item.options['ABC'.indexOf(item.answer)]+'</p>';
  });
  e.teil2.questions.forEach((item,i)=>{
-  const ok=ansOk($('hq'+i).value,item.a);if(ok)score++;
-  html+='<p class="'+(ok?'ok':'bad')+'" dir="ltr">Teil 2 · '+(i+1)+': '+(ok?'✓':'✗')+' '+item.model+'</p>';
+  const pts=ansScore($('hq'+i).value,item.a);score+=pts;
+  html+='<p class="'+(pts===1?'ok':pts===0.5?'partial':'bad')+'" dir="ltr">Teil 2 · '+(i+1)+': '+(pts===1?'✓ 1/1':pts===0.5?'◐ 0.5/1 (richtig, aber zwei ganze Sätze)':'✗ 0/1')+' '+item.model+'</p>';
  });
  const pct=Math.round(score/20*100);
  $('hresult').innerHTML='<h2>النتيجة: '+score+' / 20 — '+pct+'%</h2><p>'+(pct>=60?'أحسنت، فوق حد النجاح 60%':'تحت حد النجاح 60%، راجع التصحيح والنص وحاول مرة أخرى')+'</p>'+html;
