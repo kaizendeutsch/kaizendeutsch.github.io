@@ -326,45 +326,78 @@ html[data-theme="dark"] #plive-transcript{background:#071426;color:#dbeafe}
 #pfeedback{margin:14px 0;padding:16px;border-radius:16px;background:#ecfdf5;border:2px solid #22c55e;line-height:1.9;font-weight:700}
 #pfeedback.warn{background:#fff7ed;border-color:#f59e0b}
 #plive-transcript{min-height:54px;font-size:23px}
+
+/* === Redesign home+B1 (user image) === */
+.flag-banner{display:none}
+header{background:linear-gradient(90deg,#04122e,#0a2a5e 60%,#04122e)!important;border-bottom:3px solid #1565d8;padding:10px 18px}
+.brand{display:flex;align-items:center;gap:14px;direction:ltr;max-width:1200px;margin:auto}
+.logo-static{width:64px;height:64px;flex:0 0 auto;background:#fff;border-radius:14px;overflow:hidden}
+.logo-static img{width:100%;height:100%;object-fit:contain}
+.brand-text{text-align:left}
+.brand-text h1{color:#fff!important;font-size:clamp(22px,3.4vw,34px);margin:0}
+.brand-text h1 span{color:#ff3b30!important;background:none;-webkit-text-fill-color:#ff3b30}
+.brand-text p{color:#dbeafe!important;font-size:14px;margin:2px 0 0;white-space:normal}
+.header-controls{margin-left:auto;display:flex;gap:10px;align-items:center}
+.theme-toggle{position:static;transform:none;background:transparent;color:#fff;border:2px solid #4da3ff;border-radius:999px;padding:8px 14px;font-weight:800}
+.lang-select{background:transparent;color:#fff;border:2px solid #4da3ff;border-radius:999px;padding:8px 12px;font-weight:800;font-size:15px;cursor:pointer}
+.lang-select option{color:#102a43}
+.hero-berlin{position:relative;text-align:center;padding:54px 20px 64px;border-radius:24px;overflow:hidden;background:linear-gradient(rgba(234,244,255,.55),rgba(234,244,255,.75)),url('berlin-hero.webp') center/cover no-repeat;border:1px solid var(--line);margin-bottom:22px}
+html[data-theme="dark"] .hero-berlin{background:linear-gradient(rgba(4,18,46,.72),rgba(4,18,46,.85)),url('berlin-hero.webp') center/cover no-repeat}
+.hero-berlin .big-b1{font-size:clamp(72px,14vw,130px);font-weight:900;color:#0b3d91;line-height:1;letter-spacing:2px}
+html[data-theme="dark"] .hero-berlin .big-b1{color:#dbeafe}
+.ribbon{height:10px;width:min(420px,80%);margin:14px auto;border-radius:999px;background:linear-gradient(90deg,#111 0 33%,#dd0000 33% 66%,#ffce00 66%);transform:skewX(-18deg)}
+.hero-berlin h2{font-size:clamp(26px,5vw,42px);color:var(--dark);margin:8px 0}
+.hero-berlin p{font-size:18px;line-height:1.9;color:#334e68;max-width:760px;margin:auto}
+html[data-theme="dark"] .hero-berlin p{color:#b9cfe8}
+.hero-logo{width:min(220px,60vw)}
+.b1-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.skill-card{position:relative;text-align:center;padding:28px 20px;border-radius:22px;background:#fff;border:1px solid #d7e6f7;box-shadow:0 10px 28px rgba(11,61,145,.12);cursor:pointer;transition:transform .15s,box-shadow .15s}
+.skill-card:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(11,61,145,.2)}
+.skill-card .icon{font-size:56px;line-height:1.1}
+.skill-card h3{font-size:24px;color:#0b3d91;margin:10px 0}
+.skill-card p{color:#486581;line-height:1.8;min-height:58px}
+.skill-card .badge{display:inline-block;background:#0b3d91;color:#fff;border-radius:999px;padding:10px 22px;font-weight:800}
+.skill-card.active{background:linear-gradient(160deg,#1565d8,#0b3d91);color:#fff}
+.skill-card.active h3,.skill-card.active p{color:#fff}
+.skill-card.active .badge{background:#fff;color:#0b3d91}
+.skill-card .aktiv{position:absolute;top:14px;inset-inline-end:-6px;background:#ffce00;color:#111;font-weight:900;padding:4px 18px;transform:rotate(35deg);font-size:13px}
+html[data-theme="dark"] .skill-card{background:#0d2447;border-color:#274b73}
+html[data-theme="dark"] .skill-card h3{color:#dbeafe}
+html[data-theme="dark"] .skill-card p{color:#b9cfe8}
+html[data-theme="dark"] .skill-card.active{background:linear-gradient(160deg,#1565d8,#082f73)}
+@media(max-width:640px){.brand-text p{display:none}.logo-static{width:50px;height:50px}.theme-toggle,.lang-select{padding:7px 10px;font-size:13px}}
 </style></head><body>
 <div class="flag-banner" dir="ltr"><span class="ecl-badge"><span class="ecl">ECL</span><span class="prep">Prüfungsvorbereitung</span></span></div>
-<header><div class="brand"><button class="theme-toggle" id="theme-toggle" type="button" aria-label="تبديل الوضع الليلي والنهاري">🌙 ليلي</button><div class="brand-text"><h1>KAIZEN <span>DEUTSCH</span></h1><p>تحضير امتحان ECL — تعلّم وتدرّب بنفس قوانين الامتحان</p></div><span class="logo-static" role="img" aria-label="Kaizen Deutsch logo"><img src="logo.webp" alt=""></span></div></header>
+<header><div class="brand"><span class="logo-static" role="img" aria-label="Kaizen Deutsch logo"><img src="logo.webp" alt=""></span><div class="brand-text"><h1>KAIZEN <span>DEUTSCH</span></h1><p data-i18n="tagline">تعلم وتطور نفسك من أجل النجاح في ECL</p></div><div class="header-controls"><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Dark mode">🌙</button><select class="lang-select" id="lang-select" aria-label="Language"><option value="ar">عربي</option><option value="en">English</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="es">Español</option></select></div></div></header>
 <main>
 
 <!-- LANDING -->
 <section id="view-home">
- <div class="card hero hero-home">
+ <div class="hero-berlin">
   <video class="hero-logo" src="logo-animation.mp4" poster="logo.webp" autoplay muted loop playsinline aria-label="Kaizen Deutsch animated logo"></video>
-  <h2>اختر مستواك وابدأ التدرّب</h2>
-  <p>امتحانات تفاعلية بنفس قوانين امتحان ECL: وقت محدد، نصوص كاملة، وتصحيح فوري من السيت. ابدأ من B1.</p>
+  <div class="big-b1">B1</div><div class="ribbon"></div>
+  <h2 data-i18n="heroTitle">اختر مستواك وابدأ التدريب</h2>
+  <p data-i18n="heroSub">امتحانات تفاعلية بنفس قوانين امتحان ECL: وقت محدد، نصوص كاملة، وتصحيح فوري. ابدأ من B1.</p>
  </div>
- <div class="grid">
-  <div class="level big" id="enter-b1" role="button" tabindex="0">
-   <div class="lvl">B1</div><h3>المستوى B1</h3>
-   <p>أقسام Lesen وHören وSchreiben وSprechen جاهزة: 10 مهام لكل قسم<br>تصحيح فوري وتقدير للنقط</p>
-   <span class="badge">ادخل إلى B1 ←</span>
-  </div>
-  <div class="level disabled"><div class="lvl">B2</div><h3>المستوى B2</h3><p>قريبًا</p><span class="badge soon">قريبًا · Coming soon</span></div>
-  <div class="level disabled"><div class="lvl">C1</div><h3>المستوى C1</h3><p>قريبًا</p><span class="badge soon">قريبًا · Coming soon</span></div>
+ <div class="b1-grid">
+  <div class="skill-card active" id="enter-b1" role="button" tabindex="0"><span class="aktiv">Aktiv</span><div class="icon">📖</div><h3 data-i18n="b1Title">المستوى B1</h3><p data-i18n="b1Desc">Lesen وHören وSchreiben وSprechen: 10 مهام لكل قسم، تصحيح فوري وتقدير للنقط</p><span class="badge" data-i18n="enterB1">ادخل إلى B1 ←</span></div>
+  <div class="skill-card"><div class="icon">📘</div><h3>B2</h3><p data-i18n="soon">قريبًا</p><span class="badge" data-i18n="soon">قريبًا</span></div>
+  <div class="skill-card"><div class="icon">📕</div><h3>C1</h3><p data-i18n="soon">قريبًا</p><span class="badge" data-i18n="soon">قريبًا</span></div>
  </div>
 </section>
 
 <!-- B1 SECTIONS -->
 <section id="view-b1" hidden>
- <nav class="crumb"><button data-go="home">الرئيسية</button><span class="sep">›</span><span class="here">B1</span></nav>
- <div class="card hero"><h2>B1</h2><p>اختر القسم الذي تريد التدرّب عليه.</p></div>
- <div class="grid">
-  <div class="level big" id="enter-lesen" role="button" tabindex="0">
-   <div class="icon" style="font-size:44px">📖</div><h3>Lesen — القراءة</h3>
-   <p>10 امتحانات كاملة · Teil 1 + Teil 2<br>35 دقيقة · تصحيح فوري</p>
-   <span class="badge">ادخل إلى Lesen ←</span>
-  </div>
-  <div class="level big" id="enter-hoeren" role="button" tabindex="0"><div class="icon" style="font-size:44px">🎧</div><h3>Hören — الاستماع</h3><p>10 امتحانات كاملة · Teil 1 + Teil 2<br>صوت ألماني · يُسمع مرتين · تصحيح فوري</p><span class="badge">ادخل إلى Hören ←</span></div>
-  <div class="level big" id="enter-regeln" role="button" tabindex="0"><div class="icon" style="font-size:44px">📋</div><h3>قوانين الامتحان</h3><p>شرح مبسط وشامل: الأقسام، الوقت، النقط، التصحيح والنصائح</p><span class="badge">ادخل إلى قوانين الامتحان ←</span></div>
-  <div class="level big" id="enter-schreiben" role="button" tabindex="0"><div class="icon" style="font-size:44px">✍️</div><h3>Schreiben — الكتابة</h3><p>10 مهام كتابة · رسائل رسمية وغير رسمية<br>25 دقيقة للمهمة · تصحيح ذكي مجاني وتقدير /25</p><span class="badge">ادخل إلى Schreiben ←</span></div>
-  <div class="level big" id="enter-sprechen" role="button" tabindex="0"><div class="icon" style="font-size:44px">🗣️</div><h3>Sprechen — التحدث</h3><p>محاكاة كاملة مع الممتحِن KAIZEN · Teil 1 + Teil 2 + Teil 3<br>تسجيل صوتك · تصحيح صارم وتقدير /25</p><span class="badge">ادخل إلى Sprechen ←</span></div>
+ <nav class="crumb"><button data-go="home" data-i18n="home">الرئيسية</button><span class="sep">›</span><span class="here">B1</span></nav>
+ <div class="hero-berlin"><div class="big-b1">B1</div><div class="ribbon"></div><h2 data-i18n="heroTitle">اختر مستواك وابدأ التدريب</h2><p data-i18n="choose">اختر القسم الذي تريد التدرب عليه.</p></div>
+ <div class="b1-grid">
+  <div class="skill-card active" id="enter-lesen" role="button" tabindex="0"><span class="aktiv">Aktiv</span><div class="icon">📖</div><h3 data-i18n="lesenT">القراءة – Lesen</h3><p data-i18n="lesenD">10 امتحانات كاملة Teil 1 + Teil 2، 35 دقيقة، تصحيح فوري</p><span class="badge" data-i18n="enterLesen">ادخل إلى Lesen ←</span></div>
+  <div class="skill-card" id="enter-hoeren" role="button" tabindex="0"><div class="icon">🎧</div><h3 data-i18n="hoerenT">الاستماع – Hören</h3><p data-i18n="hoerenD">10 امتحانات كاملة Teil 1 + Teil 2، صوت ألماني واضح وقوي</p><span class="badge" data-i18n="enterHoeren">ادخل إلى Hören ←</span></div>
+  <div class="skill-card" id="enter-regeln" role="button" tabindex="0"><div class="icon">📋</div><h3 data-i18n="regelnT">قوانين الامتحان</h3><p data-i18n="regelnD">شرح مبسط وشامل: الأقسام، الوقت، النقط، التصحيح والنصائح</p><span class="badge" data-i18n="enterRegeln">ادخل إلى قوانين الامتحان ←</span></div>
+  <div class="skill-card" id="enter-schreiben" role="button" tabindex="0"><div class="icon">✍️</div><h3 data-i18n="schreibenT">الكتابة – Schreiben</h3><p data-i18n="schreibenD">10 مهام كتابة، نماذج رسمية كاملة وشرح مفصلة، 25 دقيقة، تصحيح وتقدير /25</p><span class="badge" data-i18n="enterSchreiben">ادخل إلى Schreiben ←</span></div>
+  <div class="skill-card" id="enter-sprechen" role="button" tabindex="0"><div class="icon">💬</div><h3 data-i18n="sprechenT">التحدث – Sprechen</h3><p data-i18n="sprechenD">محاكاة كاملة مع الممتحن: Teil 1 + Teil 2 + Teil 3، تسجيل صوتك، تصحيح صارم وتقدير /25</p><span class="badge" data-i18n="enterSprechen">ادخل إلى Sprechen ←</span></div>
  </div>
- <button class="ghost" data-go="home">← رجوع للرئيسية</button>
+ <button class="ghost" data-go="home" data-i18n="backHome">← رجوع للرئيسية</button>
 </section>
 
 
@@ -1600,5 +1633,30 @@ function pfinish(){
 
 </script><script>
 (function(){var b=document.getElementById('theme-toggle');function label(){b.textContent=document.documentElement.dataset.theme==='dark'?'☀️ نهاري':'🌙 ليلي';}label();b.addEventListener('click',function(){var n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('kaizen-theme',n);}catch(e){}label();});})();
+</script>
+
+<script>
+(function(){
+var D={
+ar:{tagline:"تعلم وتطور نفسك من أجل النجاح في ECL",heroTitle:"اختر مستواك وابدأ التدريب",heroSub:"امتحانات تفاعلية بنفس قوانين امتحان ECL: وقت محدد، نصوص كاملة، وتصحيح فوري. ابدأ من B1.",b1Title:"المستوى B1",b1Desc:"Lesen وHören وSchreiben وSprechen: 10 مهام لكل قسم، تصحيح فوري وتقدير للنقط",enterB1:"ادخل إلى B1 ←",soon:"قريبًا",choose:"اختر القسم الذي تريد التدرب عليه.",home:"الرئيسية",backHome:"← رجوع للرئيسية",lesenT:"القراءة – Lesen",lesenD:"10 امتحانات كاملة Teil 1 + Teil 2، 35 دقيقة، تصحيح فوري",enterLesen:"ادخل إلى Lesen ←",hoerenT:"الاستماع – Hören",hoerenD:"10 امتحانات كاملة Teil 1 + Teil 2، صوت ألماني واضح وقوي",enterHoeren:"ادخل إلى Hören ←",regelnT:"قوانين الامتحان",regelnD:"شرح مبسط وشامل: الأقسام، الوقت، النقط، التصحيح والنصائح",enterRegeln:"ادخل إلى قوانين الامتحان ←",schreibenT:"الكتابة – Schreiben",schreibenD:"10 مهام كتابة، نماذج رسمية كاملة وشرح مفصلة، 25 دقيقة، تصحيح وتقدير /25",enterSchreiben:"ادخل إلى Schreiben ←",sprechenT:"التحدث – Sprechen",sprechenD:"محاكاة كاملة مع الممتحن: Teil 1 + Teil 2 + Teil 3، تسجيل صوتك، تصحيح صارم وتقدير /25",enterSprechen:"ادخل إلى Sprechen ←"},
+en:{tagline:"Learn and grow to succeed in the ECL exam",heroTitle:"Choose your level and start training",heroSub:"Interactive exams following the real ECL rules: timed, full texts, instant correction. Start with B1.",b1Title:"Level B1",b1Desc:"Lesen, Hören, Schreiben and Sprechen: 10 tasks per section, instant correction and score estimate",enterB1:"Enter B1 →",soon:"Coming soon",choose:"Choose the section you want to practise.",home:"Home",backHome:"← Back to home",lesenT:"Reading – Lesen",lesenD:"10 full exams, Teil 1 + Teil 2, 35 minutes, instant correction",enterLesen:"Enter Lesen →",hoerenT:"Listening – Hören",hoerenD:"10 full exams, Teil 1 + Teil 2, clear strong German audio",enterHoeren:"Enter Hören →",regelnT:"Exam rules",regelnD:"Simple complete guide: sections, timing, points, marking and tips",enterRegeln:"Enter exam rules →",schreibenT:"Writing – Schreiben",schreibenD:"10 writing tasks, full formal models and detailed feedback, 25 minutes, score /25",enterSchreiben:"Enter Schreiben →",sprechenT:"Speaking – Sprechen",sprechenD:"Full examiner simulation: Teil 1 + Teil 2 + Teil 3, record your voice, strict correction, score /25",enterSprechen:"Enter Sprechen →"},
+fr:{tagline:"Apprends et progresse pour réussir l'examen ECL",heroTitle:"Choisis ton niveau et commence l'entraînement",heroSub:"Examens interactifs selon les vraies règles ECL : temps limité, textes complets, correction immédiate. Commence par B1.",b1Title:"Niveau B1",b1Desc:"Lesen, Hören, Schreiben et Sprechen : 10 tâches par section, correction immédiate et estimation de note",enterB1:"Entrer en B1 →",soon:"Bientôt",choose:"Choisis la section à travailler.",home:"Accueil",backHome:"← Retour à l'accueil",lesenT:"Lecture – Lesen",lesenD:"10 examens complets, Teil 1 + Teil 2, 35 minutes, correction immédiate",enterLesen:"Entrer dans Lesen →",hoerenT:"Écoute – Hören",hoerenD:"10 examens complets, Teil 1 + Teil 2, audio allemand clair et fort",enterHoeren:"Entrer dans Hören →",regelnT:"Règles de l'examen",regelnD:"Guide simple et complet : sections, temps, points, correction et conseils",enterRegeln:"Voir les règles →",schreibenT:"Écriture – Schreiben",schreibenD:"10 tâches d'écriture, modèles formels complets et retour détaillé, 25 minutes, note /25",enterSchreiben:"Entrer dans Schreiben →",sprechenT:"Oral – Sprechen",sprechenD:"Simulation complète avec examinateur : Teil 1 + Teil 2 + Teil 3, enregistre ta voix, correction stricte, note /25",enterSprechen:"Entrer dans Sprechen →"},
+de:{tagline:"Lerne und entwickle dich für deinen ECL-Erfolg",heroTitle:"Wähle dein Niveau und beginne das Training",heroSub:"Interaktive Prüfungen nach den echten ECL-Regeln: Zeitlimit, vollständige Texte, sofortige Korrektur. Beginne mit B1.",b1Title:"Niveau B1",b1Desc:"Lesen, Hören, Schreiben und Sprechen: 10 Aufgaben pro Teil, sofortige Korrektur und Punkteinschätzung",enterB1:"Zu B1 →",soon:"Demnächst",choose:"Wähle den Teil, den du üben möchtest.",home:"Startseite",backHome:"← Zur Startseite",lesenT:"Lesen",lesenD:"10 vollständige Prüfungen, Teil 1 + Teil 2, 35 Minuten, sofortige Korrektur",enterLesen:"Zu Lesen →",hoerenT:"Hören",hoerenD:"10 vollständige Prüfungen, Teil 1 + Teil 2, klarer starker deutscher Ton",enterHoeren:"Zu Hören →",regelnT:"Prüfungsregeln",regelnD:"Einfache vollständige Erklärung: Teile, Zeit, Punkte, Korrektur und Tipps",enterRegeln:"Zu den Regeln →",schreibenT:"Schreiben",schreibenD:"10 Schreibaufgaben, vollständige formelle Muster und ausführliche Rückmeldung, 25 Minuten, Bewertung /25",enterSchreiben:"Zu Schreiben →",sprechenT:"Sprechen",sprechenD:"Vollständige Prüfersimulation: Teil 1 + Teil 2 + Teil 3, Stimme aufnehmen, strenge Korrektur, Bewertung /25",enterSprechen:"Zu Sprechen →"},
+es:{tagline:"Aprende y crece para aprobar el examen ECL",heroTitle:"Elige tu nivel y empieza a practicar",heroSub:"Exámenes interactivos con las reglas reales del ECL: tiempo limitado, textos completos, corrección inmediata. Empieza con B1.",b1Title:"Nivel B1",b1Desc:"Lesen, Hören, Schreiben y Sprechen: 10 tareas por sección, corrección inmediata y nota estimada",enterB1:"Entrar a B1 →",soon:"Próximamente",choose:"Elige la sección que quieres practicar.",home:"Inicio",backHome:"← Volver al inicio",lesenT:"Lectura – Lesen",lesenD:"10 exámenes completos, Teil 1 + Teil 2, 35 minutos, corrección inmediata",enterLesen:"Entrar a Lesen →",hoerenT:"Comprensión oral – Hören",hoerenD:"10 exámenes completos, Teil 1 + Teil 2, audio alemán claro y fuerte",enterHoeren:"Entrar a Hören →",regelnT:"Reglas del examen",regelnD:"Guía sencilla y completa: secciones, tiempo, puntos, corrección y consejos",enterRegeln:"Ver las reglas →",schreibenT:"Escritura – Schreiben",schreibenD:"10 tareas de escritura, modelos formales completos y comentarios detallados, 25 minutos, nota /25",enterSchreiben:"Entrar a Schreiben →",sprechenT:"Expresión oral – Sprechen",sprechenD:"Simulación completa con examinador: Teil 1 + Teil 2 + Teil 3, graba tu voz, corrección estricta, nota /25",enterSprechen:"Entrar a Sprechen →"}
+};
+function apply(lang){
+ if(!D[lang])lang='ar';
+ document.documentElement.lang=lang;
+ document.documentElement.dir=(lang==='ar')?'rtl':'ltr';
+ document.querySelectorAll('[data-i18n]').forEach(function(el){var k=el.getAttribute('data-i18n');if(D[lang][k])el.textContent=D[lang][k];});
+ document.querySelectorAll('.crumb [data-go="home"]').forEach(function(el){el.textContent=D[lang].home;});
+ var sel=document.getElementById('lang-select');if(sel)sel.value=lang;
+ try{localStorage.setItem('kaizen-lang',lang);}catch(e){}
+}
+var saved='ar';try{saved=localStorage.getItem('kaizen-lang')||'ar';}catch(e){}
+apply(saved);
+var sel=document.getElementById('lang-select');
+if(sel)sel.addEventListener('change',function(){apply(sel.value);});
+})();
 </script>
 </body></html>
