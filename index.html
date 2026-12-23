@@ -718,9 +718,20 @@ html[data-theme="dark"] .site-copyright{background:radial-gradient(900px 220px a
  header .header-controls .theme-toggle,header .header-controls .lang-select{width:82px!important;min-width:82px!important}
 }
 html[data-theme="dark"] .home-logo-zone .hero-anim-logo{border-radius:28px!important;box-shadow:0 0 0 1px rgba(143,194,255,.35),0 18px 44px rgba(0,0,0,.45)!important;-webkit-mask-image:radial-gradient(ellipse 72% 72% at 50% 50%,#000 58%,transparent 100%);mask-image:radial-gradient(ellipse 72% 72% at 50% 50%,#000 58%,transparent 100%)}
+
+/* === Logo clarity + glowing center logo === */
+header .logo-static{width:78px!important;height:82px!important;flex:0 0 78px!important;background:transparent!important;border:0!important;box-shadow:none!important;overflow:visible!important;display:flex!important;align-items:center!important;justify-content:center!important}
+header .logo-static img{width:100%!important;height:100%!important;object-fit:contain!important;filter:drop-shadow(0 0 5px rgba(255,255,255,.55)) drop-shadow(0 5px 10px rgba(0,0,0,.45))!important}
+.home-hero-bg .home-logo-zone{background:transparent!important;border-radius:0!important;position:relative!important;width:fit-content!important;margin:0 auto!important;padding:10px!important}
+.home-logo-zone .hero-anim-logo{display:block!important;background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;mix-blend-mode:multiply!important;-webkit-mask-image:none!important;mask-image:none!important}
+html[data-theme="dark"] .home-logo-zone::before{content:"";position:absolute;inset:2% 5%;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.96) 0 48%,rgba(190,220,255,.72) 60%,rgba(77,163,255,.28) 72%,transparent 82%);filter:blur(2px);z-index:-1}
+html[data-theme="dark"] .home-logo-zone::after{content:"";position:absolute;inset:7% 10%;border-radius:50%;border:2px solid rgba(160,205,255,.9);box-shadow:0 0 18px rgba(120,190,255,.95),0 0 46px rgba(47,127,224,.75),inset 0 0 28px rgba(255,255,255,.65);pointer-events:none;z-index:2}
+html[data-theme="dark"] .home-logo-zone .hero-anim-logo{mix-blend-mode:multiply!important;border-radius:50%!important;box-shadow:none!important;-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 0 64%,rgba(0,0,0,.8) 73%,transparent 83%)!important;mask-image:radial-gradient(circle at 50% 50%,#000 0 64%,rgba(0,0,0,.8) 73%,transparent 83%)!important}
+@media(max-width:900px){header .brand{height:92px!important}header .logo-static{width:66px!important;height:72px!important;flex-basis:66px!important}header .brand-text h1{font-size:19px!important}}
+@media(max-width:390px){header .logo-static{width:58px!important;height:64px!important;flex-basis:58px!important}header .brand-text h1{font-size:16px!important}header .header-controls .theme-toggle,header .header-controls .lang-select{width:78px!important;min-width:78px!important}}
 </style></head><body>
 <div class="flag-banner" dir="ltr"><span class="ecl-badge"><span class="ecl">ECL</span><span class="prep">Prüfungsvorbereitung</span></span></div>
-<header><div class="brand"><span class="logo-static"><img src="logo-transparent.png" alt="Kaizen Deutsch logo"></span><div class="brand-text"><h1>KAIZEN <span>DEUTSCH</span></h1></div><div class="header-controls"><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Dark mode">🌙</button><select class="lang-select" id="lang-select" aria-label="Language"><option value="ar">عربي</option><option value="en">English</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="es">Español</option></select></div></div></header>
+<header><div class="brand"><span class="logo-static"><img src="logo-header.png" alt="Kaizen Deutsch logo"></span><div class="brand-text"><h1>KAIZEN <span>DEUTSCH</span></h1></div><div class="header-controls"><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Dark mode">🌙</button><select class="lang-select" id="lang-select" aria-label="Language"><option value="ar">عربي</option><option value="en">English</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="es">Español</option></select></div></div></header>
 <main>
 
 <!-- LANDING -->
