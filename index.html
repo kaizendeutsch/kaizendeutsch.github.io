@@ -646,6 +646,26 @@ html,body{overflow-x:hidden} img,video{max-width:100%} .card,.reading,.questions
  .examiner{flex-direction:column!important;text-align:center!important}
 }
 @media(max-width:430px){.home-berlin-strip{height:170px}.home-logo-zone .hero-anim-logo{width:min(280px,84vw)!important}.choices{top:168px!important}}
+
+/* MOBILE FINAL background integration */
+.home-hero-bg{margin:0 -36px;padding:26px 20px 18px;background:linear-gradient(180deg,rgba(234,244,255,.10),rgba(234,244,255,.42) 55%,rgba(234,244,255,.94) 100%),url('berlin-hero.webp') center 34%/cover no-repeat}
+html[data-theme="dark"] .home-hero-bg{background:linear-gradient(180deg,rgba(4,18,46,.28),rgba(4,18,46,.62) 60%,rgba(4,18,46,.96)),url('berlin-hero.webp') center 34%/cover no-repeat}
+.home-hero-bg .home-logo-zone,.home-hero-bg .home-title-zone{background:transparent!important;margin:0!important;padding-left:0;padding-right:0}
+.bottom-wave::before{display:none!important;content:none!important}
+.bottom-wave{background:linear-gradient(180deg,transparent,#dcefff 55%,#0b3d91)!important}
+html[data-theme="dark"] .bottom-wave{background:linear-gradient(180deg,transparent,#0a2452 55%,#061a42)!important}
+@media(max-width:900px){
+ header .brand{height:72px!important;padding:6px 14px!important;justify-content:flex-start!important}
+ header .logo-static{width:60px!important;height:60px!important;flex-basis:60px!important}
+ header .brand-text h1{font-size:23px!important}
+ .home-hero-bg{margin:-16px -14px 18px;padding:22px 14px 16px;background-position:center 30%}
+ .home-logo-zone .hero-anim-logo{width:min(270px,76vw)!important}
+ .home-title-zone h2{font-size:30px!important}
+ .home-title-zone p{font-size:15px!important}
+ .bottom-wave{margin:20px -14px -42px!important;height:96px!important}
+ .site-footer-controls{justify-content:center!important;text-align:center}
+}
+.home-hero-bg .home-logo-zone{background:radial-gradient(circle at 50% 48%,rgba(255,255,255,.88) 0 30%,rgba(255,255,255,.55) 46%,transparent 72%)!important;border-radius:50%}
 </style></head><body>
 <div class="flag-banner" dir="ltr"><span class="ecl-badge"><span class="ecl">ECL</span><span class="prep">Prüfungsvorbereitung</span></span></div>
 <header><div class="brand"><span class="logo-static"><img src="logo-transparent.png" alt="Kaizen Deutsch logo"></span><div class="brand-text"><h1>KAIZEN <span>DEUTSCH</span></h1></div></div></header>
@@ -653,9 +673,9 @@ html,body{overflow-x:hidden} img,video{max-width:100%} .card,.reading,.questions
 
 <!-- LANDING -->
 <section id="view-home">
- <div class="home-berlin-strip" aria-label="Berlin"></div>
+ <div class="home-hero-bg">
  <div class="home-logo-zone"><video class="hero-anim-logo" src="logo-animation.mp4" poster="logo.webp" autoplay muted loop playsinline aria-label="Kaizen Deutsch animated logo"></video></div>
- <div class="home-title-zone"><h2 data-i18n="heroTitle">اختر مستواك وابدأ التدريب</h2><p data-i18n="heroSub">امتحانات تفاعلية بنفس قوانين امتحان ECL: وقت محدد، نصوص كاملة، وتصحيح فوري. ابدأ من B1.</p></div>
+ <div class="home-title-zone"><h2 data-i18n="heroTitle">اختر مستواك وابدأ التدريب</h2><p data-i18n="heroSub">امتحانات تفاعلية بنفس قوانين امتحان ECL: وقت محدد، نصوص كاملة، وتصحيح فوري. ابدأ من B1.</p></div></div>
  <div class="b1-grid">
   <div class="skill-card active" id="enter-b1" role="button" tabindex="0"><span class="aktiv">Aktiv</span><div class="icon"><svg viewBox="0 0 120 100"><path fill="#fff" stroke="#063a8f" stroke-width="5" d="M60 24C46 12 28 10 12 16v62c16-6 34-4 48 8 14-12 32-14 48-8V16c-16-6-34-4-48 8Z"/><path fill="none" stroke="#7cc4ff" stroke-width="4" d="M60 24v62M22 30c10-3 20-2 30 4M22 46c10-3 20-2 30 4M98 30c-10-3-20-2-30 4M98 46c-10-3-20-2-30 4"/></svg></div><h3 data-i18n="b1Title">المستوى B1</h3><p data-i18n="b1Desc">Lesen وHören وSchreiben وSprechen: 10 مهام لكل قسم، تصحيح فوري وتقدير للنقط</p><span class="badge" data-i18n="enterB1">ادخل إلى B1 ←</span></div>
   <div class="skill-card"><div class="icon"><svg viewBox="0 0 120 100"><path fill="#fff" stroke="#063a8f" stroke-width="5" d="M60 24C46 12 28 10 12 16v62c16-6 34-4 48 8 14-12 32-14 48-8V16c-16-6-34-4-48 8Z"/><path fill="none" stroke="#7cc4ff" stroke-width="4" d="M60 24v62"/></svg></div><h3>B2</h3><p data-i18n="soon">قريبًا</p><span class="badge" data-i18n="soon">قريبًا</span></div>
