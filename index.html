@@ -521,15 +521,47 @@ html[data-theme="dark"] .hero-berlin{background:linear-gradient(180deg,rgba(4,18
 .skill-card .badge{white-space:nowrap!important;font-size:17px!important;padding:13px 18px!important}
 #enter-hoeren .icon svg{width:118px;height:96px}
 .skill-card .badge{min-width:min(100%,260px)!important}
+
+/* === HOME FIX: animated logo, full screen, clean header logo === */
+html,body{min-height:100dvh}
+body{display:flex;flex-direction:column}
+main{flex:1 0 auto;width:100%;display:flex;flex-direction:column}
+#view-home,#view-b1{flex:1;display:flex;flex-direction:column;min-height:calc(100dvh - 112px)}
+#view-home[hidden],#view-b1[hidden]{display:none!important}
+.logo-static{width:78px!important;height:78px!important;flex:0 0 78px!important;background:#fff!important;border-radius:16px!important;overflow:hidden!important;box-shadow:0 4px 16px rgba(0,0,0,.35)!important;display:block!important}
+.logo-static img{width:100%!important;height:100%!important;object-fit:contain!important;display:block!important}
+.hero-home-berlin{min-height:0!important;padding:18px 20px 14px!important}
+.hero-anim-logo{width:min(340px,78vw);height:230px;object-fit:cover;object-position:center 46%;display:block;margin:0 auto 2px;background:transparent;border:0;box-shadow:none;mix-blend-mode:multiply}
+html[data-theme="dark"] .hero-anim-logo{mix-blend-mode:normal;border-radius:24px}
+#view-home .b1-grid{flex:1;align-items:stretch;margin:22px 0 18px!important}
+#view-home .skill-card{min-height:340px;height:100%}
+#view-home .bottom-wave,#view-b1 .bottom-wave{margin-top:auto!important}
+#view-b1 .b1-grid{flex:1;align-items:stretch}
+@media(max-width:760px){
+ #view-home,#view-b1{min-height:calc(100dvh - 82px)}
+ .logo-static{width:56px!important;height:56px!important;flex-basis:56px!important;border-radius:12px!important}
+ .hero-home-berlin{padding:10px 10px 8px!important}
+ .hero-anim-logo{width:min(290px,72vw);height:195px}
+ #view-home .b1-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:9px!important}
+ #view-home .skill-card{grid-column:span 1!important;padding:16px 7px 14px!important}
+ #view-home .skill-card h3{font-size:17px!important;white-space:normal}
+ #view-home .skill-card p{font-size:12px!important;line-height:1.65!important}
+ #view-home .skill-card .badge{font-size:12.5px!important;padding:9px 6px!important;width:100%}
+ #view-home .skill-card .icon{height:56px!important}#view-home .skill-card .icon svg{width:62px;height:56px}
+ .hero-home-berlin h2{font-size:27px!important}
+ #view-home .hero-berlin p{font-size:14.5px!important;line-height:1.65!important}
+ #view-home .b1-grid{margin:16px 0 12px!important}
+ #view-home .skill-card{min-height:270px}
+}
 </style></head><body>
 <div class="flag-banner" dir="ltr"><span class="ecl-badge"><span class="ecl">ECL</span><span class="prep">Prüfungsvorbereitung</span></span></div>
-<header><div class="brand"><span class="logo-static" role="img" aria-label="Kaizen Deutsch logo"><svg viewBox="0 0 100 100"><path fill="#fff" d="M28 4C14 28 12 58 24 96 26 62 30 34 40 10Z"/><path fill="#e30613" d="M42 88C48 52 66 28 98 8 78 42 58 66 34 92Z"/><path fill="#f2b705" d="M52 62C66 58 80 62 94 76 76 78 62 86 52 98 50 84 50 72 52 62Z"/><circle cx="92" cy="92" r="6" fill="#1268dc"/></svg><span class="logo-word">KAIZEN<b>DEUTSCH</b></span></span><div class="brand-text"><h1>KAIZEN <span>DEUTSCH</span></h1><p data-i18n="tagline">تعلم وتطور نفسك من أجل النجاح في ECL</p></div><div class="header-controls"><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Dark mode">🌙</button><select class="lang-select" id="lang-select" aria-label="Language"><option value="ar">عربي</option><option value="en">English</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="es">Español</option></select></div></div></header>
+<header><div class="brand"><span class="logo-static"><img src="logo.webp" alt="Kaizen Deutsch logo"></span><div class="brand-text"><h1>KAIZEN <span>DEUTSCH</span></h1><p data-i18n="tagline">تعلم وتطور نفسك من أجل النجاح في ECL</p></div><div class="header-controls"><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Dark mode">🌙</button><select class="lang-select" id="lang-select" aria-label="Language"><option value="ar">عربي</option><option value="en">English</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="es">Español</option></select></div></div></header>
 <main>
 
 <!-- LANDING -->
 <section id="view-home">
- <div class="hero-berlin">
-  <div class="big-b1">B1</div><div class="ribbon"></div>
+ <div class="hero-berlin hero-home-berlin">
+  <video class="hero-anim-logo" src="logo-animation.mp4" poster="logo.webp" autoplay muted loop playsinline aria-label="Kaizen Deutsch animated logo"></video>
   <h2 data-i18n="heroTitle">اختر مستواك وابدأ التدريب</h2>
   <p data-i18n="heroSub">امتحانات تفاعلية بنفس قوانين امتحان ECL: وقت محدد، نصوص كاملة، وتصحيح فوري. ابدأ من B1.</p>
  </div>
