@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><script>if(!location.search.includes("v=b1fix1"))location.replace(location.pathname+"?v=homefix1");</script><meta charset="UTF-8">
+<html lang="ar" dir="rtl"><head><script>if(!location.search.includes("v=b1fix2"))location.replace(location.pathname+"?v=homefix1");</script><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kaizen Deutsch — ECL B1 Lesen, Hören, Schreiben und Sprechen</title>
 <link rel="icon" type="image/webp" href="logo.webp">
@@ -844,7 +844,6 @@ html[data-theme="dark"] .home-title-zone h2,html[data-theme="dark"] .home-title-
   
   <div class="skill-card active" id="enter-schreiben" role="button" tabindex="0"><span class="aktiv">Aktiv</span><div class="icon"><svg viewBox="0 0 120 100"><path fill="#1268dc" d="m82 6 20 20L48 82l-26 8 8-26Z"/><path fill="#7cc4ff" d="m82 6 8 8-54 56-14 4 4-14Z"/><path fill="#063a8f" d="M14 94c24 4 52 2 84-6-28 10-58 12-84 6Z"/></svg></div><h3 data-i18n="schreibenT">الكتابة – Schreiben</h3><p data-i18n="schreibenD">10 مهام كتابة، نماذج رسمية كاملة وشرح مفصلة 25 دقيقة، تصحيح آلي ومعاني</p><span class="badge" data-i18n="enterSchreiben">ادخل إلى Schreiben ←</span></div>
   
-  <div class="skill-card soon-card" id="enter-sprechen" aria-disabled="true" style="padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important;overflow:visible!important"><img src="card-soon.png" alt="Soon" style="width:100%;display:block;border-radius:24px"></div>
   <div class="skill-card active" id="enter-regeln" role="button" tabindex="0"><span class="aktiv">Aktiv</span><div class="icon"><svg viewBox="0 0 120 100"><rect x="28" y="12" width="64" height="82" rx="10" fill="#fff" stroke="#063a8f" stroke-width="6"/><rect x="46" y="4" width="28" height="18" rx="7" fill="#1268dc"/><path fill="none" stroke="#1268dc" stroke-width="5" stroke-linecap="round" d="m40 38 6 6 10-12M62 38h20M40 58l6 6 10-12M62 58h20M40 78l6 6 10-12M62 78h20"/></svg></div><h3 data-i18n="regelnT">قوانين الامتحان</h3><p data-i18n="regelnD">شرح مبسط وشامل: الأقسام، الوقت، النقط، التصحيح والنصائح</p><span class="badge" data-i18n="enterRegeln">ادخل إلى قوانين الامتحان ←</span></div>
   </div>
  <button class="ghost" data-go="home" data-i18n="backHome">← رجوع للرئيسية</button>
@@ -1138,7 +1137,7 @@ $('enter-lesen').onclick=()=>show('lesen');
 $('enter-hoeren').onclick=()=>show('hoeren');
 $('enter-regeln').onclick=()=>show('regeln');
 $('enter-schreiben').onclick=()=>show('schreiben');
-/* Sprechen parked: Soon card, not enterable yet */ $('enter-sprechen').onclick=null;
+/* Sprechen parked: Soon card, not enterable yet */ if($('enter-sprechen'))$('enter-sprechen').onclick=null;
 [$('enter-b1'),$('enter-lesen'),$('enter-hoeren'),$('enter-regeln'),$('enter-schreiben')].forEach(el=>el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el.click();}});
 
 EXAMS.forEach((e,i)=>{
