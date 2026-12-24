@@ -1,0 +1,19 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kaizen Deutsch — للمبتدئين</title><style>body{margin:0;font-family:system-ui;background:#eef6ff;color:#123}header{background:linear-gradient(135deg,#003fa3,#1e90ff);color:#fff;padding:28px 18px;text-align:center;border-radius:0 0 28px 28px}.wrap{max-width:520px;margin:auto;padding:16px}.sec{display:flex;gap:14px;align-items:center;background:#fff;border-radius:20px;padding:16px;margin:12px 0;box-shadow:0 6px 18px #003fa322;cursor:pointer}.ic{font-size:34px;background:#dbeafe;width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center}.sec b{font-size:20px}.sec span{display:block;color:#678}.item{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:16px;padding:14px;margin:10px 0}button{border:0;background:#0057d9;color:#fff;border-radius:999px;padding:10px 16px;font-size:18px}.back{background:#fff;color:#0057d9}</style></head><body><header><h1>🇩🇪 الألمانية للمبتدئين</h1><p>ابدأ من الصفر، بالصوت خطوة بخطوة</p></header><div class="wrap" id="app"></div><script>
+const D={
+Alphabet:['🔤','الأبجدية',[['A','آ'],['B','بي'],['C','تسي'],['D','دي'],['E','إي'],['F','إف'],['G','غي'],['H','ها'],['I','إي'],['J','يوت'],['K','كا'],['L','إل'],['M','إم'],['N','إن'],['O','أو'],['P','بي'],['Q','كو'],['R','إر'],['S','إس'],['T','تي'],['U','أو'],['V','فاو'],['W','في'],['X','إكس'],['Y','إبسلون'],['Z','تسيت']]],
+Wochentage:['📅','أيام الأسبوع',[['Montag','الاثنين'],['Dienstag','الثلاثاء'],['Mittwoch','الأربعاء'],['Donnerstag','الخميس'],['Freitag','الجمعة'],['Samstag','السبت'],['Sonntag','الأحد']]],
+'Monate und Jahreszeiten':['🗓️','الأشهر والفصول',[['Januar','يناير'],['Februar','فبراير'],['März','مارس'],['April','أبريل'],['Mai','ماي'],['Juni','يونيو'],['Juli','يوليو'],['August','غشت'],['September','شتنبر'],['Oktober','أكتوبر'],['November','نونبر'],['Dezember','دجنبر'],['Frühling','الربيع'],['Sommer','الصيف'],['Herbst','الخريف'],['Winter','الشتاء']]],
+Grußformeln:['🤝','التحيات',[['Hallo','مرحبًا'],['Guten Morgen','صباح الخير'],['Guten Tag','نهارك سعيد'],['Guten Abend','مساء الخير'],['Auf Wiedersehen','إلى اللقاء'],['Danke','شكرًا'],['Bitte','من فضلك']]],
+Pronomen:['👉','الضمائر',[['ich','أنا'],['du','أنت'],['er','هو'],['sie','هي'],['es','هو/هي لغير العاقل'],['wir','نحن'],['ihr','أنتم'],['sie','هم'],['Sie','حضرتك']]],
+Zeit:['⏰','الوقت',[['die Stunde','الساعة'],['die Minute','الدقيقة'],['heute','اليوم'],['morgen','غدًا'],['gestern','أمس'],['jetzt','الآن']]],
+Zahlen:['🔢','الأرقام',[['null','0'],['eins','1'],['zwei','2'],['drei','3'],['vier','4'],['fünf','5'],['sechs','6'],['sieben','7'],['acht','8'],['neun','9'],['zehn','10'],['zwanzig','20'],['hundert','100']]],
+Farben:['🎨','الألوان',[['rot','أحمر'],['blau','أزرق'],['grün','أخضر'],['gelb','أصفر'],['schwarz','أسود'],['weiß','أبيض']]],
+Familie:['👨‍👩‍👧','العائلة',[['der Vater','الأب'],['die Mutter','الأم'],['der Bruder','الأخ'],['die Schwester','الأخت'],['das Kind','الطفل']]],
+Menschen:['👥','أشخاص',[['der Mann','الرجل'],['die Frau','المرأة'],['der Freund','الصديق'],['die Freundin','الصديقة'],['der Lehrer','المعلم']]]
+};
+const app=document.getElementById('app');
+function speak(t){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='de-DE';u.rate=.85;speechSynthesis.speak(u)}
+function home(){app.innerHTML=Object.entries(D).map(([k,v])=>`<div class="sec" onclick="openSec('${k}')"><div class="ic">${v[0]}</div><div><b dir="ltr">${k}</b><span>${v[1]}</span></div></div>`).join('')}
+function openSec(k){let v=D[k];app.innerHTML=`<button class="back" onclick="home()">← رجوع</button><h2>${v[0]} ${k} — ${v[1]}</h2>`+v[2].map(x=>`<div class="item"><div><b dir="ltr">${x[0]}</b><br><span>${x[1]}</span></div><button onclick="speak('${x[0]}')">🔊</button></div>`).join('')}
+home();
+</script></body></html>
