@@ -57,6 +57,11 @@ const ICONS={"Alphabet": "data:image/webp;base64,UklGRl5tAABXRUJQVlA4IFJtAABw8AG
 const app=document.getElementById('app');
 const COLS=['#1677ff','#7c3aed','#16a34a','#f97316','#06b6d4','#4f46e5','#059669','#ec4899'];
 const played={};
+const KPKEY='kaizen-progress-v1';
+function kpLoad(){try{return JSON.parse(localStorage.getItem(KPKEY))||{}}catch(e){return{}}}
+function kpSave(d){try{localStorage.setItem(KPKEY,JSON.stringify(d))}catch(e){}}
+(function(){const b=kpLoad().beginner||{};Object.keys(b).forEach(k=>{if(D[k])played[k]=new Set((b[k]||[]).filter(i=>i<D[k][2].length))})})();
+function kpSavePlayed(sec){const d=kpLoad();d.beginner=d.beginner||{};d.beginner[sec]=[...(played[sec]||[])];d.last={href:location.pathname.split('/').pop()||'beginner2.html',label:'للمبتدئين · '+sec,at:Date.now()};kpSave(d)}
 let currentAudio=null,currentRow=null,inSection=false;
 function goBack(){if(inSection){home()}else{location.href='index.html'}}
 function playAudio(sec,i,btn){
@@ -68,21 +73,26 @@ function playAudio(sec,i,btn){
     currentAudio.onended=()=>row.classList.remove('playing');}
   currentAudio.play();
   played[sec]=played[sec]||new Set();played[sec].add(i);
+  kpSavePlayed(sec);
+  if(row){const ar=row.querySelector('.ar');if(ar&&!ar.textContent.includes('✓'))ar.textContent+=' ✓'}
   const total=D[sec][2].length,done=played[sec].size;
   const bar=document.getElementById('bar'),cnt=document.getElementById('cnt');
   if(bar)bar.style.width=Math.round(done/total*100)+'%';
   if(cnt)cnt.textContent=done+' / '+total;
 }
 function home(){inSection=false;
-  app.innerHTML=Object.entries(D).map(([k,v],si)=>
+  const _doneAll=Object.values(played).reduce((a,x)=>a+x.size,0),_totalAll=Object.values(D).reduce((a,v)=>a+v[2].length,0);
+  app.innerHTML=(_doneAll?`<div style="background:#fff;border:2px solid #dbeafe;border-radius:20px;padding:14px 16px;margin:0 0 6px;box-shadow:0 6px 18px #003fa31f"><b style="color:#0057d9">تقدمك محفوظ في هذا الهاتف</b><div style="color:#456;font-size:14px;margin-top:2px">✓ سمعت ${_doneAll} / ${_totalAll} كلمة</div><div class="progress" style="margin-top:10px"><i style="width:${Math.round(_doneAll/_totalAll*100)}%"></i></div></div>`:'')
+   +Object.entries(D).map(([k,v],si)=>
    `<div class="sec" onclick="openSec('${k}')">
       <img class="secimg" src="${ICONS[k]}" alt="${k}">
-      <div><b dir="ltr">${k}</b><span>${v[1]}</span></div>
+      <div><b dir="ltr">${k}</b><span>${v[1]}</span>${played[k]&&played[k].size?`<span style="color:#12805c;font-weight:700">✓ ${played[k].size} / ${v[2].length}</span>`:''}</div>
       <div class="badge" style="background:${COLS[si%8]}">${v[2].length} 🔊</div>
     </div>`).join('')
    +`<p class="foot">💡 Lernen. Verstehen. Sprechen.</p>`;
 }
 function openSec(k){inSection=true;
+  {const d=kpLoad();d.last={href:location.pathname.split('/').pop()||'beginner2.html',label:'للمبتدئين · '+k,at:Date.now()};kpSave(d)}
   const v=D[k],total=v[2].length,done=played[k]?played[k].size:0;
   const sub = k==='Alphabet' ? 'Hören Sie die Aussprache jedes Buchstabens'
             : 'اسمع كل كلمة واضغط زر التشغيل';
@@ -97,7 +107,7 @@ function openSec(k){inSection=true;
        const c=COLS[i%8];
        return `<div class="row">
          <img class="rowimg" src="${ICONS[k]}" alt="${k}">
-         <div><div class="de" dir="ltr">${x[0]}</div><div class="ar">(${x[1]})</div></div>
+         <div><div class="de" dir="ltr">${x[0]}</div><div class="ar">(${x[1]})${played[k]&&played[k].has(i)?' ✓':''}</div></div>
          <button class="play" style="background:linear-gradient(135deg,${c},${COLS[(i+3)%8]})" onclick="playAudio('${k}',${i},this)" aria-label="تشغيل">▶</button>
        </div>`}).join('')
    + `<p class="foot">💡 Lernen. Verstehen. Sprechen.</p>`;
